@@ -108,8 +108,16 @@ def resolve(target):
     return None
 
 # 说明性占位符，不算死链（如"[[页面名]]"示例）
-PLACEHOLDER = {'页面名', '某页面', '双向链接', 'claims', 'concepts', 'entities',
+PLACEHOLDER = {'页面名', '某页面', '双向链接', '双链', 'claims', 'concepts', 'entities',
                'sources', 'wiki/questions', '从这里开始'}
+
+# ⭐ 行内代码里的 [[...]] 是"待建页标记/引述示例"，不是链接（2026-11-09 修正）
+# 典型：书籍精读卡里写「可考虑后续新建 `[[concepts/XXX]]`，但本轮未新建」。
+# 整段用等长空格替换，保持行内位置不变，再找链接。
+INLINE_CODE = re.compile(r'`[^`]*`')
+def strip_inline_code(text):
+    return '\n'.join(INLINE_CODE.sub(lambda m: ' ' * len(m.group(0)), ln)
+                     for ln in text.split('\n'))
 
 # ⭐ 不参与死链判定的文件（2026-10-10 修正）
 # log.md 是操作流水，里面写的 [[xxx]] 是"我修了哪些链接"的记录文本，
@@ -142,13 +150,18 @@ for rel, txt in pages.items():
         continue
     if rel in NO_DEADLINK_CHECK:
         continue
-    for m in LINK.finditer(txt):
+    for m in LINK.finditer(strip_inline_code(txt)):
         target = m.group(1)
-        # 省略号占位（[[...]]、[[concepts/…]]）—— 记录里的示意，不是链接
-        if '…' in target or target.strip() == '...':
+        # 省略号占位（[[...]]、[[concepts/...]]、[[x/…]]）—— 示意，不是链接
+        if '…' in target or '...' in target:
             continue
         if target.strip() in PLACEHOLDER:
             continue
+        # 目录引用（[[books/04基金、可转债/]]、[[claims/]]）—— 目录存在即有效
+        if target.endswith('/'):
+            d = target.rstrip('/')
+            if os.path.isdir(os.path.join(WIKI, d)) or os.path.isdir(os.path.join(ROOT, d)):
+                continue
         r = resolve(target)
         if r:
             if r != 'ASSET':
