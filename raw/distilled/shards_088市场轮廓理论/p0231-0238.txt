@@ -1,0 +1,381 @@
+=== 第231页 ===
+市场轮廓理论
+引1
+中文术语
+英文名称
+页码
+2I-1R交易日
+21—1R Day
+179
+31交易日
+31 Day
+179
+摆动因子
+Rotation Factor
+102,132
+变形平衡交易日
+Normal
+1Variationofa
+24
+Normal Day
+标准中立交易日
+Neutral Center
+33
+不确定交易日
+Nonconviction Days
+205
+差额
+Margin
+87
+长线交易者
+Other Timeframe Traders
+长线义方价格幅度扩展
+Buyer Range Extension
+18
+长线卖方价格幅度扩展
+Seller Range Extension
+17
+长线市场轮图
+Long Term Profiles
+168
+长线尾部
+Long Term Tails
+133,135
+长线行为记录
+Long
+Term
+Activity
+146
+Record,LTAR
+场外交易
+Off Floor Trading
+64
+初期平衡阶段
+Initial Balance
+15
+单方买方市场
+One — Timeframe Buying
+26
+Trend Market
+单方卖方市场
+One - Timeframe Selling
+26
+Trend Market
+单方市场
+One-Timeframe Market
+26,64,78
+单字母买入尾部
+Single -- Print Buyer Tail
+18
+单字母卖出尾部
+Single — Print Selling Tail
+19
+岛型市
+Island Days
+133
+224
+
+=== 第232页 ===
+名词索引
+低成交区
+Low Volume Area
+124
+调整
+Correction
+164
+多时间分区价格幅度扩
+Multiple Period Range Ex- 66
+tension
+多头斩仓狂跌
+Long Liquidation Breaks
+113
+风险套利商
+Locals
+4,32
+高·低成交区
+High and Low Volume Ar- 118
+eas
+高/低收中立交易日
+Neutral Extreme
+33,183
+高成交区
+High Volume Area
+118,119
+合成分析法
+Composite Analysis
+136
+合成市
+Composite Day
+137
+极端价位
+Extremes
+37
+即日交易者
+Day Traders
+价格幅度
+Range
+17
+价格幅度内开市
+Open Auction in Range
+47
+价格幅度外开市
+Open
+Auction out of
+48,61
+Range
+价格幅度扩展
+Range Extension
+15
+价格幅度予测法则
+Range Estimation Rule
+190
+价值区间
+Value Area
+18
+价值区间规则
+Value Area Rule
+185
+价值区间宽度
+Value Area Width
+145,187
+价值区间位置
+Value Area Placement
+139
+价值区间内开市
+Open within Value
+53
+价值区间外、价格区间
+Open Outside of  Value
+60
+内开市
+but Within Range
+交易逻辑
+Trading Logic
+交易日类型
+Day Types
+21
+225
+
+=== 第233页 ===
+市场轮廊理论
+交易时间
+Time
+剧变
+Spike
+189
+开市叫价
+Opening Call
+35,36
+空跳缺口
+Gaps
+101,136,156,198
+空头补仓止跌回稳
+Short Covering Rallies
+109
+控制点
+Point of Control
+19,94
+扩展市
+Outside Day
+141
+买入合成市
+Buying Composite Day
+137
+卖出合成市
+Selling Composite Day
+137
+卖出扩展市
+Outside Selling Days
+161
+牛市开市
+Bullish Openings
+191
+拍卖
+Auction
+拍卖失败
+Auction Failure
+95
+（价格）偏离
+Excess
+99
+偏离信号
+Signs of Excess
+100
+平衡
+Balance
+52
+平衡板
+Ledges
+116
+平衡交易日
+Normal Day
+22
+平衡区
+Balance Area
+196
+强趋势交易日
+Trend Day
+26
+趋势
+Trend
+72
+驱动开市
+Open Drive
+38
+弱趋势交易日
+Double
+Distribution
+27
+Trend Day
+生产者价格指数
+Producer Price Index
+206
+失败反转开市
+Open Rejection Rreverse
+45
+市场结构
+Market Structure
+市场轮廊图(TPO’s)
+Market
+Profile
+Graph
+1,6
+( Time
+Price  Opportuni-
+ties)
+226
+
+=== 第234页 ===
+名词索引
+试探驱动开市
+Open Test Drive
+41
+收市分区
+Closing Range
+19
+收缩市
+Inside Day
+141
+TPO计数法
+TPO Count
+86
+TPO交易法
+TPO Trading
+91
+双方市场
+Twosided Trading Day
+64,78
+头寸
+Position
+36
+尾部
+Tail
+67
+无方向感开市
+Open Auction
+47
+无趋势交易日
+Nontrend Day
+29,204
+箱形整理
+Bracket
+72
+响应买入
+Responsive Buying
+68
+响应买入价格幅度扩展
+Responsive Buying Range
+71
+Extension
+响应买入尾部
+Responsive Buying Tail
+71
+响应卖出
+Responsive Selling
+68
+响应卖出价格幅度扩展
+Responsive Selling Range
+:71
+Extension
+响应卖出尾部
+Responsive Selling Tail
+71
+熊市开市
+Bearish Openings
+192
+中立交易日
+Neutral Day
+32
+钟形曲线
+Bell Curve
+13
+自发买入
+Initiative Buying
+68
+自发买入价格幅度扩展
+Initiative Buying Range
+71,179
+Extension
+Initiative Buying Tail
+71,179
+自发买入尾部
+自发卖出
+Initiative Selling
+68
+自发卖出价格幅度扩展
+Initiative Selling Range
+71,179
+Extension
+227
+
+=== 第235页 ===
+市场轮廓理论
+自我认识
+Self Understanding
+208
+228
+
+=== 第236页 ===
+参考文献
+参考文献
+1. J. Peter Steidlmayer and Kevin Koy. Markets &. Market
+Logic,Trading &. Investing with a Sound Understanding and Ap-
+proach. Porcupine Press ,Chicago,1986.
+2. Donald L. Jones. Applications of The Market Profile: A
+Trader' s Guide to Auction Markets. CISCO,Chicago, 1988.
+3. J. Peter Steidlmayer , John Wiley & Sons. Steidlmayer on
+Markets ,A New Approach to Trading . New York, 1989.
+4. James F. Dalton,Eric T. Jones &. Robert B. Dalton. Mind
+over Markets. Probus Publishing Company ,Chicago , 1993.
+5.许沂光著.四度空间.香港：明报出版社,1992.
+229
+
+=== 第237页 ===
+[OCR失败]
+
+=== 第238页 ===
+投资书籍介绍（已出版）
+股市技术分析方法精解
+郭小洲  侯本慧   编著
+经济科学出版社出版
+系统、全面地论述了股票、期货市场中所使用的各种技术分析方法
+以及各种技术分析指标在国内外市场上的实战效果。定价：15.00元
+股票系统交易的投资回报
+郭小洲 著
+浙江大学出版社出版
+首先，该书回答了众多股民所关心的问题，即以技术分析方法为辅
+助工具投资深圳或上海的股票能够获得多大的回报。
+其次，论述了如何调整技术分析指标中的参数，如天数、超买超卖线
+和有效买入、卖出信号，才能获得较佳的投资效果。定价：15.00元
+艾略特波动原理三十讲
+-股价运动基本规律透析
+侯本慧郭小洲 编著
+浙江大学出版社出版
+艾略特波动原理是一切技术分析方法的基石，它为人们提供了探究
+市场运动本质的具有指导意义的工具。该原理有助于投资者客观地对待
+股价的潮涨潮落、长期地在市场中角逐获利。定价：18.00元
+以上书籍之邮购、批发请与深圳爱迪亚科技有限公司联系（零购邮
+挂手续费每本 2 元)。
+地址：深圳市爱国路10号金通大厦B座2611室
+邮编：518003
+电话：(0755)5540919-32611,5418157
