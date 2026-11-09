@@ -37,3 +37,7 @@ _commit_batch2.py
 # ===== OCR 队列运行日志 / 月风回扫脚本·日志（运行时产物，可再生成）：不入库 =====
 _ocr_queue_*
 _rescan_yf*
+
+# ===== OCR 诊断图 / 续跑日志（运行时产物）：不入库 =====
+_diag_*.png
+_ocr_*_resume.log
