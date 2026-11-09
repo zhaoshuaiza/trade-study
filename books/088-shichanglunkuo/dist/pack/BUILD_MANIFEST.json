@@ -1,0 +1,37 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\lunkuo-auction-state.md": "d17c5f28179502aa76f8203b511ffb602bfdd3007fccb6a718599b0792a8e2a8",
+    "references\\capabilities\\lunkuo-deviation-reversion.md": "fc54544d3dd371314611a624ce0214e4ac65e25ece3be22157a1b9aaa66604fb",
+    "references\\capabilities\\lunkuo-non-prediction.md": "f2a329d265745369668555917ac1c14eed1a8ea6c7d0567edcbbb916f31d7f5f",
+    "references\\capabilities\\lunkuo-premise-audit.md": "b88050c7269c6084abbc30a2f15780d86a2d4cd3857992e7870c87377f097849",
+    "references\\capabilities\\lunkuo-price-time-distribution.md": "4e90b09c265dc9c9ecb013fac8ac8d70e8e2bc6abff34c828e9c09764bcc8081",
+    "references\\capabilities\\lunkuo-trader-equation.md": "89e1080e8a2e124df238c83e662c459a08da80b2b6f53584f3ed391b071c538c",
+    "references\\capabilities\\lunkuo-unfalsifiability-review.md": "1af2d385f997d760e32843049fd00a74864be65980735073633310582c278bf2",
+    "references\\capability-index.md": "e25370bdaebc8b0264ce33fe8d6a0b30a33fec22dffc2ac58a5876baf5c53245",
+    "references\\cheatsheet.md": "fbea3a92b9f353fbdb3c10f559d4152f00f848ac47f1bad42624a66cbabf3ae5",
+    "references\\glossary.md": "89e3bcd79eae2686b243f7e4c6445ce120efff7564004786265fcb149591946e",
+    "references\\overview.md": "e3d0bfa21b9faf3d51f317ca673ccaf0d0cd31fceaa79c391bd210a2f6c5c6a6",
+    "SKILL.md": "c6c73ffcf5a634bfdf255ce5cb2d07e537d3f72bbaa84a8cea129bbfce7954b8"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.shichanglunkuo",
+  "bundle_sha256": "71cfb6b0c56fb20fdddca9a4cc39c835200bd328c3644fedf114c8422df4a9e3",
+  "variant": "single",
+  "run_id": "run-20261109-233920-1ceaa0",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 7,
+    "capability_count": 7,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 7 个晋级 Skill，共 8 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

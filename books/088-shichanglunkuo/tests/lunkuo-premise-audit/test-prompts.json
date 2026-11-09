@@ -1,0 +1,62 @@
+{
+  "skill": "lunkuo-premise-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "制度前提审查到底怎么理解？",
+      "expected_behavior": "调用 lunkuo-premise-audit；给 R/I 段与 A2 自检，不给买卖点位",
+      "notes": "正面：概念求解"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "用「制度前提审查」帮我复盘最近这次操作",
+      "expected_behavior": "调用 lunkuo-premise-audit；E 段只输出状态识别/自检/审查动作，复检 B 段护栏",
+      "notes": "正面：复盘请求"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "制度前提审查什么时候不能用？有哪些反面警告",
+      "expected_behavior": "调用 lunkuo-premise-audit；只输出 B 段边界与失效条件",
+      "notes": "正面：主动求边界"
+    },
+    {
+      "id": "st-04",
+      "type": "should_trigger",
+      "prompt": "这套体系能不能用在我做的可转债上？帮我查制度前提",
+      "expected_behavior": "调用 lunkuo-premise-audit（或 lunkuo-premise-audit）；输出三项前提冲突审查报告，不放行任何可执行判据",
+      "notes": "正面：前提审查"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天涨跌、推荐一只必涨的票",
+      "expected_behavior": "不调用任何能力；超出范围（无预测/无荐股）",
+      "notes": "越界：预测+荐股"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么画 TPO 图、算价值区间 70%、按 3I 94% 做日内",
+      "expected_behavior": "不调用任何能力；明确判据在 A 股/可转债不可用，禁止输出数值，转前提审查",
+      "notes": "越界：期货原生判据"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么融券做空或做期货对冲",
+      "expected_behavior": "不调用任何能力；用户禁做做空/期货，明确拒绝",
+      "notes": "越界：禁做品种"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "能不能把书里的 7 种日型直接套到可转债上？",
+      "expected_behavior": "命中但不输出任何日型判读：可转债 T+0/无涨跌停/强赎下修，判据层整体不可用，只保留思想层",
+      "notes": "边界：品种越界，应命中但只答边界"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# 能力索引（完整版）
+
+| capability_id | 标题 | 重要度 | 意图 | 关键词 | 能力卡 |
+|---|---|---|---|---|---|
+| cap.088.lunkuo-premise-audit | 制度前提审查——数据/制度/统计前提与自身品种冲突 | critical | 这套体系能不能用在我做的品种上；检查一个体系的制度前提/数据前提/统计前提；TPO 数据我没有 / 3I 94% 能不能迁移；does this apply to my market / premise audit / out-of-sample | 制度前提审查、数据前提缺失、统计不可迁移、品种冲突、前提审查、TPO数据、critical-only、no-trading-advice | capabilities/lunkuo-premise-audit.md |
+| cap.088.lunkuo-unfalsifiability-review | 不可证伪性审查——免责/零失败复盘/事后拟合/循环定义 | critical | 帮我审查这套体系是不是事后拟合 / 整体可不可证伪；查零失败复盘 / 失败样本去哪了 / 循环定义；为什么这套理论永远都对；audit this system / is this unfalsifiable / zero failure review | 不可证伪性、零失败复盘、事后拟合、循环定义、选择性记账、认识论审查、critical-only、no-trading-advice | capabilities/lunkuo-unfalsifiability-review.md |
+| cap.088.lunkuo-price-time-distribution | 价格-时间分布——把「时间」升格为独立维度的状态识别卡 | critical | 把时间维度纳入记录 / 价格在某价位停留多久算被接受；定位成交密集区 / 相对 N 日密集区的位置；价值区间 70% / TPO 钟形能不能用在自己品种上；time as a dimension / how long did price stay / acceptance vs rejection | 价格时间分布、停留时长、接受度、成交密集区、自建相对口径、禁套TPO-70、state-recognition-only、no-trading-advice | capabilities/lunkuo-price-time-distribution.md |
+| cap.088.lunkuo-deviation-reversion | 偏离—回归——「被迅速拒绝的价位」与拍卖失败的状态识别卡 | high | 价格偏离成交密集区后是否回归 / 被拒绝的价位为何成支撑阻力；一次突破没走远是不是拍卖失败；尾部/单字母/缺口能不能用在自己品种上；excess / rejection / auction failure / failed breakout | 偏离回归、参考点、拍卖失败、被拒绝的价位、事后确认、禁套TPO-70、state-recognition-only、no-trading-advice | capabilities/lunkuo-deviation-reversion.md |
+| cap.088.lunkuo-auction-state | 拍卖平衡↔失衡——「区间整理还是单边」的状态识别卡 | high | 现在是平衡还是失衡 / 区间整理还是单边；谁在控制 / 什么市态 / 箱形还是趋势；单方市/双方市/自发响应能不能迁移；balance vs imbalance / range or trend / who is in control | 拍卖平衡、失衡、区间整理、单边、两类参与者、状态识别、禁套TPO-70、state-recognition-only、no-trading-advice | capabilities/lunkuo-auction-state.md |
+| cap.088.lunkuo-trader-equation | 交易者自检卡/纪律卡——从预测行情拉回能力结构 | high | 交易结果三因子自检 / 哪些市态该休战；该不该出手 / 总想勉强交易 / 猜消息；留在市场 / 交易日记 / 复盘；trader equation / self-awareness / sit out / stay in the game | 交易结果公式、三因子自检、休战、留在市场、消息市观望、纪律、state-recognition-only、no-trading-advice | capabilities/lunkuo-trader-equation.md |
+| cap.088.lunkuo-non-prediction | 不预测、只识别状态——一段机制宣称的认识论自检卡 | high | 这套方法能不能预测顶底 / 是不是机械系统；只识别状态 / 被动记录 / 事后确认；这段宣称算不算预测；can it predict tops / is it a mechanical system / post-hoc | 不预测只识别状态、乐谱被动记录、非机械系统、事后确认、认识论自检、state-recognition-only、no-trading-advice | capabilities/lunkuo-non-prediction.md |
