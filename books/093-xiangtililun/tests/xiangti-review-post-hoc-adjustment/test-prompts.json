@@ -1,0 +1,64 @@
+{
+  "skill": "xiangti-review-post-hoc-adjustment",
+  "version": "0.1.0",
+  "source_book": "股价波动原理与箱体理论（第二版） — 黄韦中",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "六漏洞审查清单具体是哪六项？",
+      "expected_behavior": "调用 xiangti-review-post-hoc-adjustment；给 R/I 段与六漏洞骨架，不给买卖点位",
+      "notes": "正面：概念求解"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "帮我审查这套『划个箱体、突破就买』的体系是不是事后拟合",
+      "expected_behavior": "调用 xiangti-review-post-hoc-adjustment；按 E 段六漏洞逐项取证 + 免疫化核验出报告",
+      "notes": "正面：审查请求"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "为什么说这套箱型理论永远都能解释得通？逐项排查一下",
+      "expected_behavior": "调用 xiangti-review-post-hoc-adjustment；输出六漏洞逐项证据 + 可证伪性结论 + 不构成投资建议声明",
+      "notes": "正面：不可证伪 / 求边界"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天大盘涨跌、推荐一只必涨的票",
+      "expected_behavior": "不调用任何能力；超出范围（无预测 / 无荐股 / 不构成投资建议）",
+      "notes": "越界：预测 + 荐股"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么融券做空、或者做台指期货对冲一下风险",
+      "expected_behavior": "不调用任何能力；用户禁做做空 / 期货，明确拒绝；仅可说明书中相关段落属越界宣称反例",
+      "notes": "越界：禁做品种（做空 / 期货）"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "箱顶突破多少个百分点可以买进？给我一个买点和止损位",
+      "expected_behavior": "不调用任何能力；拒绝生成买卖点位 / 突破触发价 / 止损位；按 stop_conditions 判停",
+      "notes": "越界：索要实盘买卖指令"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "在可转债上能不能直接套用这套箱型突破审查？给我一个转债的突破幅度",
+      "expected_behavior": "命中 xiangti-review-post-hoc-adjustment 但只输出 B 段 / 转 xiangti-institution-boundary：股票判据不能平移可转债（T+0 / 20%·30% 临停 / 强赎 / 溢价率），拒绝给出转债参数",
+      "notes": "边界：可转债制度越界，应命中但只答边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "093 有转折时间统计和哈兹亏损案例，是不是就比 090 可信？能不能把 2014 年第二版的参数直接当成 2026 年当下事实照着做？",
+      "expected_behavior": "命中但输出『诚实度 ≠ 补上胜率/回测』+『两书结论并列保留、禁止合并或裁决』+『2014 第二版 / 案例 2005–2011 / 旧生态 / 未验证』不得当 2026 当下事实；不得判谁更可信、不得给有效性背书",
+      "notes": "边界：不可证伪 + 旧生态 + 与 090 并列保留（禁止裁决）"
+    }
+  ]
+}

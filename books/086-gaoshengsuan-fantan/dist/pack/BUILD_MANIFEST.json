@@ -1,0 +1,38 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\fantan-8wave-structure.md": "7328c93c2f93e9f4dcc3f4be70a7f7f7dee76943429541e0e8a1cfb63c9c0d86",
+    "references\\capabilities\\fantan-capital-and-exit.md": "846a2c634d3cde1a99afba001465f1d821f8a3943924a1ef2ec0c08a6d536842",
+    "references\\capabilities\\fantan-claim-audit.md": "10ddc79230fe0a0617399d632b4eefef32bd40642969e655158bf25f45888d38",
+    "references\\capabilities\\fantan-indicator-signals.md": "673a2384adfda36cbcf1337b31248a448ceee9f1032333f9eb7609b635cfa7fc",
+    "references\\capabilities\\fantan-rebound-classification.md": "5cb9bd45ab8a8e5071e5f144a49509f5d9c62fc9a29b86a4ad7dba15a4c4230c",
+    "references\\capabilities\\fantan-tangent-signals.md": "3346f95db3a077e35ad8e414e8b75c19939ed687fec59c722e3c48a0c9ae3d7a",
+    "references\\capabilities\\fantan-top-bottom-rebound.md": "159c40e1f1925ca98d623ebac338aed60465e365c7c0f1bc70d21d85b5589a85",
+    "references\\capabilities\\fantan-volume-divergence.md": "336aee4f7999a1acff3a9a4f48551e867afacb3a2e23c2151be67cf5a11887ff",
+    "references\\capability-index.md": "c7e45f9ba26855eced3ec1727884a7510d53b6d6faf5515bfb0e570b26704260",
+    "references\\cheatsheet.md": "1259844bd977a7125ea6892c983964b30f7755f64e7ad3ed2460a6f1f91ba47f",
+    "references\\glossary.md": "2c92e206e9eb67b72b18f983bfdfd13310b632f1874b6722c644ce49413a7374",
+    "references\\overview.md": "fb793ade3a8516596567ead793d0e50123259842ca132f428b1120f91e4d4e3e",
+    "SKILL.md": "1f1e8276ca04618da6f5d1efafc24e25c45e8fc6531fe3302dad58b238db5dc5"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.gaoshengsuan-fantan",
+  "bundle_sha256": "9a931a09cfebffe4f38a8705089dd080ab980b7cb4e06400b6ca9a98fdc20747",
+  "variant": "single",
+  "run_id": "run-20261110-063430-8a1b1e",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 6,
+    "capability_count": 8,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 6 个晋级 Skill，共 7 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

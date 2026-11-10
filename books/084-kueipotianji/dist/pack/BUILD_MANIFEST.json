@@ -1,0 +1,36 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\kueipo-plan-discipline.md": "3ba62e8881413b9d7f8ad4fa11b6dd2d12fc4ca0c86e291e77d7d0d20bc9c68d",
+    "references\\capabilities\\kueipo-premise-audit.md": "5b8fe7801b65c49cd1ba2c26f19d13b9d371bfdd9d3afa8833a0af82ad2b41ee",
+    "references\\capabilities\\kueipo-probability-judgment.md": "aec4fa3c5f46a5bac49926c3b8a3e0786e44266f466edcc4a7c1cb7f1c890206",
+    "references\\capabilities\\kueipo-psychology-review.md": "97da5afa07e7a59817ab84d670365b3a8901e19dcb2f48c4be18e115edace360",
+    "references\\capabilities\\kueipo-source-router.md": "f89ab7ca5bdc4d62f6f56b2ea833e2ac25730bec8b142303d947c793e33a2ff2",
+    "references\\capabilities\\kueipo-unfalsifiability-review.md": "661473d78240f531b6094adc9719e1b4523f689e5e43a2bbe46e7bf9c6c542ee",
+    "references\\capability-index.md": "a08bfb536affd1f1cafcbd7704676298d0ca5e72da6e554e862338db739637f5",
+    "references\\cheatsheet.md": "7c607213348d1a72754f85ba508ecf23b80eeff4793009a05f23f00825ed1c7a",
+    "references\\glossary.md": "1d1e466a5b9f20ed0bc475e2d1a40f5ed941d328481e73b79ff82a5996a0774c",
+    "references\\overview.md": "84a88f71c4a6c28f6c8ad2bce4a7fbf70df248e7e81ab1261a3e3b617c1ed342",
+    "SKILL.md": "be3960f4823f8aa49dcd20849f6f77d8b3455814629b0959d2f3931cd4c6fada"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.kueipotianji",
+  "bundle_sha256": "e6ea32662ae3218472bca4e860149099e38503dda6b2d296704be723956aa561",
+  "variant": "single",
+  "run_id": "run-20261110-065132-9bfda9",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 5,
+    "capability_count": 6,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 5 个晋级 Skill，共 6 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

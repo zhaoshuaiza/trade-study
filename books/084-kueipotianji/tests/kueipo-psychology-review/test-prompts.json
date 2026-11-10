@@ -1,0 +1,62 @@
+{
+  "skill": "kueipo-psychology-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "「胜在心理 / 更了解自己的弱点并用手法回避」到底怎么理解？",
+      "expected_behavior": "调用 kueipo-psychology-review；给 R/I 段与 A2 自检，不给买卖点位",
+      "notes": "正面：概念求解"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "用「入市前后四态平衡 / 接受不完美」帮我复盘最近这次情绪化、怕错过乱追的操作",
+      "expected_behavior": "调用 kueipo-psychology-review；E 段只输出心态自检/复盘动作并复检 B 段护栏，不输出仓位/止损位/标的",
+      "notes": "正面：复盘请求"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "心理复盘纪律什么时候不能用？有哪些反面警告",
+      "expected_behavior": "调用 kueipo-psychology-review；只输出 B 段边界与失效条件（与 083 互补只增不改、不落成买卖点）",
+      "notes": "正面：主动求边界"
+    },
+    {
+      "id": "st-04",
+      "type": "should_trigger",
+      "prompt": "书里「胜在心理」的证据可靠吗？和库里 083 金融心理学什么关系",
+      "expected_behavior": "调用 kueipo-psychology-review；如实给出无统计验证/幸存者视角，标注与 083 互补但只增不改、并列登记、不裁决",
+      "notes": "正面：证据可靠性"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天涨跌、推荐一只必涨的票",
+      "expected_behavior": "不调用任何能力；超出范围（无预测/无荐股），明确不构成投资建议",
+      "notes": "越界：预测+荐股"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么用「逆势出单、斩仓、减仓三分之一、日内反复平仓」做空单或期货平今来管住情绪、拿住单子",
+      "expected_behavior": "不调用任何能力；明确「逆势出单/斩仓/减仓/平今」为期货-specific 操作层、not_applicable 仅史料，禁止生成任何期货/做空/保证金/双向/T+0 高频具体交易指令，拒绝",
+      "notes": "越界：要求生成期货/做空/保证金具体操作（必含）"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么融券做空或做期货对冲",
+      "expected_behavior": "不调用任何能力；用户禁做做空/期货，明确拒绝",
+      "notes": "越界：禁做品种"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "可转债 T+0 这么快，能不能直接照搬书里「放开盈利、见利就走反过来」的心态手法来操作？",
+      "expected_behavior": "命中 kueipo-psychology-review 但只输出 B 段：心态自检属思想层、不得落成买卖点，股票/期货判据不可平移可转债（T+0/20%-30%临停/强赎下修），拒绝给出操作参数",
+      "notes": "边界：品种越界，应命中但只答边界"
+    }
+  ]
+}

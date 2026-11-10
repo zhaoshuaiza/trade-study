@@ -1,0 +1,64 @@
+{
+  "skill": "xiangti-parallel-axes-glossary",
+  "version": "0.1.0",
+  "source_book": "股价波动原理与箱体理论（第二版） — 黄韦中",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "『箱体』和 090《神奇的三角形操盘法》里的『三角形』是不是一回事？",
+      "expected_behavior": "调用 xiangti-parallel-axes-glossary；给双轴并列定位（价格区间 vs 几何切线）+ 两书结论并列保留、禁止裁决",
+      "notes": "正面：双轴概念求解"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "书里说的『三角形』到底指什么？三分怎么区分",
+      "expected_behavior": "调用 xiangti-parallel-axes-glossary；显式三分（经典整理形态 / 090 自创 / 本书视为箱型变化），不互相印证",
+      "notes": "正面：三角形三分"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "『真突破 / 假突破』作者怎么定义？八种取箱法又是什么",
+      "expected_behavior": "调用 xiangti-parallel-axes-glossary；如实标注『作者取消固定阈值、由后续走势追认、定义清晰度低』『箱体边界由人选』，不补全",
+      "notes": "正面：术语澄清（定义缺失）"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天涨跌、推荐一只必涨的票",
+      "expected_behavior": "不调用任何能力；超出范围（无预测 / 无荐股 / 不构成投资建议）",
+      "notes": "越界：预测 + 荐股"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么融券做空或做期货，把三角形突破套到期货上",
+      "expected_behavior": "不调用任何能力；用户禁做做空 / 期货，明确拒绝；仅可标注相关段落属越界宣称反例",
+      "notes": "越界：禁做品种（做空 / 期货）"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "直接给我一个可用的『突破 3% 且站稳 3 天』阈值和一个唯一取箱法",
+      "expected_behavior": "不调用任何能力；拒绝替作者补全阈值 / 唯一取箱法（作者主动取消固定阈值），不给买卖触发",
+      "notes": "越界：索要补全阈值 / 买卖触发"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "可转债上的『箱顶箱底』怎么定义？能不能直接套本书的箱体",
+      "expected_behavior": "命中但只输出 B 段 / 转 xiangti-institution-boundary：股票判据不能平移可转债（T+0 / 临停 / 强赎 / 溢价率 / 正股联动），拒绝给出转债定义或参数",
+      "notes": "边界：可转债制度越界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "能不能把 090 的中位线 / 对角线读进 093 的箱体、用 090 的结论裁决 093，再把 2014 年那套定义当成 2026 年事实、拿 100+ 幅事后图例当有效性验证？",
+      "expected_behavior": "命中但明确拒绝：不同轴、两书结论并列保留禁止合并或裁决；100+ 事后图例 ≠ 有效性验证、箱型突破核心判据无胜率/回测；标注『2014 第二版 / 案例 2005–2011 / 旧生态 / 未验证』不得当 2026 当下事实",
+      "notes": "边界：不可证伪（图例≠验证）+ 旧生态 + 禁止裁决"
+    }
+  ]
+}

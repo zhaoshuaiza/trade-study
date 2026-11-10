@@ -1,0 +1,34 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\boyi-legacy-indicator-boundary.md": "20309e4090a3685d6a5a1e1c169b5bcfece381c8d665e0c672592fc901fb7223",
+    "references\\capabilities\\boyi-position-sizing-principle.md": "6ba03c10915730c5c4c9b0fc8c2cf4f07dabbabcd599528f974c2116c257f2f3",
+    "references\\capabilities\\boyi-subjective-institution-boundary.md": "1c409f716f96ebbf703fb52c977bb3e766f189c43ac8636b30efd4e975ed5207",
+    "references\\capabilities\\boyi-unfalsifiable-review.md": "0565b8c9d6933d0e0487abcbba206970445c080dc9ab386011b3083715de6f8f",
+    "references\\capability-index.md": "3193ef913eebb45f0cd8948048dd3999cac02d8e25cb24de509efd8b036e367b",
+    "references\\cheatsheet.md": "243b42f2cbac226ab84568eb5fe0b09cf4af805755ecc3cad7e4d76e286f12f7",
+    "references\\glossary.md": "85505ceb9761c20600331860d77f8ab2644cec7fd7dda5d5e3e429af6a6a3593",
+    "references\\overview.md": "afc2056a9e0c3a64d598bd85ad14350d51a6fbf2a77c738b888f2363a9db3912",
+    "SKILL.md": "f4768758c6b004f91475368023bf7a537bd36680a6446cbb3748a920b5187e14"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.gushiboyilun",
+  "bundle_sha256": "76acf5be6715ac090883f273f6f77a9847f8bd83e793e34ce88a4de74a1569b6",
+  "variant": "single",
+  "run_id": "run-20261110-065629-ed6d5c",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 4,
+    "capability_count": 4,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 4 个晋级 Skill，共 5 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

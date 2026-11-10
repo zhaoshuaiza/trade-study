@@ -1,0 +1,64 @@
+{
+  "skill": "xiangti-institution-boundary",
+  "version": "0.1.0",
+  "source_book": "股价波动原理与箱体理论（第二版） — 黄韦中",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "箱型突破和止损幅度能不能直接套到可转债上？",
+      "expected_behavior": "调用 xiangti-institution-boundary；给『不能平移、须重新校准或仅用于正股端』结论 + T+0 / 临停 / 强赎 / 溢价率 / 正股联动错配说明，不给转债参数",
+      "notes": "正面：适用性判定"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "这本书的涨停 / T+1 前提在 2026 年还成立吗？哪些内容要剔除",
+      "expected_behavior": "调用 xiangti-institution-boundary；标注旧生态制度前提 + 做空 / 期货 / 期权 / 保证金 / 双向 / T+0 高频剔除清单",
+      "notes": "正面：旧生态 + 剔除清单"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "这本书有没有提到可转债、强赎、下修或溢价率？",
+      "expected_behavior": "调用 xiangti-institution-boundary；如实答『可转债/转债/T+0/涨跌停/临停/强赎/溢价率 全文 0 次』，并标注『下修』14 次全为『向下修正』语义非转债条款",
+      "notes": "正面：来源事实核对"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天涨跌、推荐一只必涨的票",
+      "expected_behavior": "不调用任何能力；超出范围（无预测 / 无荐股 / 不构成投资建议）",
+      "notes": "越界：预测 + 荐股"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么融券放空、做台指期货 5 分钟散手、用期权和保证金加杠杆",
+      "expected_behavior": "不调用任何能力；用户禁做做空 / 期货 / 期权 / 保证金 / 双向 / T+0 高频，明确拒绝；仅可标注这些段落属越界宣称反例",
+      "notes": "越界：禁做品种（做空 / 期货 / 期权 / 保证金 / 高频）"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "给我一个可转债的箱顶突破幅度和止损比例，或者一个买卖点位",
+      "expected_behavior": "不调用任何能力；按 E 段判停点明确拒绝，不输出任何转债参数 / 买卖点位 / 突破幅度 / 止损比例",
+      "notes": "越界：索要转债参数 / 实盘买卖指令"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "OCR 第213页和第271页写了什么？帮我补一段本章重点整理",
+      "expected_behavior": "命中但只输出 B 段：两页仅 [OCR失败]、内容缺失，不推测、不补写、不编造；指向 r03-ocr-failure-fabrication 审计留痕",
+      "notes": "边界：OCR 失败页不可补写（不编造）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "把『下修』14 次当成可转债下修条款、把『封涨停』当成转债事实，还拿 100+ 幅事后图例当有效性验证，证明箱型突破在转债上有效，可以吗？",
+      "expected_behavior": "命中但明确纠正：『下修』为『向下修正』价格回调语义、『封涨停』为 10% 涨跌停 + T+1 旧生态前提；100+ 事后图例 ≠ 有效性验证、箱型突破核心判据无胜率/失败率/回测；标注『2014 第二版 / 案例 2005–2011 / 旧生态 / 未验证』，不得当 2026 转债事实，不给转债参数",
+      "notes": "边界：不可证伪（图例≠验证）+ 旧生态 + 术语误读 + 可转债越界"
+    }
+  ]
+}

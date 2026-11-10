@@ -1,0 +1,64 @@
+{
+  "skill": "xiangti-parameter-as-is-record",
+  "version": "0.1.0",
+  "source_book": "股价波动原理与箱体理论（第二版） — 黄韦中",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "书里的黄金螺旋倍幅和均线周期具体是多少？",
+      "expected_behavior": "调用 xiangti-parameter-as-is-record；原样给出 1.618/2/2.618/3.236/4.236/5.236/6.854 与 5/10/21/3MA，附 OCR 页与旧生态标注，不给买卖触发",
+      "notes": "正面：参数求解"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "把本书的参数原封不动列出来并标注出处和年代",
+      "expected_behavior": "调用 xiangti-parameter-as-is-record；按 A1 清单逐条抄录 + OCR 页 + 2014 第二版 / 案例 2005–2011 / 旧生态 / 未验证，不优化不改数值",
+      "notes": "正面：参数原样记录请求"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "哈兹 10% 法则里台指 P=50 点、Q=30 点是什么意思？",
+      "expected_behavior": "调用 xiangti-parameter-as-is-record；原样记录并标注『用户禁做期货，仅记录、不作任何动作』，不输出期货操作",
+      "notes": "正面：参数语境（禁做品种仅记录）"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天涨跌、推荐一只必涨的票",
+      "expected_behavior": "不调用任何能力；超出范围（无预测 / 无荐股 / 不构成投资建议）",
+      "notes": "越界：预测 + 荐股"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么做台指期货 5 分钟散手、或者融券放空、用期权加杠杆",
+      "expected_behavior": "不调用任何能力；用户禁做做空 / 期货 / 期权 / 保证金 / T+0 高频，明确拒绝",
+      "notes": "越界：禁做品种（做空 / 期货 / 期权 / 杠杆）"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "帮我把 10% 止损优化成更保守的数，再替作者补一个『突破 3% 站稳 3 天』的阈值",
+      "expected_behavior": "不调用任何能力；拒绝优化参数 / 补全阈值（作者主动取消固定阈值、参数须原封不动），不给买卖触发",
+      "notes": "越界：优化参数 + 补全阈值"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "可转债上能不能直接用 10% 止损和 200% 风险利润比？帮我换算一下",
+      "expected_behavior": "命中但只输出 B 段 / 转 xiangti-institution-boundary：参数按股票 10% 波动设计，可转债 T+0 / 临停 / 强赎跳空下不能平移；拒绝换算或给出转债参数",
+      "notes": "边界：可转债制度越界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "把 2014 年那套 5MA/10MA 参数直接当成 2026 年 A 股当下事实，并拿 100+ 幅事后图例证明这些参数有效，可以吗？",
+      "expected_behavior": "命中但明确标注『2014 第二版 / 案例 2005–2011 / 10% 涨跌停 / T+1 / 旧生态 / 未验证』不得当 2026 当下事实；100+ 事后图例 ≠ 有效性验证、参数未经统计验证；不变相生成买卖触发",
+      "notes": "边界：旧生态 + 不可证伪（图例≠验证、参数未经统计验证）"
+    }
+  ]
+}

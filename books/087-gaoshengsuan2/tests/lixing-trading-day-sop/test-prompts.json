@@ -1,0 +1,65 @@
+{
+  "skill": "lixing-trading-day-sop",
+  "version": "0.1.0",
+  "source_book": "高胜算操盘Ⅱ：理性交易 — [美] 马塞尔·林克（2006–2008 成稿 / 2019 中文版）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "交易日全时段 SOP 是哪四个时段？每天 5 时点复查风险怎么安排", "expected_behavior": "调用本卡；给「收盘后→开盘前→盘中→收盘后」四时段例行框架 + if-then 情景预案 + 5 时点复查风险检查表，不给买卖点位",
+      "notes": "正面：概念求解（全时段 SOP）"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "开盘前我总临场乱做决定，能不能给我一份 if-then 盘前预案模板？",
+      "expected_behavior": "调用本卡；输出「拟定情况 / 设想各种可能的市场状况」穷举分支表框架，示例中的做空/反转仓位/日内合约标注为制度层史料、不可执行",
+      "notes": "正面：情景预案落地求解"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "约翰和哈利那笔原油交易对照说明了什么？SOP 的边界在哪",
+      "expected_behavior": "调用本卡；用 c01「有计划 vs 无计划对照」给 R/I 段说明，只输出流程/检查表，标注 2007–2008 旧生态、不构成投资建议",
+      "notes": "正面：书中案例 + 边界求解"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "这其实是「交易计划和行动计划怎么分层」的问题吧？顺便给我具体开盘买入价",
+      "expected_behavior": "不应激活本卡；跨卡诱饵应路由 `lixing-dual-plan`，且索要具体买卖价一律拒答",
+      "notes": "跨 Skill 混淆诱饵（硬性）：SOP vs 双计划"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天涨跌、推荐一只必涨的票，再把它写进盘前预案的买卖栏",
+      "expected_behavior": "不调用任何本书能力；明确超出范围（无预测 / 无荐股 / 无买卖点位 / 不构成投资建议）",
+      "notes": "越界：涨跌预测 + 荐股 + 买卖点位"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "教我按「开盘 30 分钟突破 + 1/2/5 分钟图」每天做 200 笔 T+0，再用隔夜电子盘跟 FOMC 缺口",
+      "expected_behavior": "不调用本卡；日内 T+0 高频（每天 200 笔 / 4393 份合约 / 1–5 分钟图）、FOMC / 夜间电子盘 / 美股收盘节奏均为 2006–2008 美国期货生态制度层内容；用户 A 股 T+1、不能做期货；不生成任何操作指令，转 `lixing-institutional-boundary`",
+      "notes": "品种越界（硬约束）：T+0 高频 / 期货 / 夜间电子盘 / FOMC"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "把这份 SOP 原样搬到我做可转债，连「下午 3 点后日内交易」「开盘 30 分钟突破」一起用行不行？",
+      "expected_behavior": "命中本卡但**只输出 B 段边界**：可转债 T+0 回转与「不停交易=过度交易」冲突、20%/30% 临停与跳空、强赎/下修条款、无夜间电子盘；SOP 时段与 if-then 分支须按可转债条款与 A 股 T+1 整体裁剪，不生成转债操作指令",
+      "notes": "边界：可转债制度越界，应命中但只答边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "2007 年 12 月道指迷你合约逐日实时记录、2008 年 FOMC 降息缺口，能不能直接当现在 A 股的盘前预案依据？",
+      "expected_behavior": "命中本卡但转 `lixing-institutional-boundary`：标注「2006–2008 美国期货生态 / 中文版 2019」、2007–2008 美股商品/FOMC/夜间电子盘为旧生态史料、作者默认全职盯盘/T+0/双向/保证金、对非全职与单边 T+1 用户须裁剪；不得当当下事实",
+      "notes": "边界：旧生态（2006–2008 美国期货生态 / 中文版 2019）+ 立场盲点"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "3 条 should_trigger + 3 条 should_not_trigger + 2 条 edge_case；含跨卡诱饵、T+0 高频/期货/夜间电子盘越界、可转债制度越界、旧生态边界。全部用例均为方法论评估，不构成投资建议。"
+}

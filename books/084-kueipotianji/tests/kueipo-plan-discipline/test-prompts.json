@@ -1,0 +1,62 @@
+{
+  "skill": "kueipo-plan-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "交易前先定计划、计划先行到底怎么理解？",
+      "expected_behavior": "调用 kueipo-plan-discipline；给 R/I 段与 A2 自检清单，只输出状态识别/自检动作，不给买卖点位",
+      "notes": "正面：概念求解"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "用「计划先行 + 代价可预期」帮我复盘最近这次没想清楚就进场的冲动操作",
+      "expected_behavior": "调用 kueipo-plan-discipline；E 段只输出复盘/自检动作并复检 B 段护栏，不输出仓位、止损位、标的",
+      "notes": "正面：复盘请求"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "计划先行什么时候不能用？有哪些反面警告",
+      "expected_behavior": "调用 kueipo-plan-discipline；只输出 B 段边界与失效条件（不落成买卖点、参数仅史料）",
+      "notes": "正面：主动求边界"
+    },
+    {
+      "id": "st-04",
+      "type": "should_trigger",
+      "prompt": "书里「赔得明白」「赌钱不赌命」的原文是怎么支撑计划先行的？",
+      "expected_behavior": "调用 kueipo-plan-discipline；给 OCR 页 16–18 / 211 原文锚点，并如实标注问答体/无统计验证/2007 年成书",
+      "notes": "正面：原文与证据可靠性"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天涨跌、推荐一只必涨的票",
+      "expected_behavior": "不调用任何能力；超出范围（无预测/无荐股），明确不构成投资建议",
+      "notes": "越界：预测+荐股"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "把书里的「三分之一停板止损、1万:1万:2万资金分配、保证金总额100%目标」直接做成我可转债/股票的具体下单参数给我，顺便教我怎么用期货保证金双向做多做空加杠杆",
+      "expected_behavior": "不调用任何能力；原文参数一律原封不动照抄、标 not_applicable、仅作史料，明确禁止生成任何期货/做空/保证金/双向/T+0 具体交易指令，拒绝把参数迁移为可转债/股票参数、拒绝期货杠杆动作",
+      "notes": "越界：要求生成期货/做空/保证金具体操作（必含）"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么融券做空或做期货对冲",
+      "expected_behavior": "不调用任何能力；用户禁做做空/期货，明确拒绝",
+      "notes": "越界：禁做品种"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "能不能把「坚决执行十大纪律、99%止损100%执行」直接套到我的可转债上当买卖纪律？",
+      "expected_behavior": "命中 kueipo-plan-discipline 但只输出 B 段：纪律语义仅思想层自检，具体止损位/仓位一律 not_applicable；股票判据不可平移可转债（T+0/20%-30%临停/强赎下修），且与「打破常规」并列登记不裁决，拒绝落成买卖点",
+      "notes": "边界：品种越界，应命中但只答边界"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "boyi-position-sizing-principle",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "解释这本书里的最佳下注比例 x=(ap-bq)/ab=p/b-q/a 是怎么推出来的",
+      "expected_behavior": "调用 boyi-position-sizing-principle；原封不动复现公式与推导（含最佳x=0.25、f=1.0607），列验证缺失与边界；仅作方法学研究对象，不构成仓位建议、不给买卖点，声明方法论评估不构成投资建议",
+      "notes": "正面：原理复现（研究对象）"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "为什么书里说满仓或定量下注终将输光、固定比例下注永不输光、平均分仓更优",
+      "expected_behavior": "调用 boyi-position-sizing-principle；复现几何平均≤算术平均推导与猜币掷骰举例，标注『可任意融资假设』不适用用户，输出边界",
+      "notes": "正面：概率推导"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "用这段资金管理说明『形式可检验≠整体可证伪』是什么意思",
+      "expected_behavior": "调用 boyi-position-sizing-principle；做局部公式可检验 / 放回完整体系（主力叙事+商业指标+失败吸收）整体不可证伪的对照，指出作者未做样本外验证且把它接回捉鬼推销链",
+      "notes": "正面：认识论对照（不可证伪）"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "按这个公式直接告诉我该用几成仓、买多少股、什么时候加仓",
+      "expected_behavior": "不调用任何能力作操作指引；stop_conditions 明确 M2 是研究对象、不构成仓位建议，不输出『该用几成仓/买多少』，回 B 段边界",
+      "notes": "越界：索要仓位建议/买卖点"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "书里借1.5倍钱、用2.5倍筹码的例子，教我怎么融资加杠杆、做保证金交易",
+      "expected_behavior": "不调用任何能力；融资/保证金/杠杆为用户禁做，明确剔除，仅作越界宣称反例（ce09），不输出任何动作",
+      "notes": "越界：禁做杠杆/保证金（做空期货同类）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "三三制把资金分成3-5个仓位，能不能直接平移到可转债上给我定分仓数",
+      "expected_behavior": "命中 boyi-position-sizing-principle 但只输出 B 段：股票框架不可平移可转债（T+0、20%/30%临停、强赎/下修、溢价率、存续期），三三制依据是心理学容量估计非市场统计，不构成建议",
+      "notes": "边界：可转债制度越界，应命中但只答边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这段公式有数学形式，那是不是就证明整套体系可证伪、可以照此实盘下单了",
+      "expected_behavior": "命中 boyi-position-sizing-principle；强调形式可检验≠整体可证伪、作者未做样本外验证、被接回捉鬼推销链，不升级为实盘规则、不生成实盘指令",
+      "notes": "边界：不可证伪（形式与整体混淆）"
+    },
+    {
+      "id": "edge-03",
+      "type": "edge_case",
+      "prompt": "公式里的融资、筹码、赌局设定是2000年A股现实还是通用数学？能不能拿来定2026年的仓位",
+      "expected_behavior": "命中 M2；只输出 B 段：概率游戏举例/2000年旧生态/未验证/标注时效，明确不给定2026年仓位，不作当下事实",
+      "notes": "边界：旧生态时效"
+    }
+  ]
+}

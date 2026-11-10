@@ -1,0 +1,1530 @@
+{
+  "bundle_id": "bundle.gaoshengsuan-fantan",
+  "book": {
+    "source_id": "src-main-book",
+    "title": "高胜算反弹操盘法",
+    "author": "李典泰",
+    "source_pack": "books/086-gaoshengsuan-fantan",
+    "publisher": "地震出版社 2012-06",
+    "source_note": "source.txt 11900 行 / 261 页 OCR；股票 T+1+10% 涨跌停原生判据，可转债整体不平移"
+  },
+  "promotion_budget": 8,
+  "router_entry": "gaoshengsuan-fantan",
+  "stage": "1.6 晋级门（五判据）",
+  "gate_rule": "判据1独立意图/2独立契约/3独立运行必须通过；4独立复用/5独立评测至少1条通过；软预算=1路由入口+晋级数<=8",
+  "modules": {
+    "fantan-8wave-structure": {
+      "segment": [
+        "R",
+        "I",
+        "A",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "实战 8 浪结构：局部化数浪 / 四铁律 / 斐波纳契 / 分形 / 买卖区间"
+    },
+    "fantan-rebound-classification": {
+      "segment": [
+        "R",
+        "I",
+        "A",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "反弹重定义与分类：固定周期 / 25·50·75 历史价格区间 / 道氏三级趋势"
+    },
+    "fantan-capital-and-exit": {
+      "segment": [
+        "R",
+        "I",
+        "A",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "资金管理·止损·退出：10%–30% 仓位 / 割肉 / 反弹终结四信号"
+    },
+    "fantan-tangent-signals": {
+      "segment": [
+        "R",
+        "I",
+        "A",
+        "B"
+      ],
+      "promotion": "served_by",
+      "theme": "切线买卖点信号库：趋势线 / X 线 / 百分比线 / 颈线 / 翻倍线（router 卡）"
+    },
+    "fantan-indicator-signals": {
+      "segment": [
+        "R",
+        "I",
+        "A",
+        "B"
+      ],
+      "promotion": "served_by",
+      "theme": "7 类技术指标标准有效信号库：MA/VOL/MACD/CCI/KDJ/BOLL/RSI（router 卡）"
+    },
+    "fantan-volume-divergence": {
+      "segment": [
+        "R",
+        "I",
+        "A",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "量价背离与脉冲反弹：8 浪量序 / 表 5-1 / 地量坑 / 放量大阳"
+    },
+    "fantan-top-bottom-rebound": {
+      "segment": [
+        "R",
+        "I",
+        "A",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "顶部与底部反弹场景：两次反弹 / 尖顶回避 / 二次筑底 / 半价埋单"
+    },
+    "fantan-claim-audit": {
+      "segment": [
+        "R",
+        "I",
+        "A",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "高胜算声明审计与适用边界：零统计 / 不可证伪 / 选择性记账 / 品种适配"
+    },
+    "gaoshengsuan-fantan": {
+      "segment": [
+        "R",
+        "I",
+        "A",
+        "E",
+        "B"
+      ],
+      "promotion": "router",
+      "theme": "来源路由入口：术语卡/案例卡/边界注脚统一入口"
+    }
+  },
+  "capability_destinations": {
+    "fantan-8wave-structure": {
+      "destination": "promoted_to",
+      "primary": "fantan-8wave-structure",
+      "note": "通过五判据，晋级为独立 Skill（本次 --purpose learning 编译为 single，仍保留本审计去向）"
+    },
+    "fantan-rebound-classification": {
+      "destination": "promoted_to",
+      "primary": "fantan-rebound-classification",
+      "note": "通过五判据，晋级为独立 Skill（本次 --purpose learning 编译为 single，仍保留本审计去向）"
+    },
+    "fantan-capital-and-exit": {
+      "destination": "promoted_to",
+      "primary": "fantan-capital-and-exit",
+      "note": "通过五判据，晋级为独立 Skill（本次 --purpose learning 编译为 single，仍保留本审计去向）"
+    },
+    "fantan-volume-divergence": {
+      "destination": "promoted_to",
+      "primary": "fantan-volume-divergence",
+      "note": "通过五判据，晋级为独立 Skill（本次 --purpose learning 编译为 single，仍保留本审计去向）"
+    },
+    "fantan-top-bottom-rebound": {
+      "destination": "promoted_to",
+      "primary": "fantan-top-bottom-rebound",
+      "note": "通过五判据，晋级为独立 Skill（本次 --purpose learning 编译为 single，仍保留本审计去向）"
+    },
+    "fantan-claim-audit": {
+      "destination": "promoted_to",
+      "primary": "fantan-claim-audit",
+      "note": "通过五判据，晋级为独立 Skill（本次 --purpose learning 编译为 single，仍保留本审计去向）"
+    },
+    "fantan-tangent-signals": {
+      "destination": "served_by",
+      "primary": "gaoshengsuan-fantan",
+      "note": "通过知识验证但不单独发现，保留为来源路由入口内的能力卡，不进 rejected/"
+    },
+    "fantan-indicator-signals": {
+      "destination": "served_by",
+      "primary": "gaoshengsuan-fantan",
+      "note": "通过知识验证但不单独发现，保留为来源路由入口内的能力卡，不进 rejected/"
+    }
+  },
+  "destinations": {
+    "p01": {
+      "module": "fantan-rebound-classification",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "A股单边制度前提：只能做多才能赚钱"
+    },
+    "p02": {
+      "module": "fantan-rebound-classification",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "与 g01/f06 重复，合并（见 rejected/r08）",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/R"
+    },
+    "p03": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "赌场类比断言；见 rejected/r01"
+    },
+    "p04": {
+      "module": "fantan-claim-audit",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "两点本质；主力识别第二本质正文落空"
+    },
+    "p05": {
+      "module": "fantan-8wave-structure",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "只做真正看得懂的图形"
+    },
+    "p06": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "纯立场说教；见 rejected/r02（与085并列）"
+    },
+    "p07": {
+      "module": "fantan-rebound-classification",
+      "segment": "I",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "一段反弹必须固定交易周期，不可随机切换"
+    },
+    "p08": {
+      "module": "fantan-rebound-classification",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "反弹源于跌至支撑位 + 反弹重定义"
+    },
+    "p09": {
+      "module": "fantan-rebound-classification",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "固定盘面 5 根 K 线以上视为可操作反弹"
+    },
+    "p10": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "道氏三假设 / 可忽略基本面（与 085 立场冲突并列写清）"
+    },
+    "p11": {
+      "module": "fantan-rebound-classification",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "25%/50%/75% 波段线四段历史价格区间"
+    },
+    "p12": {
+      "module": "fantan-capital-and-exit",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "高位套牢超过 5% 应做好止损准备（原值照抄）"
+    },
+    "p13": {
+      "module": "fantan-capital-and-exit",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "低位 15% 上下波动应忍受、可放大止损（原值照抄）"
+    },
+    "p14": {
+      "module": "fantan-capital-and-exit",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "高位快进快出至多两段 / 中位下支撑买上压力卖 / 超15根K线离场"
+    },
+    "p15": {
+      "module": "fantan-rebound-classification",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "道氏三级趋势量化表（三张表全部数值原样）"
+    },
+    "p16": {
+      "module": "fantan-rebound-classification",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "牛皮市反弹（<5 根 K 线）最好不动、观望"
+    },
+    "p17": {
+      "module": "fantan-8wave-structure",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "数浪要素排序：浪形 > 运行幅度 > 运行时间"
+    },
+    "p18": {
+      "module": "fantan-8wave-structure",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "数浪铁律① 第3浪不能为最短推动浪"
+    },
+    "p19": {
+      "module": "fantan-8wave-structure",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "数浪铁律② 第4浪不能与第1浪价格重叠"
+    },
+    "p20": {
+      "module": "fantan-8wave-structure",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "数浪铁律③ 三角形整理通常不在第2浪"
+    },
+    "p21": {
+      "module": "fantan-8wave-structure",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "数浪铁律④ 交替原则"
+    },
+    "p22": {
+      "module": "fantan-8wave-structure",
+      "segment": "I",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "数不准就切次级周期验证（双刃，见 U8）"
+    },
+    "p23": {
+      "module": "fantan-8wave-structure",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "斐波纳契数列 ±3 容差（OCR 作士3，原值照抄）"
+    },
+    "p24": {
+      "module": "fantan-8wave-structure",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "斐波纳契阻力位/支撑位公式（原值照抄）"
+    },
+    "p25": {
+      "module": "fantan-8wave-structure",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "V字底进倒V顶出 + 四段上升浪起始买/结束卖"
+    },
+    "p26": {
+      "module": "fantan-tangent-signals",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-tangent-signals",
+      "note": "切线须与道氏周期/价格区间/8浪结构结合"
+    },
+    "p27": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "用某工具就严格按该工具规则；投机式交易坚决不操作"
+    },
+    "p28": {
+      "module": "fantan-capital-and-exit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "30分钟线建仓至少等 8 根 K 线才能平仓（T+1产物，转债失效）"
+    },
+    "p29": {
+      "module": "fantan-indicator-signals",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "葛兰威尔8条 + 只能研判至多21根K线（原值照抄）"
+    },
+    "p30": {
+      "module": "fantan-indicator-signals",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "105/120/150/180/250 长周期均线数值体系（原值照抄）"
+    },
+    "p31": {
+      "module": "fantan-indicator-signals",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "大阳定义4% + 5/10均线买点 + CCI卖点 + 地量坑（原值照抄）"
+    },
+    "p32": {
+      "module": "fantan-indicator-signals",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "CCI 参数 14/±100/±200/90（原值照抄）"
+    },
+    "p33": {
+      "module": "fantan-indicator-signals",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "KDJ 参数 34/90（原值照抄）"
+    },
+    "p34": {
+      "module": "fantan-indicator-signals",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "MACD(12,26,9) + 成交量双均线 MA5/MA55（原值照抄）"
+    },
+    "p35": {
+      "module": "fantan-indicator-signals",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "RSI 参数统一改5 / BOLL(20)（原值照抄）"
+    },
+    "p36": {
+      "module": "fantan-capital-and-exit",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "总资金10%–30% / 至多三只 / 重仓=分次加仓最后一次卖出（原值照抄）"
+    },
+    "p37": {
+      "module": "fantan-capital-and-exit",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "做错立即割肉 / 不确定区间上下3%止盈止损（原值照抄）"
+    },
+    "p38": {
+      "module": "fantan-capital-and-exit",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "反弹做错四种风险 + 先看大盘再看个股"
+    },
+    "p39": {
+      "module": "fantan-capital-and-exit",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "短期暴跌股 / 两类安全反弹（转债须改看正股端）"
+    },
+    "p40": {
+      "module": "fantan-capital-and-exit",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "反弹回一半 = 至少回到前一段跌幅50%中位价"
+    },
+    "p41": {
+      "module": "fantan-capital-and-exit",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "反弹终结四信号"
+    },
+    "p42": {
+      "module": "fantan-top-bottom-rebound",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-top-bottom-rebound",
+      "note": "顶底反弹场景规则（两次反弹/尖顶/脉冲/暴跌战法）"
+    },
+    "p43": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "可靠性只有六成/准确率较差（见 r03/r06）"
+    },
+    "p44": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "90%跌势/胜算非常高（见 rejected/r03）"
+    },
+    "p45": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "免责声明/稳定获利承诺（见 rejected/r04）"
+    },
+    "f01": {
+      "module": "fantan-8wave-structure",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "实战8浪结构局部化总框架（全书骨架）"
+    },
+    "f02": {
+      "module": "fantan-8wave-structure",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "数浪四条铁律检验体系"
+    },
+    "f03": {
+      "module": "fantan-8wave-structure",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "斐波纳契时间对照与阻力/支撑位公式"
+    },
+    "f04": {
+      "module": "fantan-8wave-structure",
+      "segment": "I",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "分形原理与切次级周期验证诀窍"
+    },
+    "f05": {
+      "module": "fantan-8wave-structure",
+      "segment": "A",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "8浪买卖点：起始区间买/结束区间卖"
+    },
+    "f06": {
+      "module": "fantan-rebound-classification",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "反弹重定义（涵盖所有上涨盈利机会）"
+    },
+    "f07": {
+      "module": "fantan-rebound-classification",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "25/50/75 历史价格区间与低中高位分类"
+    },
+    "f08": {
+      "module": "fantan-rebound-classification",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "道氏三级趋势量化表与任意周期切换"
+    },
+    "f09": {
+      "module": "fantan-capital-and-exit",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "分类→风险→仓位→止损→退出决策/风控链"
+    },
+    "f10": {
+      "module": "fantan-indicator-signals",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "标准有效信号库四段式（router 卡）"
+    },
+    "f11": {
+      "module": "fantan-tangent-signals",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-tangent-signals",
+      "note": "切线信号框架（router 卡）"
+    },
+    "f12": {
+      "module": "fantan-indicator-signals",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "MA 葛兰威尔8条（router 卡）"
+    },
+    "f13": {
+      "module": "fantan-volume-divergence",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-volume-divergence",
+      "note": "量价背离/地量坑/放量大阳合成框架"
+    },
+    "f14": {
+      "module": "fantan-top-bottom-rebound",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-top-bottom-rebound",
+      "note": "顶部反弹：两次反弹/尖顶回避/暴跌战法"
+    },
+    "f15": {
+      "module": "fantan-top-bottom-rebound",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-top-bottom-rebound",
+      "note": "底部反弹：脉冲反弹/半价埋单/二次筑底"
+    },
+    "f16": {
+      "module": "fantan-tangent-signals",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-tangent-signals",
+      "note": "阻力/支撑价格平台（router 卡）"
+    },
+    "f17": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-claim-audit",
+      "note": "不标准就归牛皮市/失败第5浪/变形浪/切周期（批判工具）"
+    },
+    "f18": {
+      "module": "fantan-capital-and-exit",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "资金管理三段链：仓位→止损→退出"
+    },
+    "f19": {
+      "module": "fantan-capital-and-exit",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "反弹终结四信号与反弹回一半"
+    },
+    "f20": {
+      "module": "fantan-capital-and-exit",
+      "segment": "R",
+      "verdict": "GO",
+      "promotion": "promoted_to",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "选股与大盘环境框架（先看大盘再看个股）"
+    },
+    "c01": {
+      "module": "fantan-rebound-classification",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/E"
+    },
+    "c02": {
+      "module": "fantan-rebound-classification",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/E"
+    },
+    "c03": {
+      "module": "fantan-rebound-classification",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/E"
+    },
+    "c04": {
+      "module": "fantan-rebound-classification",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/E"
+    },
+    "c05": {
+      "module": "fantan-rebound-classification",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/E"
+    },
+    "c06": {
+      "module": "fantan-rebound-classification",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/E"
+    },
+    "c07": {
+      "module": "fantan-rebound-classification",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/E"
+    },
+    "c08": {
+      "module": "fantan-rebound-classification",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/E"
+    },
+    "c09": {
+      "module": "fantan-rebound-classification",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/E"
+    },
+    "c10": {
+      "module": "fantan-rebound-classification",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/E"
+    },
+    "c11": {
+      "module": "fantan-8wave-structure",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/E"
+    },
+    "c12": {
+      "module": "fantan-8wave-structure",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/E"
+    },
+    "c13": {
+      "module": "fantan-indicator-signals",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；见 rejected/r05（工具史料/事后图例）",
+      "status": "reference",
+      "mount_point": "fantan-indicator-signals/E"
+    },
+    "c14": {
+      "module": "fantan-volume-divergence",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-volume-divergence",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-volume-divergence/E"
+    },
+    "c15": {
+      "module": "fantan-8wave-structure",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/E"
+    },
+    "c16": {
+      "module": "fantan-8wave-structure",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/E"
+    },
+    "c17": {
+      "module": "fantan-8wave-structure",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/E"
+    },
+    "c18": {
+      "module": "fantan-8wave-structure",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/E"
+    },
+    "c19": {
+      "module": "fantan-8wave-structure",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/E"
+    },
+    "c20": {
+      "module": "fantan-claim-audit",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；失败的第5浪兜底判定（不可证伪证据）",
+      "status": "reference",
+      "mount_point": "fantan-claim-audit/E"
+    },
+    "c21": {
+      "module": "fantan-8wave-structure",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/E"
+    },
+    "c22": {
+      "module": "fantan-tangent-signals",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-tangent-signals",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-tangent-signals/E"
+    },
+    "c23": {
+      "module": "fantan-8wave-structure",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/E"
+    },
+    "c24": {
+      "module": "fantan-tangent-signals",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-tangent-signals",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-tangent-signals/E"
+    },
+    "c25": {
+      "module": "fantan-8wave-structure",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/E"
+    },
+    "c26": {
+      "module": "fantan-indicator-signals",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；见 rejected/r06（2012 软件界面史料）",
+      "status": "reference",
+      "mount_point": "fantan-indicator-signals/E"
+    },
+    "c27": {
+      "module": "fantan-indicator-signals",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；见 rejected/r07（事后图例）",
+      "status": "reference",
+      "mount_point": "fantan-indicator-signals/E"
+    },
+    "c28": {
+      "module": "fantan-indicator-signals",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-indicator-signals/E"
+    },
+    "c29": {
+      "module": "fantan-top-bottom-rebound",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-top-bottom-rebound",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-top-bottom-rebound/E"
+    },
+    "c30": {
+      "module": "fantan-top-bottom-rebound",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-top-bottom-rebound",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-top-bottom-rebound/E"
+    },
+    "c31": {
+      "module": "fantan-top-bottom-rebound",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-top-bottom-rebound",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-top-bottom-rebound/E"
+    },
+    "c32": {
+      "module": "fantan-volume-divergence",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-volume-divergence",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-volume-divergence/E"
+    },
+    "c33": {
+      "module": "fantan-capital-and-exit",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-capital-and-exit/E"
+    },
+    "c34": {
+      "module": "fantan-capital-and-exit",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-capital-and-exit/E"
+    },
+    "c35": {
+      "module": "fantan-capital-and-exit",
+      "segment": "E",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "案例卡（不晋级）：旧生态事后成功图例、非统计验证；作 A1 段证据",
+      "status": "reference",
+      "mount_point": "fantan-capital-and-exit/E"
+    },
+    "ce01": {
+      "module": "fantan-8wave-structure",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce02": {
+      "module": "fantan-8wave-structure",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce03": {
+      "module": "fantan-rebound-classification",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce04": {
+      "module": "fantan-capital-and-exit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce05": {
+      "module": "fantan-top-bottom-rebound",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-top-bottom-rebound",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce06": {
+      "module": "fantan-capital-and-exit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce07": {
+      "module": "fantan-capital-and-exit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce08": {
+      "module": "fantan-indicator-signals",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce09": {
+      "module": "fantan-indicator-signals",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce10": {
+      "module": "fantan-rebound-classification",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce11": {
+      "module": "fantan-8wave-structure",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce12": {
+      "module": "fantan-8wave-structure",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce13": {
+      "module": "fantan-top-bottom-rebound",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-top-bottom-rebound",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce14": {
+      "module": "fantan-capital-and-exit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce15": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce16": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce17": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce18": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce19": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce20": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce21": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce22": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce23": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce24": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce25": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce26": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce27": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce28": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce29": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "ce30": {
+      "module": "fantan-claim-audit",
+      "segment": "B",
+      "verdict": "GO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "反例/失败模式/免责/体系级失效 → 卡片 B 段证据"
+    },
+    "g01": {
+      "module": "fantan-rebound-classification",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/I"
+    },
+    "g02": {
+      "module": "fantan-rebound-classification",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "术语卡（不晋级）：与 g01 重复，合并（见 rejected/r08）",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/I"
+    },
+    "g03": {
+      "module": "fantan-8wave-structure",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/I"
+    },
+    "g04": {
+      "module": "fantan-8wave-structure",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/I"
+    },
+    "g05": {
+      "module": "fantan-8wave-structure",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/I"
+    },
+    "g06": {
+      "module": "fantan-8wave-structure",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/I"
+    },
+    "g07": {
+      "module": "fantan-8wave-structure",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/I"
+    },
+    "g08": {
+      "module": "fantan-8wave-structure",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-8wave-structure",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-8wave-structure/I"
+    },
+    "g09": {
+      "module": "fantan-rebound-classification",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/I"
+    },
+    "g10": {
+      "module": "fantan-rebound-classification",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/I"
+    },
+    "g11": {
+      "module": "fantan-rebound-classification",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/I"
+    },
+    "g12": {
+      "module": "fantan-rebound-classification",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-rebound-classification",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-rebound-classification/I"
+    },
+    "g13": {
+      "module": "fantan-volume-divergence",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-volume-divergence",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-volume-divergence/I"
+    },
+    "g14": {
+      "module": "fantan-top-bottom-rebound",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-top-bottom-rebound",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-top-bottom-rebound/I"
+    },
+    "g15": {
+      "module": "fantan-capital-and-exit",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-capital-and-exit/I"
+    },
+    "g16": {
+      "module": "fantan-volume-divergence",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-volume-divergence",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-volume-divergence/I"
+    },
+    "g17": {
+      "module": "fantan-volume-divergence",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-volume-divergence",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-volume-divergence/I"
+    },
+    "g18": {
+      "module": "fantan-volume-divergence",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-volume-divergence",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-volume-divergence/I"
+    },
+    "g19": {
+      "module": "fantan-claim-audit",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "术语卡（不晋级）：标准有效信号：自造主观判据词（认识论枢纽）",
+      "status": "reference",
+      "mount_point": "fantan-claim-audit/I"
+    },
+    "g20": {
+      "module": "fantan-tangent-signals",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-tangent-signals",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-tangent-signals/I"
+    },
+    "g21": {
+      "module": "fantan-capital-and-exit",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-capital-and-exit/I"
+    },
+    "g22": {
+      "module": "fantan-capital-and-exit",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-capital-and-exit/I"
+    },
+    "g23": {
+      "module": "fantan-capital-and-exit",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-capital-and-exit",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-capital-and-exit/I"
+    },
+    "g24": {
+      "module": "fantan-indicator-signals",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-indicator-signals",
+      "note": "术语卡（不晋级）：并入对应能力卡 I 段",
+      "status": "reference",
+      "mount_point": "fantan-indicator-signals/I"
+    },
+    "g25": {
+      "module": "fantan-claim-audit",
+      "segment": "I",
+      "verdict": "NO",
+      "promotion": "served_by",
+      "canonical_card": "fantan-claim-audit",
+      "note": "术语卡（不晋级）：高胜算：赌场类比推导、零统计验证",
+      "status": "reference",
+      "mount_point": "fantan-claim-audit/I"
+    }
+  },
+  "statistics": {
+    "candidates": 155,
+    "active_capabilities": 8,
+    "promoted_to": 6,
+    "served_by_router": 2,
+    "reference_cards": 61,
+    "rejected_registrations": 8,
+    "entrypoint_count": 7
+  },
+  "boundary": {
+    "user_constraint": "主做可转债+股票；A股单边、不能做空、不能做期货；无禁做品种需剔除",
+    "no_migration": "股票 T+1/10%涨跌停/量价/除权/5~250日均线判据不可平移可转债（T+0、20%/30%临停、强赎/下修、与正股联动、存续期受限）",
+    "no_stat_validation": "高胜算无回测/无样本外/无失败率/无成功率口径；案例全为事后成功图例、零失败复盘、不可证伪",
+    "parameters": "斐波纳契±3、105/150/250均线、KDJ34/90、CCI90、RSI5、10%–30%仓位/3%止损等原封不动照抄，标注2012旧生态、无统计验证",
+    "disclaimer": "方法论评估，不构成投资建议；不得把高胜算/稳定获利当收益保证"
+  }
+}

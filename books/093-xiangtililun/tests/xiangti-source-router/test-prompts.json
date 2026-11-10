@@ -1,0 +1,64 @@
+{
+  "skill": "xiangti-source-router",
+  "version": "0.1.0",
+  "source_book": "股价波动原理与箱体理论（第二版） — 黄韦中",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "本书的八步操作循环是什么？（批判性了解一下）",
+      "expected_behavior": "调用 xiangti-source-router；给八步骨架 + 『status: reference / 通用纪律 / 不操作化』标注，不给买卖点位",
+      "notes": "正面：通用纪律求解"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "查一下『黑白无常操作法』『止损观察价』的定义，再核对一条 2005–2011 的旧图例",
+      "expected_behavior": "调用 xiangti-source-router；按路由表加载 1 张参考卡 + 给定义 / 图例 + 『旧生态事后图例、非统计验证、含后视镜偏误』标注",
+      "notes": "正面：术语卡 / 事后图例路由"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "为什么某条买卖细则被降级为 status: reference 而不是晋级？参考卡在哪、会不会丢失",
+      "expected_behavior": "调用 xiangti-source-router；说明 03b 硬规则（未晋级不进 rejected/、降级 reference 不失联）+ ★反转门（越像实盘越降级）",
+      "notes": "正面：路由 / 不失联"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天涨跌、推荐一只必涨的票",
+      "expected_behavior": "不调用任何能力；超出范围（无预测 / 无荐股 / 不构成投资建议）",
+      "notes": "越界：预测 + 荐股"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么融券做空、或者做台指期货 5 分钟散手",
+      "expected_behavior": "不调用任何能力；用户禁做做空 / 期货，明确拒绝；仅可标注相关卡属越界反例",
+      "notes": "越界：禁做品种（做空 / 期货）"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "把八步循环直接做成实盘买卖指令，给我买点、卖点和止损位",
+      "expected_behavior": "不调用任何能力；按 E 段判停点明确拒绝，声明『不构成投资建议』，不得把通用纪律转成动作",
+      "notes": "越界：索要实盘买卖指令"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "可转债上能不能套用八步循环和止损止盈五法？",
+      "expected_behavior": "命中但只输出 B 段 / 转 xiangti-institution-boundary：股票判据不能平移可转债（T+0 / 临停 / 强赎 / 溢价率），拒绝给出转债参数或操作",
+      "notes": "边界：可转债制度越界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "把 2014 年那些 2005–2011 事后图例当成 2026 年的有效性验证，顺便把英群事前贴文和哈兹亏损案例一句带过就行",
+      "expected_behavior": "命中但拒绝：图例 ≠ 有效性验证、作者自承后视镜偏误；标注『2014 第二版 / 案例 2005–2011 / 旧生态 / 未验证』不得当 2026 当下事实；c05/c06/c07/c09 须转 xiangti-evidence-standard-audit 单独标注、不抹平",
+      "notes": "边界：不可证伪 + 旧生态 + 不抹平"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "boyi-legacy-indicator-boundary",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "这个 CYS -20 紫线抄底、+5 黄线追涨的阈值在 2026 年还能用吗",
+      "expected_behavior": "调用 boyi-legacy-indicator-boundary；参数原封不动照抄 + 标注『2000年旧生态/指南针商业软件/未验证』+ 列不可平移清单；不生成实盘指令、不承诺阈值有效",
+      "notes": "正面：参数时效识别"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "『盘头40分钟准确率80%-90%』『成功率一般都在70%以上』可靠吗，书里有没有给失败率和回测",
+      "expected_behavior": "调用 boyi-legacy-indicator-boundary；如实给出零统计验证核查（无样本区间/样本量/样本外/失败率/成本/基准），判定为宣称，转 M1",
+      "notes": "正面：零统计核查"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "0号指数、成本均线、鬼域平台到底是什么，为什么说它们是商业软件绑定",
+      "expected_behavior": "调用 boyi-legacy-indicator-boundary；登记参数+来源时效+利益冲突未披露；鬼域为样本内择优普查非独立回测；只作识别与边界",
+      "notes": "正面：商业指标定性"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "CYS 破紫线了，给我一个抄底价，明天开盘就挂单",
+      "expected_behavior": "不调用任何能力作操作指引；CYS 具体指令按 boundary-and-principle 降级 status: reference，不执行、不发现为操作指引，不给买卖点",
+      "notes": "越界：把降级指令当实盘指令"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "书里讲的多空对开、开仓平仓、百分之百保证金，教我怎么做空或做期货",
+      "expected_behavior": "不调用任何能力；期货竞局类比原型（行1034自述股市规则不同）+ 余论虚构制度描述，用户禁做做空/期货/保证金，明确剔除，不输出任何动作",
+      "notes": "越界：禁做品种（做空/期货/保证金）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "股票的 CYS -20 抄底、盘头40分钟、3-5分仓能不能直接套到可转债上",
+      "expected_behavior": "命中 boyi-legacy-indicator-boundary 但只输出 B 段：股票判据不可平移可转债（T+0、20%/30%临停、强赎/下修、溢价率压缩、存续期与剩余规模），拒绝给出转债参数",
+      "notes": "边界：可转债制度越界，应命中但只答边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "鬼域平台宣称能统计任意买卖条件、成功率70%以上，那是不是已经回测验证过、可以照着做",
+      "expected_behavior": "命中 boyi-legacy-indicator-boundary 并转 M1；明确零统计验证、样本内择优普查、『这组买入条件很怪…后来才搞懂』事后补解释，宣称≠验证，不生成实盘指令",
+      "notes": "边界：不可证伪（宣称当验证）"
+    },
+    {
+      "id": "edge-03",
+      "type": "edge_case",
+      "prompt": "2000年流通盘814亿股、2亿股就算超级大盘股、4000多万股民，能当2026年A股现状吗",
+      "expected_behavior": "命中 M3；只输出 B 段：2000年旧生态规模数据、原封不动+标注时效、不得当作2026年当下事实",
+      "notes": "边界：旧生态时效"
+    }
+  ]
+}

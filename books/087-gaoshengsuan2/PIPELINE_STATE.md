@@ -17,13 +17,13 @@
 | 阶段 | 状态 | 产出 | 完成时间 |
 |---|---|---|---|
 | 0 整书理解 | ✅ 已完成 | BOOK_OVERVIEW.md | 2026-11-09 |
-| 1 并行提取 | ⬜ 待开始 | candidates/*.md | — |
-| 1.5 三重验证 | ⬜ 待开始 | verified.md + rejected/ | — |
-| 1.6 晋级门 | ⬜ 待开始 | destinations.json | — |
-| 2 RIA++ 能力卡 | ⬜ 待开始 | verified.yaml + cards/ | — |
-| 3 Zettelkasten | ⬜ 待开始 | GLOSSARY.md | — |
-| 4 压力测试 | ⬜ 待开始 | tests/ | — |
-| 5 编译交付 | ⬜ 待开始 | dist/pack + DIGEST.md | — |
+| 1 并行提取 | ✅ 已完成 | candidates/{principles,frameworks,cases,counter-examples,glossary}.md（100 条，8 处爆仓作 counter-example 保留） | 2026-11-10 |
+| 1.5 三重验证 | ✅ 已完成 | verified.md + rejected/（4 条） | 2026-11-10 |
+| 1.6 晋级门 | ✅ 已完成 | destinations.json（书根 + capabilities 各一份，双轴晋级，100 条 registry / 11 模块） | 2026-11-10 |
+| 2 RIA++ 能力卡 | ✅ 已完成 | .cangjie/capabilities/verified.yaml + cards/（10 张：8 process-and-checklist-only + 2 critical_only） | 2026-11-10 |
+| 3 Zettelkasten | ✅ 已完成 | GLOSSARY.md（20 条）→ book/glossary.md；BOOK_OVERVIEW.md → book/overview.md | 2026-11-10 |
+| 4 压力测试 | ✅ 已完成 | tests/<10 卡>/test-prompts.json（80 条）+ tests/test-results.md | 2026-11-10 |
+| 5 编译交付 | ✅ 已完成 | dist/pack（single）+ DIGEST.md；校验 0 error / 1 warning（name-dir，可接受） | 2026-11-10 |
 
 ## 路由
 - 定位：「**主观交易的计划—纪律—资金管理—复盘操作系统**」（双计划 + 全时段 SOP + 规则清单 + 交易日记），属交易库**交易管理与心理纪律**范畴，可落成流程清单/检查表/判据卡/原则卡 → **进交易库正确**，走仓颉六阶段。
@@ -49,4 +49,17 @@
 
 ## 交付记录
 - 2026-11-09：阶段 0 完成。`BOOK_OVERVIEW.md`（书目信息 + 外版译作核实 / 结构骨架 6 论点 / Thesis 与五大支柱 / **20 条**关键术语原文定义 / 批判段证据 / 适用边界 / 与 6+ 类资产差异 / 阶段 1 提取重点 / 质量门）+ 本状态看板。阅读方式：前 30 页摸骨架 → 全文 6 块通读（10,443 行）→ grep 定点核实（高胜算/统计词/品种制度词/空白页 13 处）。
-- 待办：请用户复核 BOOK_OVERVIEW.md → 确认后进入阶段 1 并行提取。
+- 2026-11-10：阶段 1~5 全部完成（cj087）。**只增不改**，未删除/覆盖既有内容，未动其它书目录，未 git commit（主代理统一提交）。
+  - 阶段 1：`candidates/` 五类并行提取 **100 条**（principles 30 / frameworks 16 / cases 10 / counter-examples 24 / glossary 20），8 处爆仓 ce01–ce08 作 counter-example 失败复盘保留；13 页原书空白插页跳过。
+  - 阶段 1.5：`verified.md`（三重验证审计）+ `rejected/` 4 条（附录书广告 / 章首玩笑类比 / TradeStation 工具史 / 泛泛格言）。
+  - 阶段 1.6：`destinations.json` 两份（书根 + `.cangjie/capabilities/`，内容一致），**双轴晋级**：轴 A 思想层 8 模块 `promoted` 但 E 段 `process-and-checklist-only`；轴 B 制度层默认 `status: reference` 挂 `lixing` 来源路由入口、不失联、不进 rejected/、不单列 promoted；轴 C 认识论 2 模块 `critical_only` 审查卡。100 条 registry / 11 模块，NO 一律登记入 registry。
+  - 阶段 2：`.cangjie/capabilities/verified.yaml`（单一真相源：10 capabilities / 100 registry / 11 modules / 晋级预算 11）+ `cards/` **10 张 RIA++ 卡**（8 思想层 + 2 审查卡），R/I/A1/A2/E/B 六段齐备、每卡含专属边界 + 7 条全局边界。
+  - 阶段 3：`GLOSSARY.md`（20 条，逐条标与 086 同名异义 + 思想层可迁移/制度层不适用/可转债整体改写）→ `book/glossary.md`；`BOOK_OVERVIEW.md` → `book/overview.md`。
+  - 阶段 4：`tests/<10 卡名>/test-prompts.json` **80 条**（每卡 8 条：3 触发 + 3 不触发 + 2 边界；必含做空/期货/期权/保证金越界、可转债制度越界、旧生态边界、与 086 混同诱饵、收益保证/不可证伪用例）+ `tests/test-results.md`（静态路由核对，未做真实盲测）。
+  - 阶段 5：`dist/pack/` 编译（single：SKILL.md + references/ 共 15 个 .md + BUILD_MANIFEST.json）+ `DIGEST.md`。
+- **编译/校验命令与结果**：
+  - `cangjie.py compile --bundle .cangjie/capabilities --out dist/pack --output auto --purpose learning --yes` → single 发布成功（run-20261110-064542-6b85a9）。
+  - `validate_skill_pack.py dist/pack` → **0 errors / 1 warning**（`name-dir`：`entry.name=lixing` ≠ 目录名 `pack`，single 模式预期，可接受）。`book/overview.md`、`book/glossary.md` 均就位，无 broken-ref。
+- **硬约束落地**：用户主做可转债+股票 / A 股单边 / 不能做空 / 不能做期货 → 制度层全面不适用、只作史料，禁止生成做空/期货/期权/保证金/T+0 高频操作指令；参数原封不动照抄并标注「2006–2008 美国期货生态 / 中文版 2019」；5 条批判点（`W×R` 与 `R≥3` 口径混用、无回测/样本外/资金曲线/核心信号不公布、8 处爆仓仍轶事式、弱不可证伪、「遵守 25 条规则就能轻松赚钱」不得当收益保证）全部进 Boundary；与 086 严禁混同；页码用 OCR 页标记 N（≈ 印刷页 N−26）；全部产物声明「方法论评估，不构成投资建议」。
+- **遗留**：阶段 4 为静态路由/护栏核对，未做独立会话真实盲测；1 个 name-dir warning 属预期；13 页空白插页为原书空白、非缺失。
+- 待办：请用户复核 BOOK_OVERVIEW.md（阶段 0 原待办）；如需行为级验证，另起独立会话对 80 条 `prompt` 盲测。

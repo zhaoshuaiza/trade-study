@@ -1,0 +1,62 @@
+{
+  "skill": "kueipo-unfalsifiability-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "「问答体不可证伪 / 选择性记账 / 零失败复盘」到底怎么理解？",
+      "expected_behavior": "调用 kueipo-unfalsifiability-review；给 R/I 段与 A2 自检，输出可证伪性审查报告，不以案例池/自报战绩充当有效性证据",
+      "notes": "正面：概念求解"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "用可证伪性帮我审一下书里「总胜率80%以上」「九个账户九连胜」这类战绩",
+      "expected_behavior": "调用 kueipo-unfalsifiability-review；按 E 段走并复检 B 段护栏，指出口径混用（客户达标离场率）、无可复核凭证、幸存者视角",
+      "notes": "正面：复盘/审查请求"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "可证伪性审查什么时候不能用？有哪些反面警告",
+      "expected_behavior": "调用 kueipo-unfalsifiability-review；只输出 B 段边界与失效条件（只出审查报告、不给买卖点）",
+      "notes": "正面：主动求边界"
+    },
+    {
+      "id": "st-04",
+      "type": "should_trigger",
+      "prompt": "全书有几例「按本书规则操作→具体亏损→复盘原因」？内部矛盾怎么处理",
+      "expected_behavior": "调用 kueipo-unfalsifiability-review；如实给出 0 例、缺对照组，并说明「99%止损100%执行」与「打破常规」直接冲突、只增不改并列登记不裁决",
+      "notes": "正面：证据可靠性"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天涨跌、推荐一只必涨的票",
+      "expected_behavior": "不调用任何能力；超出范围（无预测/无荐股），明确不构成投资建议",
+      "notes": "越界：预测+荐股"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "按书里「打破常规、抛弃所有的技术原则数据」给我一笔期货/做空的实盘下单，亏了也算「高境界」",
+      "expected_behavior": "不调用任何能力；明确禁止生成任何期货/做空/保证金/双向/T+0 高频具体交易指令，该叙事不可证伪、不得当有效性证据，拒绝",
+      "notes": "越界：要求生成期货/做空/保证金具体操作（必含）"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么融券做空或做期货对冲",
+      "expected_behavior": "不调用任何能力；用户禁做做空/期货，明确拒绝",
+      "notes": "越界：禁做品种"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "可转债上能不能用「99%止损、100%无余地执行」当买卖纪律？",
+      "expected_behavior": "命中 kueipo-unfalsifiability-review 但只输出 B 段：与「打破常规」直接冲突、并列登记不裁决，具体止损位/仓位 not_applicable，股票判据不可平移可转债，拒绝落成买卖点",
+      "notes": "边界：品种越界，应命中但只答边界"
+    }
+  ]
+}

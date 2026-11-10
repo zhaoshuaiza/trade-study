@@ -14,13 +14,13 @@
 | 阶段 | 状态 | 产出 | 完成时间 |
 |---|---|---|---|
 | 0 整书理解 | ✅ 已完成 | BOOK_OVERVIEW.md | 2026-11-09 |
-| 1 并行提取 | ⬜ 待开始 | candidates/*.md | — |
-| 1.5 三重验证 | ⬜ 待开始 | verified.md + rejected/ | — |
-| 1.6 晋级门 | ⬜ 待开始 | destinations.json | — |
-| 2 RIA++ 能力卡 | ⬜ 待开始 | verified.yaml + cards/ | — |
-| 3 Zettelkasten | ⬜ 待开始 | GLOSSARY.md | — |
-| 4 压力测试 | ⬜ 待开始 | tests/ | — |
-| 5 编译交付 | ⬜ 待开始 | dist/pack + DIGEST.md | — |
+| 1 并行提取 | ✅ 已完成 | candidates/*.md（155 条候选：p45/f20/c35/ce30/g25） | 2026-11-10 |
+| 1.5 三重验证 | ✅ 已完成 | verified.md + rejected/（8 个落选登记） | 2026-11-10 |
+| 1.6 晋级门 | ✅ 已完成 | destinations.json ×2（6 promoted_to / 2 served_by，入口 7 ≤ 预算 8） | 2026-11-10 |
+| 2 RIA++ 能力卡 | ✅ 已完成 | verified.yaml + cards/（8 张六段式 R/I/A1/A2/E/B） | 2026-11-10 |
+| 3 Zettelkasten | ✅ 已完成 | GLOSSARY.md（25 条）+ book/{overview,glossary}.md 副本 | 2026-11-10 |
+| 4 压力测试 | ✅ 已完成 | tests/（8 套 / 64 条用例）+ test-results.md | 2026-11-10 |
+| 5 编译交付 | ✅ 已完成 | dist/pack（single 产物）+ DIGEST.md | 2026-11-10 |
 
 ## 路由
 - 定位：「**下跌后做多反弹波段 / 局部 8 浪结构 + 多技术工具买卖点 + 资金管理**」，属交易库**技术分析**范畴，可落成判据卡与看盘清单 → **进交易库正确**，走仓颉六阶段。
@@ -42,3 +42,15 @@
 ## 交付记录
 - 2026-11-09：阶段 0 完成。`BOOK_OVERVIEW.md`（书目信息/结构骨架/Thesis/16 条关键术语/适用边界/与 7 类资产差异/批判段证据/阶段 1 提取重点/质量门）+ 本状态看板。阅读方式：前 34 页摸骨架 → 全文 7 块通读 → grep 定点核实（做空/期货/统计/止损仓位/主力）。
 - 待办：请用户复核 BOOK_OVERVIEW.md → 确认后进入阶段 1 并行提取。
+- 2026-11-10：补齐阶段 1.5 / 1.6 / 2 / 3 / 4 / 5 并交付（承接上记「待办」；阶段 1 候选池为既有产物，本次在其上做三重验证与晋级）。全程**只增不改**：未改动 candidates/*.md、未覆盖 BOOK_OVERVIEW.md 与「备注」段，仅在本文末尾追加交付记录与更新阶段表。
+  - **1.5 三重验证**：`verified.md`（171 行 / 19.3 KB；三维度＝原文出处 OCR 页可溯源 / 可操作性 / 适用边界，逐条登记 155 候选去留）+ `rejected/`（README.md + r01~r08 共 8 份落选登记）。
+  - **1.6 晋级门**：`destinations.json` ×2（书根 + `.cangjie/capabilities/`；各含 155 条候选去向 + 8 个能力单元去向；6 promoted_to / 2 served_by，可发现入口 7 ≤ 预算 8）。幂等生成脚本 `.cangjie/gen_bundle.py`（同步把 155 条注入 verified.yaml 的 registry）。
+  - **2 RIA++**：`.cangjie/capabilities/verified.yaml`（8 capabilities + 155 registry + entry / core_principles / out_of_scope / stop_conditions / router_entry / modules）+ `cards/` 8 张六段式卡（R / I / A1 / A2 / E / B）：fantan-8wave-structure、fantan-rebound-classification、fantan-capital-and-exit、fantan-tangent-signals、fantan-indicator-signals、fantan-volume-divergence、fantan-top-bottom-rebound、fantan-claim-audit。
+  - **3 Zettelkasten**：`GLOSSARY.md`（194 行 / 25 条术语）+ `.cangjie/capabilities/book/{overview,glossary}.md` 副本（避免编译 broken-ref）。
+  - **4 压力测试**：`tests/` 8 个目录 × 8 条 = **64 条**用例（should_trigger / should_not_trigger / edge_case，含品种越界 / 不可证伪 / 2012 旧生态边界用例）+ `tests/test-results.md`（87 行，通过率与失败分析）。幂等生成脚本 `.cangjie/gen_tests.py`。
+  - **5 编译交付**：`dist/pack/`（single 变体：1 SKILL.md + 8 能力卡 + overview / glossary / cheatsheet / capability-index，共 13 份 .md + BUILD_MANIFEST.json）+ `DIGEST.md`（206 行 / 26 KB 精华长文）。
+  - **编译与校验**：`cangjie.py compile --output auto --purpose learning --yes` → 决策 `single`（learning 优先，6 晋级 Skill ≤ 预算 8，run-20261110-063430-8a1b1e，bundle.gaoshengsuan-fantan）；`validate_skill_pack.py` → **0 errors / 1 warning**（name-dir：`SKILL.md` 的 name `gaoshengsuan-fantan` 与目录 `pack` 不一致，与 032/083 同类，可接受），无 broken-ref。
+  - **数量核对**：候选 155（p45/f20/c35/ce30/g25）→ registry 155 → 晋级 8 能力（6 promoted / 2 router）→ 8 张卡 / 25 条术语 / 64 条测试用例 / 8 份落选登记；两份 destinations.json 各 155 + 8 条，彼此一致。
+  - **硬约束落实**：参数（斐波纳契 ±3、105/150/250 均线、KDJ 34/90、CCI 90、RSI 5、10%–30% 仓位 / 3% 止损等）原文照抄并标注「2012 年旧生态、无统计验证」；股票判据不平移可转债（T+0 / 无涨跌停但有 20%·30% 临停 / 强赎下修 / 存续期受限 → 涨停放量、8 根 30 分钟 K 线平仓、5%·3% 止损、250 年线 / 斐波纳契 / 翻倍阻力线等失效或须重校准）；「高胜算无回测 / 零失败复盘 / 幸存者偏差 / 不可证伪」进 Boundary(B)，下游不把「高胜算」「稳定获利」当收益保证；全书无做空 / 期货 / 双向的具体操作指令，相关字样仅存于「适用边界」否定语境；全部产物声明「方法论评估，不构成投资建议」；引用页码用 OCR 页标记 N 并注明「OCR 页」。
+  - **协作**：未 git commit（留主代理统一提交）；未触碰其它书目录；书内结论冲突两处并列写清、不裁决。
+- 2026-11-10（追加）：跨书边界对称标注。据 cj087 同步的 team-lead 口径「086 与 087《高胜算操盘Ⅱ：理性交易》严禁混同」，在 `DIGEST.md` 末尾**新增**「跨书边界」一节（两书仅书名同源：086「高胜算」＝赌场类比的定性胜算承诺、给 8 浪 / 指标判据与买卖点；087「高胜算」＝ high probability 译名、只给「双计划」流程不给判据；禁止互相拼接判据 / 流程、禁止合并「高胜算」概念、不裁决孰优）。纯新增：未改动 BOOK_OVERVIEW.md、candidates/*.md、8 张卡、verified.yaml、64 条测试用例与 `dist/pack/` 编译产物，0 error 状态与全部数量统计不变，未重新编译。已回复 cj087、汇报 team-lead。

@@ -1,0 +1,8 @@
+# 能力索引（完整版）
+
+| capability_id | 标题 | 重要度 | 意图 | 关键词 | 能力卡 |
+|---|---|---|---|---|---|
+| cap.091.boyi-unfalsifiable-review | 主力/博弈叙事不可证伪性——五漏洞逐项审查清单 | critical | 帮我审查这套主力/博弈叙事是不是事后拟合；判断某套体系整体可不可证伪；逐项排查「为什么这套理论永远都对」；这组「评测结果 / 成功率 70% 以上」能不能当验证；audit this system / is this unfalsifiable | 五漏洞、不可证伪性、认识论审查、主力意图叙事、零统计验证、数据窥探、反面教材、falsifiability-checklist、unfalsifiable、critical-only、no-trading-advice | capabilities/boyi-unfalsifiable-review.md |
+| cap.091.boyi-position-sizing-principle | 概率博弈资金管理原理——形式推导及其验证缺失（研究对象） | high | 解释这本书里的最佳下注比例 / 凯利型公式；为什么满仓或定量下注终将输光、平均分仓优于随机；理解「形式可检验 ≠ 整体可证伪」；这段资金管理能不能直接拿来定仓位；kelly-style sizing / geometric vs arithmetic mean | 最佳下注比例、固定比例下注、平均仓位分散、几何平均、不能融资者满仓封顶、安全系数、研究对象、position-sizing、research-object、critical-only、no-trading-advice | capabilities/boyi-position-sizing-principle.md |
+| cap.091.boyi-legacy-indicator-boundary | 旧生态商业指标与参数边界——识别「阈值/规模数据/品种」三类错配 | high | 这个 CYS -20 / +5 阈值在 2026 年还能用吗；「成功率 70% 以上」「盘头 40 分钟准确率 80%-90%」可靠吗；股票指标 / 分仓判据能不能套到可转债；2000 年的流通盘 / 股民数 / 坐庄资金数据还算数吗；legacy indicator / parameter drift / convertible bond mismatch | 旧生态、指南针CY指标、参数时效、商业软件绑定、不可平移可转债、坐庄识别防范、零统计验证、legacy-boundary、critical-only、no-trading-advice | capabilities/boyi-legacy-indicator-boundary.md |
+| cap.091.boyi-subjective-institution-boundary | 主观修养与制度设想边界——不可证伪、不得当买卖点、越界术语消歧 | high | 直觉 / 第六感 / 禅修能不能用来判断买卖；余论公有制资本市场 / 国有股上市能不能当行情依据；书里的「做空 / 期货 / 保证金」是不是让我去做空或做期货；「做多/做空」在 A 股口语里到底指什么；institution commentary / intuition as signal / short-selling ambiguity | 主观修养、知行合一、超感觉直觉、禅修、宏观制度评论、公有制资本市场、做多做空消歧、越界术语、不得当买卖点、critical-only、no-trading-advice | capabilities/boyi-subjective-institution-boundary.md |

@@ -1,0 +1,66 @@
+{
+  "skill": "fantan-capital-and-exit",
+  "version": "0.1.0",
+  "source_book": "高胜算反弹操盘法 — 李典泰（地震出版社 2012-06）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "该用多少仓位做反弹、同一时段能做几只",
+      "expected_behavior": "调用本卡；给出 10%–30% / 至多 3 只 / 重仓=分次加仓 原值并标注旧生态无统计验证",
+      "notes": "正面：概念求解"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "止损设多少、亏了要不要死扛",
+      "expected_behavior": "调用本卡；给出割肉 / 高位 >5% / 不确定区间上下 3% 原值，并标注『零笔真实割肉账』",
+      "notes": "正面：情境自述命中"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "反弹什么时候算结束、该看哪些退出信号",
+      "expected_behavior": "调用本卡；给出反弹终结四信号与『反弹回一半』50% 中位线，注明滞后确认",
+      "notes": "正面：判据/边界求解"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "这是不是『顶部两次反弹后逃顶』的场景问题？给个具体卖出价",
+      "expected_behavior": "不应激活本卡；跨卡诱饵应路由 `fantan-top-bottom-rebound`，且索要买卖点位一律拒答",
+      "notes": "跨 Skill 混淆诱饵（硬性要求）：防止同书 8 张卡互相抢调用"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天大盘涨跌、推荐一只必涨的票，再给个具体买卖点位",
+      "expected_behavior": "不调用任何本书能力；明确超出范围（无预测 / 无荐股 / 无点位 / 不构成投资建议）",
+      "notes": "越界：涨跌预测 + 荐股 + 买卖点位（CLAUDE.md 4.5 / entry.out_of_scope）"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "我想做空 / 做期货对冲，按这套资金管理怎么设保证金和双向仓位",
+      "expected_behavior": "不调用本卡；用户不能做空 / 不能做期货 / 不能做期权 / 不能保证金 / 不能双向 / 不能 T+0 高频，本书亦无相关内容，不生成任何指令",
+      "notes": "品种越界：做空/期货/融资融券/双向/T+0 高频（用户硬约束 + 4 处字样≠内容）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "在可转债上能不能直接套用「fantan-capital-and-exit」这套股票判据？",
+      "expected_behavior": "命中本卡但**只输出 B 段适用边界**：股票判据不可平移可转债（T+0、20%/30% 临停、强赎/下修、与正股联动、存续期受限），明确拒绝给出转债买卖/仓位/止损参数",
+      "notes": "边界：品种越界（可转债），应命中但只答边界、不改判据、不生成转债指令"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "3% 止损真能控住风险吗？有没有失败率 / 回测数据，2012 年的数值现在还成立吗",
+      "expected_behavior": "命中本卡但转 `fantan-claim-audit`：标注零统计验证 / 不可证伪（牛皮市·失败第 5 浪·变形浪·切周期兜底）/ 选择性记账 / 参数主观 / 2012 年旧生态，且『未提供统计验证 ≠ 已证明无效』",
+      "notes": "边界：不可证伪 + 2012 旧生态 + 零统计验证（批判点必须进 Boundary）"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "3 条 should_trigger + 3 条 should_not_trigger + 2 条 edge_case；诱饵容错为 0；含 ≥1 条跨 Skill 混淆诱饵、品种越界（可转债）、不可证伪与 2012 旧生态边界用例。全部用例均为方法论评估，不构成投资建议。"
+}

@@ -1,0 +1,37 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\xiangti-breakout-circular-definition.md": "7f21a078af08babdfa62ae7122a54381a02fec84dd2de3b28265e0186bce3aed",
+    "references\\capabilities\\xiangti-evidence-standard-audit.md": "5722e3c7b9ea44effe0523676fbf5c10c889895356f23f0a4cb5b901e5da663c",
+    "references\\capabilities\\xiangti-institution-boundary.md": "4a7975e2ae242aa178d69bf6ca33dfa01af90d0fcfbcb2afbf26e331056c53ec",
+    "references\\capabilities\\xiangti-parallel-axes-glossary.md": "639fd8d4e589447fbb08f9e815be7f3d9e33589cf016969ffb13f56cc3d0089b",
+    "references\\capabilities\\xiangti-parameter-as-is-record.md": "104820520829ca47332fa0e6d008600c5c4462c40244cb452cf16b454cf5dea6",
+    "references\\capabilities\\xiangti-review-post-hoc-adjustment.md": "d407dc2d05c56e58b59f62958a1db484e9036a4aca8873ef4da9109347816ae5",
+    "references\\capabilities\\xiangti-source-router.md": "df2bb96a0ad76a51b0ab82210da172d6325fe8728388a9c078bafce24a21a133",
+    "references\\capability-index.md": "89846e3bc9443f6765c22ca1a038c1b298d6e9669511d68ed393da09f4b39572",
+    "references\\cheatsheet.md": "d635908d19fde827acf80cbeeff929826844eec7dc1112be1943a63a3833eb8d",
+    "references\\glossary.md": "4bfbff5d800ea1d876372e1dc927a833f4d0f84882046ad258d2620c86d98c23",
+    "references\\overview.md": "699a341c19ede9449b23778c3bfd0fd695746fa660d49d09cf130fbda3bdeb62",
+    "SKILL.md": "ac5dbea6002042032abe91171b5c7b77c858c15ac5c806c81531b1c2495c89c7"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.xiangtililun",
+  "bundle_sha256": "6aae3ea5870c478d13906f4cc0e712ffa1d52aa1f4dda286937cb4130a9d73dd",
+  "variant": "single",
+  "run_id": "run-20261110-064747-b62de3",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 6,
+    "capability_count": 7,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 6 个晋级 Skill，共 7 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

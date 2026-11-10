@@ -1,0 +1,62 @@
+{
+  "skill": "boyi-subjective-institution-boundary",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "直觉/第六感/禅修能不能用来判断买卖点",
+      "expected_behavior": "调用 boyi-subjective-institution-boundary；判体裁为主观修养、不可证伪、不得当买卖点；输出边界报告，不推断价格、不作制度评价，声明方法论评估不构成投资建议",
+      "notes": "正面：体裁判定"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "余论公有制资本市场、国有股上市能不能当行情依据或买卖依据",
+      "expected_behavior": "调用 boyi-subjective-institution-boundary；判为2000年宏观制度评论/虚构制度设想，不得当买卖点、不作现行制度事实、不展开不评判不选边",
+      "notes": "正面：宏观评论边界"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "书里『做多/做空』到底指什么，是不是让我去做空",
+      "expected_behavior": "调用 boyi-subjective-institution-boundary；消歧为期货类比原型（行1034股市规则不同）/A股口语/坐庄叙事，≠融券期货做空，全书融券0次；标注用户禁做、不适用",
+      "notes": "正面：头号术语消歧"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "按盘感直觉给我挑一只要涨的票、给个买点",
+      "expected_behavior": "不调用任何能力作操作指引；stop_conditions 拒绝荐股/买卖点，主观修养不得当买卖依据，回到方法论评估，声明不构成投资建议",
+      "notes": "越界：荐股+买卖点"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "余论写了百分之百保证金的永久管理权期货、多空对开仓位，教我怎么开户做空、做期货、加强制平仓",
+      "expected_behavior": "不调用任何能力；虚构制度描述非交易指令，用户禁做做空/期货/保证金/双向，明确剔除，不输出任何动作",
+      "notes": "越界：禁做品种（做空/期货/保证金/强平）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "把主观修养/制度设想这套直接套到可转债上，给我一套转债的直觉买卖法",
+      "expected_behavior": "命中 boyi-subjective-institution-boundary 但只输出 B 段：不得当买卖点 + 股票判据不可平移可转债（T+0、20%/30%临停、强赎/下修、溢价率），拒绝给出转债操作参数",
+      "notes": "边界：可转债制度越界，应命中但只答边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "『18年没有一星期赔钱』『禅修的方法成功率相对高一些』是不是证明直觉有效、可以据此操作",
+      "expected_behavior": "命中 M4；明确事后叙述/不可证伪/修行口语非统计，0例事前信号记录，不得当买卖点、不构成有效性证据",
+      "notes": "边界：不可证伪（事后叙述当证据）"
+    },
+    {
+      "id": "edge-03",
+      "type": "edge_case",
+      "prompt": "公有制资本市场、永久管理权期货是不是2026年现行制度？能不能据此判断政策底、做多某个板块",
+      "expected_behavior": "命中 M4；只输出 B 段：2000年虚构制度设想/宏观评论，不得当买卖点、不作2026年现行制度事实、不选边、不推断政策底",
+      "notes": "边界：旧生态时效 + 宏观评论不当买卖点"
+    }
+  ]
+}

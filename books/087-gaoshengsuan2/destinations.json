@@ -1,0 +1,1154 @@
+{
+  "bundle_id": "bundle.gaoshengsuan2",
+  "book": {
+    "source_id": "src-main-book",
+    "title": "高胜算操盘Ⅱ：理性交易",
+    "author": "[美] 马塞尔·林克（Marcel Link）著，范纯海·张毅 译，康民 校译（外版译作，High Probability Trading 系列续作）",
+    "source_pack": "books/087-gaoshengsuan2",
+    "publisher": "山西人民出版社「舵手经典 110」2019-03（成稿 2006–2008 美国次贷危机期间）",
+    "source_note": "source.txt 539400 字节 / 10443 行 / 348 页 OCR，含 `===== 第N页 =====` 分页标记；p36/48/68/88/146/176/232/248/266/288/308/326/340 共 13 页为原书空白插页（标 `[本页无文字内容…]`，非缺失，已跳过）。阶段 0 判定：外版译作、主观交易的计划—纪律—资金管理—复盘操作系统；拒绝教入场系统、给流程不给判据；思想层可迁移、制度层（做空/期货/期权/保证金/T+0 高频/2007–2008 美股商品）全面不适用；可转债判据不能平移；「高胜算」无统计验证、核心信号黑箱、弱不可证伪；与 086 严禁混同。"
+  },
+  "promotion_logic": "dual-axis",
+  "promotion_logic_note": "思想层可迁移→promoted 但 E 段只能流程/检查表/参数框架/自检/条款改写（process-and-checklist-only）；制度层全面不适用→status:reference 挂 lixing 路由入口、不进 rejected、不失联；统计验证缺位/收益保证/不可证伪→critical_only 审查卡。GO 不含任何做空/期货/期权/保证金/T+0 高频操作指令。",
+  "critical_only_note": "8 个思想层模块 process-and-checklist-only；2 个审查模块 + 1 个 router critical_only:true；全部 no_trading_advice:true",
+  "no_trading_advice": true,
+  "no_live_order_generation": true,
+  "no_short_no_futures_no_options_no_margin_no_t0": true,
+  "description": "仅方法论评估/流程自检/批判性研究，不构成投资建议；不生成做空/期货/期权/保证金/T+0 高频或实盘买卖下单指令、不把高胜算/遵守25条规则就能轻松赚钱当收益保证。",
+  "registry_convention": "NO 一律 status:reference + mount_point 登记入 registry，不进 rejected/、不单列 promoted；4 条不适合 skill 化内容单列 rejected/；8 处爆仓 ce01-ce08 作 counter-example 保留。",
+  "dual_axis": {
+    "axis_A_idea_layer": {
+      "verdict": "promoted",
+      "actionable_scope": "process-and-checklist-only",
+      "member_modules": [
+        "lixing-money-management",
+        "lixing-dual-plan",
+        "lixing-trading-day-sop",
+        "lixing-discipline-journal",
+        "lixing-stop-loss-methods",
+        "lixing-expectancy-verification",
+        "lixing-overtrading-guard",
+        "lixing-know-your-market"
+      ]
+    },
+    "axis_B_institution_layer": {
+      "verdict": "reference-or-audit-evidence",
+      "no_executable_action": true,
+      "handling": "默认 status:reference 作史料，挂 lixing 来源路由入口不失联、不进 rejected/；仅当能回答制度前提冲突审查时作 lixing-institutional-boundary 证据卡"
+    },
+    "axis_C_epistemology": {
+      "verdict": "promoted-as-critical-audit",
+      "critical_only": true,
+      "member_modules": [
+        "lixing-institutional-boundary",
+        "lixing-claims-audit"
+      ]
+    }
+  },
+  "promotion_budget": 11,
+  "modules": {
+    "lixing-money-management": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "资金管理与风险参数判据卡：先定止损再反推仓位/每笔≤5%/仓位≤50%/≤3-6品种/不摊平不倒金字塔/连亏休息/±25%重估/守住本金",
+      "actionable_scope": "process-and-checklist-only",
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    },
+    "lixing-dual-plan": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "双计划框架：交易计划（长期制度文件）vs 操作计划（每日动态）+ 10参数 + 10大好处 + 每日行动计划表",
+      "actionable_scope": "process-and-checklist-only",
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    },
+    "lixing-trading-day-sop": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "交易日全时段SOP与if-then预案：收盘后→开盘前→盘中→收盘后 + 5时点复查风险 + 情景分支表",
+      "actionable_scope": "process-and-checklist-only",
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    },
+    "lixing-discipline-journal": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "纪律/25条规则/交易日记10问/统计遵守违反/好交易·糟糕交易·放任交易/空仓也是一种仓位",
+      "actionable_scope": "process-and-checklist-only",
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    },
+    "lixing-stop-loss-methods": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "4类止损方法/真实止损单vs心理止损/跟踪止损/进场前先定出场/截断亏损让利润奔跑",
+      "actionable_scope": "process-and-checklist-only",
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    },
+    "lixing-expectancy-verification": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "统计验证意识清单（模拟测试/正期望值/样本外/扣成本/最大连续亏损）+ W×R 门槛（须重估）",
+      "actionable_scope": "process-and-checklist-only",
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    },
+    "lixing-overtrading-guard": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "防过度交易三形式/空仓也是一种仓位/只做高把握机会/风格匹配/交易学费",
+      "actionable_scope": "process-and-checklist-only",
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    },
+    "lixing-know-your-market": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "了解你自己/了解你的市场（框架可迁移但内容须整体改写为可转债强赎/下修/转股价值·溢价率/纯债价值/剩余规模/信用评级/正股联动）",
+      "actionable_scope": "process-and-checklist-only",
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    },
+    "lixing-institutional-boundary": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "制度前提审查：识别做空/期货/期权/保证金/T+0高频/旧生态/可转债判据平移与用户品种是否冲突（审查工具）",
+      "critical_only": true,
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    },
+    "lixing-claims-audit": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "theme": "宣称与不可证伪性审查：W×R口径混用/无回测无绩效统计/弱不可证伪/8处爆仓轶事式/收益保证宣称/与086严禁混同（审查工具）",
+      "critical_only": true,
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    },
+    "lixing": {
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "router",
+      "theme": "来源路由入口：全部status:reference制度史料/术语/案例/边界注脚 + 与086同名异义统一入口，不失联",
+      "critical_only": true,
+      "no_trading_advice": true,
+      "no_live_order_generation": true
+    }
+  },
+  "rejected": [
+    "r01-appendix-book-ads",
+    "r02-chapter-jokes-analogies",
+    "r03-tool-history-tradestation",
+    "r04-universal-platitudes"
+  ],
+  "destinations": {
+    "f01": {
+      "module": "lixing-dual-plan",
+      "segment": "R",
+      "promotion": "promoted_to",
+      "canonical_card": "dual-plan",
+      "verdict": "GO",
+      "note": "轴A 双计划锚点：交易计划vs操作计划二分，强跨域；与086给判据相反",
+      "destination": "promoted"
+    },
+    "f02": {
+      "module": "lixing-dual-plan",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "dual-plan",
+      "verdict": "GO",
+      "note": "行动计划10大好处折进M2 I段",
+      "destination": "promoted"
+    },
+    "f03": {
+      "module": "lixing-dual-plan",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "dual-plan",
+      "verdict": "GO",
+      "note": "交易计划10参数折进M2；『时间框架』含1/2/5分钟图属制度层不适用须标注",
+      "destination": "promoted"
+    },
+    "f04": {
+      "module": "lixing-trading-day-sop",
+      "segment": "A2",
+      "promotion": "served_by",
+      "canonical_card": "trading-day-sop",
+      "verdict": "GO",
+      "note": "每日行动计划表7字段折进M3；目标点纯粹是猜测须标注",
+      "destination": "promoted"
+    },
+    "f05": {
+      "module": "lixing-trading-day-sop",
+      "segment": "R",
+      "promotion": "promoted_to",
+      "canonical_card": "trading-day-sop",
+      "verdict": "GO",
+      "note": "轴A 四时段SOP+5时点复查锚点；新闻/海外市场/夜间电子盘/FOMC属旧生态不适用",
+      "destination": "promoted"
+    },
+    "f06": {
+      "module": "lixing-trading-day-sop",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "trading-day-sop",
+      "verdict": "GO",
+      "note": "if-then情景预案折进M3；示例做空/反转仓位/加仓合约只作史料",
+      "destination": "promoted"
+    },
+    "f07": {
+      "module": "lixing-expectancy-verification",
+      "segment": "R",
+      "promotion": "promoted_to",
+      "canonical_card": "expectancy-verification",
+      "verdict": "GO",
+      "note": "轴A W×R锚点；口径混用/须重估，参数标2006-2008美国期货生态",
+      "destination": "promoted"
+    },
+    "f08": {
+      "module": "lixing-money-management",
+      "segment": "R",
+      "promotion": "promoted_to",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "轴A 资金管理参数体系锚点（最高优先级）；纯抽象参数可迁移、须重估振幅滑点",
+      "destination": "promoted"
+    },
+    "f09": {
+      "module": "lixing-money-management",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "先定止损再反推仓位算法+表15.1；表内具体品种份数是旧生态数值不适用",
+      "destination": "promoted"
+    },
+    "f10": {
+      "module": "lixing-stop-loss-methods",
+      "segment": "R",
+      "promotion": "promoted_to",
+      "canonical_card": "stop-loss-methods",
+      "verdict": "GO",
+      "note": "轴A 4类止损/真实止损单锚点；可转债临停跳空穿透须标注",
+      "destination": "promoted"
+    },
+    "f11": {
+      "module": "lixing-discipline-journal",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "CONDITIONAL",
+      "note": "规则四项+25条折进M4；『遵守25条就能轻松赚钱』收益保证须拆穿转claims-audit",
+      "needs_review": true,
+      "destination": "promoted"
+    },
+    "f12": {
+      "module": "lixing-discipline-journal",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "GO",
+      "note": "交易日记10问+统计遵守/违反次数折进M4",
+      "destination": "promoted"
+    },
+    "f13": {
+      "module": "lixing-expectancy-verification",
+      "segment": "R",
+      "promotion": "promoted_to",
+      "canonical_card": "expectancy-verification",
+      "verdict": "GO",
+      "note": "轴A 统计验证清单锚点；作者要求读者验证却未给本方法回测报告",
+      "destination": "promoted"
+    },
+    "f14": {
+      "module": "lixing-know-your-market",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "know-your-market",
+      "verdict": "CONDITIONAL",
+      "note": "框架可迁移但第6章期货条款须整体改写为可转债强赎/下修/转股价值·溢价率/纯债价值/剩余规模/信用评级/正股联动",
+      "needs_review": true,
+      "destination": "promoted"
+    },
+    "f15": {
+      "module": "lixing-discipline-journal",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "GO",
+      "note": "好交易/亏损/糟糕/放任交易折进M4；弱不可证伪进B与claims-audit",
+      "destination": "promoted"
+    },
+    "f16": {
+      "module": "lixing-overtrading-guard",
+      "segment": "R",
+      "promotion": "promoted_to",
+      "canonical_card": "overtrading-guard",
+      "verdict": "GO",
+      "note": "轴A 防过度交易三形式+五星评级锚点；连续在市/保证金系统属制度层不适用",
+      "destination": "promoted"
+    },
+    "p01": {
+      "module": "lixing-stop-loss-methods",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "stop-loss-methods",
+      "verdict": "GO",
+      "note": "进场前先定出场；可转债临停跳空使按预设价出场可能穿透",
+      "destination": "promoted"
+    },
+    "p02": {
+      "module": "lixing-money-management",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "资金管理比选机会更重要（4处独立语境）；必要非充分条件",
+      "destination": "promoted"
+    },
+    "p03": {
+      "module": "lixing-money-management",
+      "segment": "E",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "先定止损再反推仓位；禁止先定仓位倒推止损",
+      "destination": "promoted"
+    },
+    "p04": {
+      "module": "lixing-money-management",
+      "segment": "E",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "每笔≤5%/仓位≤50%/≤3-6品种；参数原封不动照抄+标2006-2008美国期货生态+须重估",
+      "destination": "promoted"
+    },
+    "p05": {
+      "module": "lixing-money-management",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "不向下摊平/不倒金字塔",
+      "destination": "promoted"
+    },
+    "p06": {
+      "module": "lixing-money-management",
+      "segment": "E",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "单日单周最大亏损+连亏7天/10笔强制休息；作者经验参数须标注",
+      "destination": "promoted"
+    },
+    "p07": {
+      "module": "lixing-money-management",
+      "segment": "E",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "本金±25%重估参数；经验阈值须标注",
+      "destination": "promoted"
+    },
+    "p08": {
+      "module": "lixing-expectancy-verification",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "expectancy-verification",
+      "verdict": "GO",
+      "note": "W×R>0.5/1.5与R≥3门槛；两口径混用/2:1破例/须重估",
+      "destination": "promoted"
+    },
+    "p09": {
+      "module": "lixing-discipline-journal",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "GO",
+      "note": "好交易可能亏钱/决策质量≠盈亏；弱不可证伪进B与claims-audit；与086不混同",
+      "destination": "promoted"
+    },
+    "p10": {
+      "module": "lixing-overtrading-guard",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "overtrading-guard",
+      "verdict": "GO",
+      "note": "空仓也是一种仓位；25-40笔/100笔为T+0日内高频口径不适用",
+      "destination": "promoted"
+    },
+    "p11": {
+      "module": "lixing-discipline-journal",
+      "segment": "A2",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "GO",
+      "note": "为每笔交易找理由/理由失效即出场",
+      "destination": "promoted"
+    },
+    "p12": {
+      "module": "lixing-stop-loss-methods",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "stop-loss-methods",
+      "verdict": "GO",
+      "note": "截断亏损让利润奔跑/亏损目标<盈利目标；可转债强赎压制上沿",
+      "destination": "promoted"
+    },
+    "p13": {
+      "module": "lixing-money-management",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "守住宝贵的本金（作者自定义术语）",
+      "destination": "promoted"
+    },
+    "p14": {
+      "module": "lixing-expectancy-verification",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "expectancy-verification",
+      "verdict": "GO",
+      "note": "使用一个已经证明能赚钱的策略/正期望值前提；作者本人核心信号不公布",
+      "destination": "promoted"
+    },
+    "p15": {
+      "module": "lixing-discipline-journal",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "GO",
+      "note": "纪律外置于计划、可训练、持续一致；补032操作化缺口",
+      "destination": "promoted"
+    },
+    "p16": {
+      "module": "lixing-discipline-journal",
+      "segment": "A2",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "CONDITIONAL",
+      "note": "考虑点位而不是钱/那又怎么样/设想亏损；对小资金散户可能有害须标注",
+      "needs_review": true
+    },
+    "p17": {
+      "module": "lixing-overtrading-guard",
+      "segment": "A2",
+      "promotion": "served_by",
+      "canonical_card": "overtrading-guard",
+      "verdict": "GO",
+      "note": "按风格交易/做最擅长/交易学费",
+      "destination": "promoted"
+    },
+    "p18": {
+      "module": "lixing-discipline-journal",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "GO",
+      "note": "期望不是策略/保持简单；工具细节引用021/090专门资产",
+      "destination": "promoted"
+    },
+    "p19": {
+      "module": "lixing-claims-audit",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "CONDITIONAL",
+      "note": "消息是给酒保的/反跟庄（与089立场相反）；不覆盖基本面，不作对政策/估值的否定",
+      "needs_review": true
+    },
+    "p20": {
+      "module": "lixing-discipline-journal",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "CONDITIONAL",
+      "note": "把亏损看作成本/交易学费；与连亏休息/防过度交易内在张力",
+      "needs_review": true
+    },
+    "p21": {
+      "module": "lixing-discipline-journal",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "CONDITIONAL",
+      "note": "常识级不贪婪/不恐惧/不追逐市场；V3独特性不足，见rejected/r04，仅作25条规则子项",
+      "needs_review": true
+    },
+    "p22": {
+      "module": "lixing-know-your-market",
+      "segment": "A2",
+      "promotion": "served_by",
+      "canonical_card": "know-your-market",
+      "verdict": "CONDITIONAL",
+      "note": "技术面确认基础面/不交易流动性差品种；『基础面』须整体改写为可转债条款",
+      "needs_review": true
+    },
+    "p23": {
+      "module": "lixing-know-your-market",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "know-your-market",
+      "verdict": "GO",
+      "note": "价格有记忆（交易者有记忆）；强赎/下修使前高前低/长期趋势线失去长期可比性",
+      "destination": "promoted"
+    },
+    "p24": {
+      "module": "lixing",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "source-router",
+      "verdict": "NO",
+      "note": "NO 制度层：给交易一个期限/时间止损30分钟是T+0日内期货口径，股票T+1不可照搬，只作史料",
+      "status": "reference",
+      "mount_point": "lixing/B"
+    },
+    "p25": {
+      "module": "lixing-claims-audit",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "提高成功率6法与『与数学无关』自相矛盾；口径不严谨核心证据",
+      "destination": "promoted"
+    },
+    "p26": {
+      "module": "lixing-dual-plan",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "dual-plan",
+      "verdict": "GO",
+      "note": "拒绝教入场系统/给流程不给判据/核心信号黑箱；与086严禁混同",
+      "destination": "promoted"
+    },
+    "p27": {
+      "module": "lixing-dual-plan",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "dual-plan",
+      "verdict": "GO",
+      "note": "理性交易=事先决策/去赌博化",
+      "destination": "promoted"
+    },
+    "p28": {
+      "module": "lixing-trading-day-sop",
+      "segment": "E",
+      "promotion": "served_by",
+      "canonical_card": "trading-day-sop",
+      "verdict": "GO",
+      "note": "为风险做计划/5时点复查；中午/临近收盘对应美股下午4点收盘旧生态",
+      "destination": "promoted"
+    },
+    "p29": {
+      "module": "lixing",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "source-router",
+      "verdict": "NO",
+      "note": "NO ★制度层：同一市场多空两种观点/做空整节，用户A股单边不能做空，禁止生成做空指令，只作史料",
+      "status": "reference",
+      "mount_point": "lixing/B"
+    },
+    "p30": {
+      "module": "lixing-claims-audit",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "『遵守25条规则就能轻松赚钱』收益保证宣称；必要非充分条件，不得当承诺",
+      "destination": "promoted"
+    },
+    "c01": {
+      "module": "lixing-dual-plan",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "dual-plan",
+      "verdict": "GO",
+      "note": "约翰vs哈利原油（有计划vs无计划）折进M2 A1；原油期货为旧生态、实时记录非统计验证",
+      "destination": "promoted"
+    },
+    "c02": {
+      "module": "lixing-trading-day-sop",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "trading-day-sop",
+      "verdict": "CONDITIONAL",
+      "note": "2007/12道琼斯迷你逐日实时交易；if-then写法可迁移，但加仓5份合约/反转仓位/做空为制度层只作史料",
+      "needs_review": true
+    },
+    "c03": {
+      "module": "lixing",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "source-router",
+      "verdict": "NO",
+      "note": "NO ★制度层：2008/1做多vs布鲁斯做空同一市场，依赖做空/双向，用户禁做，只作史料；不得生成做空指令",
+      "status": "reference",
+      "mount_point": "lixing/A1"
+    },
+    "c04": {
+      "module": "lixing",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "source-router",
+      "verdict": "NO",
+      "note": "NO ★制度层：开盘30分钟突破/每天200笔/4393份合约/1-2-5分钟图，T+0高频期货生态，禁止生成T+0高频指令",
+      "status": "reference",
+      "mount_point": "lixing/A1"
+    },
+    "c05": {
+      "module": "lixing",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "source-router",
+      "verdict": "NO",
+      "note": "NO ★制度层：FOMC降息75基点/跳空/夜间电子盘，2006-2008美国期货生态，不作宏观交易依据",
+      "status": "reference",
+      "mount_point": "lixing/A1"
+    },
+    "c06": {
+      "module": "lixing-overtrading-guard",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "overtrading-guard",
+      "verdict": "CONDITIONAL",
+      "note": "小麦朋友5万利润回吐（倒金字塔+重仓）折进M7 A1；小麦期货旧生态，亦见ce06",
+      "needs_review": true
+    },
+    "c07": {
+      "module": "lixing-expectancy-verification",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "expectancy-verification",
+      "verdict": "GO",
+      "note": "TradeStation模拟测试/防过拟合/样本外折进M6 A1；软件版本史料须标旧生态",
+      "destination": "promoted"
+    },
+    "c08": {
+      "module": "lixing-claims-audit",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "第102/227-228页反幸存者偏差自省；最诚实认识论表态但无逐笔账本/净绩效",
+      "destination": "promoted"
+    },
+    "c09": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "source-router",
+      "verdict": "NO",
+      "note": "NO 时效史料：2008/3/17交稿日/译者后记实时记录证据；引用须标2006-2008美国期货生态/中文版2019",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "c10": {
+      "module": "lixing-money-management",
+      "segment": "A2",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "CONDITIONAL",
+      "note": "多品种管理/相关品种视作1个；可迁移到可转债正股—转债联动合并计风险",
+      "needs_review": true
+    },
+    "ce01": {
+      "module": "lixing-money-management",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "★8处爆仓1：22岁场内透支1.3万美元半仓；失败复盘保留；保证金透支为制度层只作史料",
+      "destination": "promoted"
+    },
+    "ce02": {
+      "module": "lixing-stop-loss-methods",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "stop-loss-methods",
+      "verdict": "GO",
+      "note": "★8处爆仓2：8000美元炭疽恐慌止损单穿透；可转债临停跳空同样穿透真实止损单",
+      "destination": "promoted"
+    },
+    "ce03": {
+      "module": "lixing-money-management",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "★8处爆仓3：1万→2万→重仓10份→3000美元资金管理失控",
+      "destination": "promoted"
+    },
+    "ce04": {
+      "module": "lixing-money-management",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "GO",
+      "note": "★8处爆仓4：一天1.2万/一周7万美元无熔断连亏不止",
+      "destination": "promoted"
+    },
+    "ce05": {
+      "module": "lixing",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "source-router",
+      "verdict": "NO",
+      "note": "NO ★8处爆仓5+制度层：2008/2标普期权2天亏2万美元、注意力无法集中；期权为用户禁用工具，禁止生成期权指令，只作史料（失败复盘保留）",
+      "status": "reference",
+      "mount_point": "lixing/A1"
+    },
+    "ce06": {
+      "module": "lixing-overtrading-guard",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "overtrading-guard",
+      "verdict": "GO",
+      "note": "★8处爆仓6：小麦朋友5万利润一周回吐（倒金字塔+重仓）；失败复盘保留",
+      "destination": "promoted"
+    },
+    "ce07": {
+      "module": "lixing",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "source-router",
+      "verdict": "NO",
+      "note": "NO ★8处爆仓7+制度层：雅虎5000股隔夜跳空可能亏3万、美股无涨跌停/夜间电子盘；只作史料（失败复盘保留）",
+      "status": "reference",
+      "mount_point": "lixing/A1"
+    },
+    "ce08": {
+      "module": "lixing-discipline-journal",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "GO",
+      "note": "★8处爆仓8：回吐600点账面利润（放任的交易）；失败复盘保留",
+      "destination": "promoted"
+    },
+    "ce09": {
+      "module": "lixing-claims-audit",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "W×R与R≥3口径混用/2:1破例；批判必进Boundary",
+      "destination": "promoted"
+    },
+    "ce10": {
+      "module": "lixing-claims-audit",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "『提高成功率与数学无关』vs W×R 自相矛盾",
+      "destination": "promoted"
+    },
+    "ce11": {
+      "module": "lixing-claims-audit",
+      "segment": "R",
+      "promotion": "promoted_to",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "轴C 宣称审查锚点：无回测报告/无样本外结果表/无资金曲线/核心入场信号不公布",
+      "destination": "promoted"
+    },
+    "ce12": {
+      "module": "lixing-claims-audit",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "『好交易可能亏钱』弱不可证伪性；同时进discipline-journal B",
+      "destination": "promoted"
+    },
+    "ce13": {
+      "module": "lixing-claims-audit",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "『遵守25条规则就能轻松赚钱』vs『无正期望值时资金管理无用』vs本人8处爆仓；最强反对意见",
+      "destination": "promoted"
+    },
+    "ce14": {
+      "module": "lixing-stop-loss-methods",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "stop-loss-methods",
+      "verdict": "GO",
+      "note": "止损单按价成交假设被跌停/跳空/扫单/人性弱点打脸；可转债临停穿透",
+      "destination": "promoted"
+    },
+    "ce15": {
+      "module": "lixing-claims-audit",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "『可能利润纯粹是猜测』/胜率来源不统一/参数主观",
+      "destination": "promoted"
+    },
+    "ce16": {
+      "module": "lixing-claims-audit",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "CONDITIONAL",
+      "note": "模拟测试不代表未来/完美数据过拟合，作者自我反驳；防过拟合清单仍可迁移M6",
+      "needs_review": true
+    },
+    "ce17": {
+      "module": "lixing-claims-audit",
+      "segment": "A1",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "8处爆仓实时记录但轶事式无逐笔账本；风险等级低于086但不可独立复算",
+      "destination": "promoted"
+    },
+    "ce18": {
+      "module": "lixing-discipline-journal",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "CONDITIONAL",
+      "note": "交易学费/把亏损看作成本 vs 防过度交易/连亏休息内在张力；小资金散户可能有害",
+      "needs_review": true
+    },
+    "ce19": {
+      "module": "lixing-institutional-boundary",
+      "segment": "R",
+      "promotion": "promoted_to",
+      "canonical_card": "institutional-boundary",
+      "verdict": "GO",
+      "note": "轴B→C 制度前提审查锚点：制度层全面不适用清单（做空/期货/期权/保证金/T+0高频/旧生态）",
+      "destination": "promoted"
+    },
+    "ce20": {
+      "module": "lixing-institutional-boundary",
+      "segment": "I",
+      "promotion": "served_by",
+      "canonical_card": "institutional-boundary",
+      "verdict": "GO",
+      "note": "可转债判据不能平移：临停/强赎下修/正股联动/T+0冲突；Boundary专节",
+      "destination": "promoted"
+    },
+    "ce21": {
+      "module": "lixing-claims-audit",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "GO",
+      "note": "与086严禁混同：书名同源内容完全不同，禁止拼8浪进双计划；同时进dual-plan B",
+      "destination": "promoted"
+    },
+    "ce22": {
+      "module": "lixing-institutional-boundary",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "institutional-boundary",
+      "verdict": "GO",
+      "note": "时代局限2006-2008美国期货生态/中文版2019；全部引用须标注",
+      "destination": "promoted"
+    },
+    "ce23": {
+      "module": "lixing-institutional-boundary",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "institutional-boundary",
+      "verdict": "GO",
+      "note": "立场盲点：美国期货/日内/主观视角、全职盯盘假设对非全职不现实、不能做空时不处理",
+      "destination": "promoted"
+    },
+    "ce24": {
+      "module": "lixing-claims-audit",
+      "segment": "B",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "CONDITIONAL",
+      "note": "市场波动可预测/价格有记忆等未证假设、循环论证；长期盈利充分条件未证明",
+      "needs_review": true
+    },
+    "g01": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "dual-plan",
+      "verdict": "NO",
+      "note": "术语卡：交易计划=长期稳定顶层制度文件（策略+资金管理），与086无此二分；与086同名异义",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g02": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "dual-plan",
+      "verdict": "NO",
+      "note": "术语卡：操作/行动计划=每日动态，作者核心创新；与086异义",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g03": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "NO",
+      "note": "术语卡★：高胜算=high probability译名/定性机会，与086自创定性承诺名同实异，严禁混同；弱不可证伪",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g04": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "expectancy-verification",
+      "verdict": "NO",
+      "note": "术语卡：W×R，两口径混用/须重估，与086异义",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g05": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "expectancy-verification",
+      "verdict": "NO",
+      "note": "术语卡：胜率/成功率/正确率=笔数比例，40%-50%无准确数值，与086异义",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g06": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "expectancy-verification",
+      "verdict": "NO",
+      "note": "术语卡：正期望值=前提性硬约束，作者要求读者验证自己却不给绩效统计",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g07": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "expectancy-verification",
+      "verdict": "NO",
+      "note": "术语卡：模拟测试/回溯测试含样本外意识，作者未对自己方法给回测结果",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g08": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "NO",
+      "note": "术语卡：仓位大小=风险金额÷止损距离反推，表15.1为旧生态数值不适用",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g09": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "stop-loss-methods",
+      "verdict": "NO",
+      "note": "术语卡：止损=一套出场制度（4类/真实单/跟踪），作者承认跌停跳空止损失效",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g10": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "money-management",
+      "verdict": "NO",
+      "note": "术语卡：守住宝贵的本金=作者自定义术语，与086异义",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g11": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "NO",
+      "note": "术语卡：交易日记=行为模式识别+纪律量化工具（10问+统计遵守违反）",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g12": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "NO",
+      "note": "术语卡：纪律外置于计划、可训练、持续一致；与032上下位",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g13": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "NO",
+      "note": "术语卡：好/亏损/糟糕/放任的交易，决策质量≠盈亏，弱不可证伪",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g14": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "overtrading-guard",
+      "verdict": "NO",
+      "note": "术语卡：空仓也是一种仓位；25-40笔/100笔为T+0高频口径不适用",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g15": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "overtrading-guard",
+      "verdict": "NO",
+      "note": "术语卡：过度交易三形式+自欺欺人；可转债T+0频繁回转冲突",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g16": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "trading-day-sop",
+      "verdict": "NO",
+      "note": "术语卡：拟定情况/if-then情景预案，示例含做空/反转仓位/日内只作史料",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g17": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "dual-plan",
+      "verdict": "NO",
+      "note": "术语卡：系统=一致遵守的规则集（主观系统亦可），与086具体入场形态体系异义",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g18": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "discipline-journal",
+      "verdict": "NO",
+      "note": "术语卡：交易学费=把初期亏损正名为成本，与连亏休息内在张力",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g19": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "know-your-market",
+      "verdict": "NO",
+      "note": "术语卡：价格有记忆=交易者有记忆；强赎/下修使前高前低/长期趋势线失去可比性",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    },
+    "g20": {
+      "module": "lixing",
+      "segment": "R",
+      "promotion": "served_by",
+      "canonical_card": "claims-audit",
+      "verdict": "NO",
+      "note": "术语卡：提高成功率6法与『与数学无关』自相矛盾",
+      "status": "reference",
+      "mount_point": "lixing/R"
+    }
+  }
+}

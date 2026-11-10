@@ -1,0 +1,40 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\lixing-claims-audit.md": "b3da73027a79bd9fc72ffa4acee43f9535291df7124e4c51d63ba011459eeea7",
+    "references\\capabilities\\lixing-discipline-journal.md": "ca9d8aeba51d9880bbb54288812740342fc3da6185024ed0e554677136f81f37",
+    "references\\capabilities\\lixing-dual-plan.md": "dcb51413b875850dce3a83ec5712e69737addf5a80c7acc35ea0ac81407ff87f",
+    "references\\capabilities\\lixing-expectancy-verification.md": "7a469278956737edaa59d7f0ad8d0de5cf266950cac52b404e67fa241650a6b5",
+    "references\\capabilities\\lixing-institutional-boundary.md": "92d9943acb42e2c40e3fbe6183230bd024ed0e925cd6172fd5446ec75b1a40ca",
+    "references\\capabilities\\lixing-know-your-market.md": "604a40e8993224b66d2eb6d68deba2cc03b7b32afd05f85b3335ee64385fcf65",
+    "references\\capabilities\\lixing-money-management.md": "154d8cfa51fe7342d5aef49e31a9bf7aeaee9faa9b8aed5ee6e5284d3e779e38",
+    "references\\capabilities\\lixing-overtrading-guard.md": "2117f8b8e3f1bb284a42790fe8a324f0f25bc4f51d971e49adf27d9a41f1198e",
+    "references\\capabilities\\lixing-stop-loss-methods.md": "fcf8fc3ec5b97fcff906a7324c551f1ff046218ab393768162178c523502be19",
+    "references\\capabilities\\lixing-trading-day-sop.md": "b41c3dd708fd0196f77153a3de6f3ca79d95f59cdcf40937abfb292cc6e18ff5",
+    "references\\capability-index.md": "5c670e7be662a7789ea8a6d4dcf7a61fc4f6de911e360231ef1ac28cf58159e3",
+    "references\\cheatsheet.md": "0eec125957498b1dc5d6553c4f082a37834e1dcf45149b7784e3f69733cecc46",
+    "references\\glossary.md": "4846b5c456788832fd06b978fc1cc82cb89af1b1f23e01ab7745374602119404",
+    "references\\overview.md": "6a32af44e3f1662ce22a217787566bdddc8ce532051049ecd8ffd93c57448354",
+    "SKILL.md": "804554fa2c2b5c0157be53330a3e4bb60a032330f04f0875fb4c1bd075251c5d"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.gaoshengsuan2",
+  "bundle_sha256": "ad24be498ee05f6dabf5a3b22ede3bcbf3a5d1ca7d5740b44681b995095a6fcd",
+  "variant": "single",
+  "run_id": "run-20261110-064542-6b85a9",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 11,
+    "promoted_count": 10,
+    "capability_count": 10,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 10 个晋级 Skill，共 11 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

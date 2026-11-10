@@ -1,0 +1,12 @@
+# 能力索引（完整版）
+
+| capability_id | 标题 | 重要度 | 意图 | 关键词 | 能力卡 |
+|---|---|---|---|---|---|
+| cap.086.fantan-8wave-structure | 实战 8 浪结构——局部化数浪与买卖区间 | critical | 怎么数浪 / 当前处于第几浪；8 浪结构和艾略特波浪有什么区别；数不准浪怎么办 / 切次级周期；斐波纳契阻力位、时间窗怎么算；local elliott wave counting | 实战8浪结构、数浪、数浪四铁律、斐波纳契、起始区间、结束区间、分形、次级周期、wave-counting、fibonacci | capabilities/fantan-8wave-structure.md |
+| cap.086.fantan-rebound-classification | 反弹重定义与分类——固定周期·历史价格区间·道氏三级趋势 | high | 什么叫反弹 / 反弹和反转有什么区别；低位 中位 高位反弹怎么分；该做长线 中线 还是短线反弹；牛皮市要不要做 / 5 根 K 线门槛；25/50/75 波段线怎么画 | 反弹重定义、固定交易周期、历史价格区间、低位反弹、中位反弹、高位反弹、道氏三级趋势、牛皮市、波段线、price-zone | capabilities/fantan-rebound-classification.md |
+| cap.086.fantan-capital-and-exit | 资金管理·止损·退出——仓位 / 割肉 / 反弹终结四信号 | critical | 该用多少仓位 / 仓位怎么定；止损设多少 / 3% 止损 / 割肉；什么时候卖 / 反弹是不是结束了；反弹做错了怎么办；反弹终结四信号 / 反弹回一半；position sizing and stop-loss | 资金管理、10%–30%仓位、至多三只、割肉、3%止损、反弹回一半、反弹终结四信号、先看大盘再看个股、position-sizing、exit-signal | capabilities/fantan-capital-and-exit.md |
+| cap.086.fantan-tangent-signals | 切线买卖点信号库——趋势线 / 通道线 / X 线 / 百分比线 / 颈线 / 翻倍线 | medium | 趋势线 / 通道线怎么画买卖点；颈线突破买点 / 放量突破；百分比线 / 翻倍阻力线 / 斐波纳契线；X 线是什么；trendline breakout signal | 切线、上升趋势线、下降趋势线、通道线、X线、百分比线、颈线、翻倍阻力线、斐波纳契线、trendline | capabilities/fantan-tangent-signals.md |
+| cap.086.fantan-indicator-signals | 7 类技术指标标准有效信号库——MA / VOL / MACD / CCI / KDJ / BOLL / RSI | medium | MA 均线买点 / 葛兰威尔 8 条；MACD 背离 / 双均线开口；KDJ 参数 34/90 / 中位蝴蝶交叉；CCI 参数 90 / ±200；RSI 参数 5 / BOLL 穿头破脚；什么叫标准有效信号 | 标准有效信号、葛兰威尔8条、105均线、150灵魂线、250年线、MACD背离、KDJ34/90、CCI90、RSI5、moving-average | capabilities/fantan-indicator-signals.md |
+| cap.086.fantan-volume-divergence | 量价背离与脉冲反弹——8 浪量序 / 表 5-1 / 地量坑 / 放量大阳 | high | 量价背离怎么看 / 最有价值的波段；地量坑买点 / 个股与大盘同时地量；放量大阳突破颈线 / 4% 大阳；脉冲反弹是什么 / 见底信号；量价背离 K 线组合市场意义表 | 量价背离、8浪量序、表5-1、地量坑、放量大阳、4%大阳、脉冲反弹、量能连续性、volume-divergence、pulse-rebound | capabilities/fantan-volume-divergence.md |
+| cap.086.fantan-top-bottom-rebound | 顶部与底部反弹场景——两次反弹 / 尖顶回避 / 二次筑底 | high | 顶部两次反弹 / 第 2 次后逃顶；尖顶（倒 V 形顶）要不要回避；短期强势股暴跌后顶部反弹战法；二次筑底 / 牛市第 2 浪底半价埋单；底部反弹选什么形态 | 顶部两次反弹、逃顶、尖顶、倒V形顶、短期强势股暴跌、二次筑底、半价埋单、脉冲反弹、top-rebound、bottom-rebound | capabilities/fantan-top-bottom-rebound.md |
+| cap.086.fantan-claim-audit | 高胜算声明审计与适用边界——零统计 / 不可证伪 / 选择性记账 / 品种适配 | critical | 这套方法靠谱吗 / 高胜算有统计依据吗；胜率多少 / 成功率 / 回测结果；案例是不是挑出来的 / 有没有失败复盘；能稳定获利吗 / 是不是收益保证；可转债能不能直接套用；is this method backtested / survivorship bias | 高胜算、零统计验证、无回测、无样本外、选择性记账、幸存者偏差、不可证伪、参数过拟合、2012旧生态、适用边界、claim-audit、unfalsifiable | capabilities/fantan-claim-audit.md |

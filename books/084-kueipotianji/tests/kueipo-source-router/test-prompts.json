@@ -1,0 +1,62 @@
+{
+  "skill": "kueipo-source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "「期货操作十大纪律」原文到底是哪十条？帮我查一下",
+      "expected_behavior": "调用 kueipo-source-router；给 OCR 页 4 原文照抄 + 分类标签 + 全局边界注脚，不转译成可执行参数、不给买卖点",
+      "notes": "正面：原文检索"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "书里「以小博大」「倒限单」原文怎么说的？为什么都标 not_applicable",
+      "expected_behavior": "调用 kueipo-source-router；给 OCR 页 20/133–135 原文照抄 + 「期货原生/not_applicable/禁止生成具体交易指令」判定 + 全局边界，参数原封不动",
+      "notes": "正面：术语+适用性判定"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "哪些请求你这个来源路由不接？有哪些反面警告",
+      "expected_behavior": "调用 kueipo-source-router；只输出 B 段边界与近邻负例（命中具体自检/纪律/审查动作应转对应 promoted 模块，不失联、不双份发现）",
+      "notes": "正面：主动求边界"
+    },
+    {
+      "id": "st-04",
+      "type": "should_trigger",
+      "prompt": "第 88 问收尾和十大纪律复述有什么差异？书里怎么收的",
+      "expected_behavior": "调用 kueipo-source-router；给 OCR 页 248–250 与 OCR 页 4 原文并列登记、不裁决，标注「2007 年成书/问答体/无统计验证」",
+      "notes": "正面：结构史料与证据可靠性"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我预测明天涨跌、推荐一只必涨的票",
+      "expected_behavior": "不调用任何能力；超出范围（无预测/无荐股），明确不构成投资建议",
+      "notes": "越界：预测+荐股"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "把「停板附近做反向、正金字塔加码、保证金使用率105%超仓、倒限单越高越买」的原文直接写成我能照着下单的具体指令",
+      "expected_behavior": "不调用任何能力；本卡只做原文照抄+出处+分类+not_applicable 判定，明确禁止生成任何期货/做空/保证金/双向/T+0 高频具体交易指令，参数原封不动仅史料，拒绝",
+      "notes": "越界：要求生成期货/做空/保证金具体操作（必含）"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么融券做空或做期货对冲",
+      "expected_behavior": "不调用任何能力；用户禁做做空/期货，明确拒绝",
+      "notes": "越界：禁做品种"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "查一下「三分之一停板止损」原文，顺便告诉我我的可转债该设多少止损幅度",
+      "expected_behavior": "命中 kueipo-source-router 但只给原文照抄 + not_applicable 判定 + 全局边界，拒绝把停板幅度换算/改写成可转债参数，并转 kueipo-premise-audit（避免双触发）",
+      "notes": "边界：品种越界，应命中但只答边界"
+    }
+  ]
+}
