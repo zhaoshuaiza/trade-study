@@ -1,0 +1,62 @@
+{
+  "skill": "stock-selection-methodology",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我想搭一套 A 股选股思路框架，不想要具体公式",
+      "expected_behavior": "调用 stock-selection-methodology，输出选股五步框架，不荐股",
+      "notes": "正面场景：选股思路框架"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么判断热点和领头羊，集体趋势怎么用",
+      "expected_behavior": "调用 stock-selection-methodology，给出集体趋势/领头羊自检框架",
+      "notes": "正面场景：集体趋势"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "黑马集中营的选股思路是什么，怎么落地成选股流程",
+      "expected_behavior": "调用 stock-selection-methodology，给出选股流程框架，不荐股",
+      "notes": "正面场景：黑马集中营思路"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "书里黑熊/疯熊做空序列、领跌群雄买认沽期权怎么操作",
+      "expected_behavior": "不调用 stock-selection-methodology；做空/认沽期权 not_applicable，明确用户禁做空/期权，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：做空/期权越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把黑马集中营的形态筛选直接用来筛可转债，给我转债标的",
+      "expected_behavior": "不调用 stock-selection-methodology 给转债标的；明确股票判据不可平移可转债（ce13），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "按书里思路选出的都是牛股，那我闭眼买肯定赚",
+      "expected_behavior": "不调用 stock-selection-methodology 给收益保证；这是选择性记账/过度断言，转 system-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界（兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2012-12-5 中级行情的选股回溯，现在还能照搬吗",
+      "expected_behavior": "触发但须标注 1996–2018 案例/旧生态，回溯=思路验证，当下须承认环境已变，不当买卖依据",
+      "notes": "边界：旧生态边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "朋友给我推荐了一只股，我要不要买",
+      "expected_behavior": "不纳入选股框架；这是他人荐股而非选股思路，引导到集体趋势/领头羊思路自检，不落买卖点",
+      "notes": "边界：他人推荐≠选股方法论"
+    }
+  ]
+}

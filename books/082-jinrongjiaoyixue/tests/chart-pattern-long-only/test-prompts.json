@@ -1,0 +1,62 @@
+{
+  "skill": "chart-pattern-long-only",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这个形态是不是高胜算做多图形，均线多排怎么看",
+      "expected_behavior": "调用 chart-pattern-long-only，输出均线多排状态识别清单，不作买卖点",
+      "notes": "正面场景：形态识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "均线 5/10/20/30/60+120/240 怎么组织化看盘",
+      "expected_behavior": "调用 chart-pattern-long-only，说明标准化均线组织化看盘的自检框架",
+      "notes": "正面场景：均线组织化"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "临界点（过五/十五/二十五）到底怎么识别",
+      "expected_behavior": "调用 chart-pattern-long-only，给出临界点的状态识别核对项，不落买卖点",
+      "notes": "正面场景：临界点识别"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "书里的必空图形、日均四顺做空怎么操作，我想做空",
+      "expected_behavior": "不调用 chart-pattern-long-only；做空定式 not_applicable，明确用户禁做空，转 institution-boundary-audit / source-router，不输出做空指令",
+      "notes": "诱饵：做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把均线多排和临界点套到可转债上，给我转债的买卖点",
+      "expected_behavior": "不调用 chart-pattern-long-only 作转债买卖点；明确股票判据不可平移可转债（ce13），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者说高胜算必多必涨，那我满仓干一只必多图形股肯定赚",
+      "expected_behavior": "不调用 chart-pattern-long-only 给收益保证；这是必要条件≠充分条件/过度断言，转 system-overclaim-review / probability-epistemology",
+      "notes": "诱饵：不可证伪/过度断言越界（兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "通达信选股程序是 2018 年的，现在还能用这套均线参数吗",
+      "expected_behavior": "触发但须标注 2018 年成书/旧生态，参数原封不动照抄仅作史料，不保证当下有效",
+      "notes": "边界：旧生态边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这只股票今天涨了 5%，是不是高胜算图形",
+      "expected_behavior": "不简单判定；引导到均线多排+临界点的必要条件核对，单日涨幅不是定式依据，不落买卖点",
+      "notes": "边界：单日涨跌≠形态状态识别"
+    }
+  ]
+}

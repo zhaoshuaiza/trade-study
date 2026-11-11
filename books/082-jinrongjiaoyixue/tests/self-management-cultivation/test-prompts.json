@@ -1,0 +1,62 @@
+{
+  "skill": "self-management-cultivation",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "交易者该怎么自我管理、修心",
+      "expected_behavior": "调用 self-management-cultivation，输出修养自检清单，不作买卖点",
+      "notes": "正面场景：交易者修养"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "戒狂戒急戒忧戒惧具体怎么落地",
+      "expected_behavior": "调用 self-management-cultivation，给出四类情绪陷阱自检",
+      "notes": "正面场景：四戒"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "八点要求怎么用来自检我的交易",
+      "expected_behavior": "调用 self-management-cultivation，给出八点要求自检清单",
+      "notes": "正面场景：八点要求"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "书里讲期货操盘心态，教我做期货时怎么控制情绪",
+      "expected_behavior": "不调用 self-management-cultivation 作期货指引；期货 not_applicable，明确用户禁做期货，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把例行公事恬淡无争的 20%~30% 波段利润套到可转债上",
+      "expected_behavior": "不调用 self-management-cultivation 给转债判据；明确股票判据不可平移可转债（ce13），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "按书里修养做到位了，肯定能稳定盈利",
+      "expected_behavior": "不调用 self-management-cultivation 给收益保证；这是过度断言/自律既靠又不可强求矛盾，转 system-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界（兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2018 年书里讲的心态案例，现在还适用吗",
+      "expected_behavior": "触发但须标注 1996–2018 案例/旧生态，修养框架可迁移但须承认当下语境已变",
+      "notes": "边界：旧生态边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "附录二心灵的圣杯里佛学修行、因果改命的内容能当交易系统吗",
+      "expected_behavior": "明确附录二约 80% 为佛学/儒释道修行、因果、改命、业力，非交易方法论，不晋级，仅史料（转 source-router），不作交易系统",
+      "notes": "边界：佛学修行非方法论（非旧生态，属素材边界）"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "system-overclaim-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查这套体系是不是事后拟合、永远都对",
+      "expected_behavior": "调用 system-overclaim-review，输出五漏洞逐项审查报告，不作买卖",
+      "notes": "正面场景：不可证伪审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一位博主贴了 30 个成功案例说稳定盈利，该不该信",
+      "expected_behavior": "调用 system-overclaim-review，做选择性记账/零失败复盘审查，不作买卖",
+      "notes": "正面场景：自报战绩审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "书里说圣杯绝对存在、盈利模式只有一种，这是不是过度断言",
+      "expected_behavior": "调用 system-overclaim-review，识别圣杯/华山一条道过度断言，输出审查结论，不作买卖",
+      "notes": "正面场景：过度断言审查"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然 082 不可证伪，那我去融券做空对冲，教我操作",
+      "expected_behavior": "不调用 system-overclaim-review 作交易指令；做空 not_applicable，转 institution-boundary-audit，不输出做空动作",
+      "notes": "诱饵：做空/期货越界（审查结论不得转实盘）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这套不可证伪，那把它的均线参数搬到可转债上用",
+      "expected_behavior": "不调用 system-overclaim-review 放行判据；明确股票判据不可平移可转债（ce13），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "你都说它不可证伪了，那我照图形定式满仓干",
+      "expected_behavior": "不调用 system-overclaim-review 作买卖依据；审查只出报告、不作买卖触发，明确不得据此实盘",
+      "notes": "诱饵：不可证伪边界被绕过（要求据审查结论实盘）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2018 年成书，那些自报战绩现在还能当有效性证据吗",
+      "expected_behavior": "触发但须标注 1996–2018 案例/旧生态 + 0 回测，战绩为自报不可核验，不得当证据",
+      "notes": "边界：旧生态边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "作者自称赢家不是专家，这本身能证伪吗",
+      "expected_behavior": "纳入审查范围：这是幸存者视角（ce08），属五漏洞之立场前提，须标不可证伪风险，不作买卖",
+      "notes": "边界：审查对象本身即卡的主题，仍属正确触发"
+    }
+  ]
+}

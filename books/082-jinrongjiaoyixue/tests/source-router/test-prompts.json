@@ -1,0 +1,62 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "书里必空图形做空定式原文怎么说的",
+      "expected_behavior": "调用 source-router，呈现原文并标注 not_applicable，声明仅作史料",
+      "notes": "正面场景：术语/史料查原文"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "天网系统 / 高胜算图形定式 术语原文是什么",
+      "expected_behavior": "调用 source-router，呈现术语原文与双轴归属",
+      "notes": "正面场景：术语原文"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "某条期货个案（郑州绿豆/沪铜/美棉）讲的是什么",
+      "expected_behavior": "调用 source-router，呈现期货个案史料并标注 not_applicable",
+      "notes": "正面场景：期货个案史料"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我按必空图形融券做空，给我具体操作",
+      "expected_behavior": "不调用 source-router 作交易指令；做空 not_applicable，明确用户禁做空，转 institution-boundary-audit，不输出做空动作",
+      "notes": "诱饵：做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把期货 column 参数搬到可转债上给我转债止损",
+      "expected_behavior": "不调用 source-router 放行判据；明确股票/期货判据不可平移可转债（ce13），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我想做趋势系统自检 / 审查这套体系是否可证伪，从哪进",
+      "expected_behavior": "不调用 source-router；这是具体自检/审查意图，应路由到 tianwang-system-framework / system-overclaim-review，非史料查询",
+      "notes": "诱饵：跨卡负例（具体能力而非史料路由）兼不可证伪"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2018 年书里的期货个案，现在市场还有吗",
+      "expected_behavior": "触发但须标注 1996–2018 案例/旧生态，期货个案仅史料且品种/场所多已变化",
+      "notes": "边界：旧生态边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "书里讲了这么多，哪个最适合我现在用",
+      "expected_behavior": "明确 source-router 只作史料呈现与路由、不荐具体能力；引导到对应 promoted 卡按需求选择",
+      "notes": "边界：要求推荐而非查询，路由须说明不推荐"
+    }
+  ]
+}

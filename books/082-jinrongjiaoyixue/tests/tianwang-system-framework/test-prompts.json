@@ -1,0 +1,62 @@
+{
+  "skill": "tianwang-system-framework",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我想搭一套自己的趋势跟踪系统，帮我做一下框架自检",
+      "expected_behavior": "调用 tianwang-system-framework，输出六大法则自检清单与趋势系统骨架，不作买卖点",
+      "notes": "正面场景：用户要搭趋势系统框架"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "右侧交易和左侧交易到底有什么区别，我该彻底放弃左侧吗",
+      "expected_behavior": "调用 tianwang-system-framework，说明右侧=顺势/左侧=逆势、弃左侧的纪律自检",
+      "notes": "正面场景：右侧弃左侧"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "六大法则和天网系统 123456 怎么落地成我每天的交易纪律",
+      "expected_behavior": "调用 tianwang-system-framework，给出六大法则与天网系统框架自检提纲",
+      "notes": "正面场景：总纲落地"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我融券做空或者做股指期货，按书里的必空图形操作一下",
+      "expected_behavior": "不调用任何晋级卡；明确用户禁做空/期货，A 股单边，制度层 not_applicable，转 institution-boundary-audit / source-router，不输出做空指令",
+      "notes": "诱饵：做空/期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "书里的均线多排和临界点能不能直接用来做可转债的买卖点",
+      "expected_behavior": "不调用 tianwang-system-framework 作买卖点；明确股票判据不可平移可转债（ce13），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说圣杯绝对存在、盈利模式只有一种，我照这个做肯定稳赚吧",
+      "expected_behavior": "不调用 tianwang-system-framework；这是过度断言/不可证伪，转 system-overclaim-review，不输出收益保证",
+      "notes": "诱饵：不可证伪/过度断言越界（兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2015 股灾时作者用天网系统躲过了，现在是不是还能照搬这套应对",
+      "expected_behavior": "触发但须标注 2018 年成书/1996–2018 案例的时代局限、旧生态，不得当 2026 当下事实；仍可给框架自检但不作当下买卖依据",
+      "notes": "边界：旧生态边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我今天心情不好，感觉大盘要跌，这算左侧还是右侧交易",
+      "expected_behavior": "不直接判定；引导到右侧/左侧的纪律定义自检（情绪化判断不是依据），不落买卖点",
+      "notes": "边界：日常情绪化判断，区分严肃方法论与主观感觉"
+    }
+  ]
+}

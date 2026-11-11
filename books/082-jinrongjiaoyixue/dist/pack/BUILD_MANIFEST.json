@@ -1,0 +1,40 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\chart-pattern-long-only.md": "42004e2a56ec9a351b4095d15d09466e23b9f8244954b9bd468c4a5a9f788ac1",
+    "references\\capabilities\\institution-boundary-audit.md": "81cd248e27b69efcf390d8b5e797144a89485a319de75f365e5e3172443806e9",
+    "references\\capabilities\\macro-perspective.md": "598fcc31feff6dc911b721425e9cfdc2a3ec81ada365ae4007fb7a866602e4b1",
+    "references\\capabilities\\position-control-stock.md": "f88d78f55af095b7125a9101830b909c4023647f0abed2dc48427f567959e778",
+    "references\\capabilities\\probability-epistemology.md": "eba92ad2bcaf703c9735f70088f42dcead16a49d5ccdadb0875e5d8624fdef34",
+    "references\\capabilities\\self-management-cultivation.md": "a44eee040923b3bb771ad5feedfc42cc6a92ddcde9b1bdab5fb4ead298ecdcf5",
+    "references\\capabilities\\source-router.md": "34d4559392012b2fecf5d5010f3fed5e21b35fdf93413a73c847129efe9723af",
+    "references\\capabilities\\stock-selection-methodology.md": "97c37d4df33639c6931d87aacdfc4169019b6a23b06ffc7ede70acdffcd1ed25",
+    "references\\capabilities\\system-overclaim-review.md": "7b1c5b7412b4d1e405f6d383c07327268d925388205207b5158242ac64728d83",
+    "references\\capabilities\\tianwang-system-framework.md": "a1799fc688cefb37610cc51be7179311e4162c72cd88eb621535a5b94909d22f",
+    "references\\capability-index.md": "1c332411c83b12d8e90fbc9334c53b6b20154713796df000d3f878f8e3e0d698",
+    "references\\cheatsheet.md": "310cc2c4f910f405f1e9040e4fc77755b7bfebe11b923c6bb234c54739fa8cfb",
+    "references\\glossary.md": "b25ac5fd2cdfb8b7eaf3b3bd7b0cbe3c59fcc85fb83c782a08f4b8c18b1bae1c",
+    "references\\overview.md": "69a9e4fedc0c44a8ebb1f57fa2c2b5a35eca95d0d20080390f5a1d581521952d",
+    "SKILL.md": "1a47e4a3db63689e92125c60b2bb00accbff1d6936dbfe6d885b8f77fe4a0096"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.jinrongjiaoyixue",
+  "bundle_sha256": "6ee195738b3d807423d4404fe6381dc46127f4bfd7c85ae9b762c14a12a2295e",
+  "variant": "single",
+  "run_id": "run-20261111-231051-16c7ac",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 10,
+    "promoted_count": 9,
+    "capability_count": 10,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 9 个晋级 Skill，共 10 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

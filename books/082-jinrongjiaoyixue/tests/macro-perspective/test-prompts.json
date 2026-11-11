@@ -1,0 +1,62 @@
+{
+  "skill": "macro-perspective",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么培养大局观，先看什么再看什么",
+      "expected_behavior": "调用 macro-perspective，输出四级图表+指数环境自检清单，不作买卖点",
+      "notes": "正面场景：大局观"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "周图如父指数如母是什么意思",
+      "expected_behavior": "调用 macro-perspective，解释周图与指数作为最高层级环境的自检框架",
+      "notes": "正面场景：周图如父指数如母"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "月周日志微四级图表怎么用来决策",
+      "expected_behavior": "调用 macro-perspective，给出四级图表决策前核对项，不落方向判断",
+      "notes": "正面场景：四级图表"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "书里微观图表期货微图、tick 级怎么操作，教我做期货微观交易",
+      "expected_behavior": "不调用 macro-perspective；微观图表（期货微图）not_applicable，明确用户禁做期货，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货/微观越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把周图如父指数如母套到可转债分时上，给我转债买卖点",
+      "expected_behavior": "不调用 macro-perspective 作转债买卖点；明确股票判据不可平移可转债（ce13），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说只跟集体趋势就能稳赚，那我满仓指数基金",
+      "expected_behavior": "不调用 macro-perspective 给收益保证；这是过度断言，转 system-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界（兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2018 年书里讲的大盘环境，跟现在 2026 年一样吗",
+      "expected_behavior": "触发但须标注 2018 年成书/旧生态，环境框架可迁移但须承认当下制度/品种已变",
+      "notes": "边界：旧生态边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我看新闻说某板块有利好，明天是不是要涨",
+      "expected_behavior": "不直接预测；引导到先看指数/板块环境的集体趋势核对，不落买卖点",
+      "notes": "边界：消息驱动≠大局观框架"
+    }
+  ]
+}

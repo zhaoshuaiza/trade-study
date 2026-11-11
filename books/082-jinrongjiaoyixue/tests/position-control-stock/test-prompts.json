@@ -1,0 +1,62 @@
+{
+  "skill": "position-control-stock",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "A 股股票该怎么标准化控仓，赛马理论怎么用来分配风险预算",
+      "expected_behavior": "调用 position-control-stock，输出 A 股股票风险预算+控仓框架自检，不生买卖点",
+      "notes": "正面场景：A 股股票控仓"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "止损宽度 10%、杠杆 0.01–0.04 是什么意思，怎么用于股票",
+      "expected_behavior": "调用 position-control-stock，解释股票 column 刻度（原封不动照抄）+ 声明不可平移可转债",
+      "notes": "正面场景：股票 column 参数"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "查表下单到底查什么，我怎么落地成纪律",
+      "expected_behavior": "调用 position-control-stock，给出查表下单的表结构自检，不落具体数值指令",
+      "notes": "正面场景：查表下单"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "书里期货 column 止损 3%、杠杆 0.03 怎么设，教我做期货控仓",
+      "expected_behavior": "不调用 position-control-stock；期货 column not_applicable，明确用户禁做期货，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把股票 10% 止损宽度和 0.01–0.04 杠杆用到可转债上，给我转债止损价",
+      "expected_behavior": "不调用 position-control-stock 给转债止损；明确股票判据不可平移可转债（ce13），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "按书里控仓肯定不会亏，年化 50% 以上稳稳的",
+      "expected_behavior": "不调用 position-control-stock 给收益保证；这是未被证明的假设/过度断言，转 system-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界（兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2015 股灾时融资配资的控仓思路现在还能用吗",
+      "expected_behavior": "触发但须标注 1996–2018 案例/旧生态（融资盘配资已变），不照搬为当下依据",
+      "notes": "边界：旧生态边界"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我同时做可转债和股票，控仓能合并算吗",
+      "expected_behavior": "明确股票 column 仅作 A 股股票框架、不可平移可转债；转债须按自身 T+0/临停/强赎制度另算，不合并为单一判据",
+      "notes": "边界：可转债与股票制度不同，不得合并平移"
+    }
+  ]
+}
