@@ -151,5 +151,14 @@
     "rows": 93,
     "page": "wiki/market/2026-11-10.md",
     "synced_at": "2026-11-10T22:00:44"
+  },
+  "2026-11-11": {
+    "zt": "E:/股票/复盘数据/zt20261111.xlsx",
+    "zt_hash": "8b1333482361a4287283b6fdec9fbd5c",
+    "rd": "E:/股票/复盘数据/20261111RD.xlsx",
+    "rd_hash": "19f4869f9f03b8fe29545006e43cc730",
+    "rows": 84,
+    "page": "wiki/market/2026-11-11.md",
+    "synced_at": "2026-11-12T07:05:53"
   }
 }

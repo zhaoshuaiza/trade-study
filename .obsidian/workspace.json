@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/学习系统-四周上手计划.md",
+                "file": "00_今日交接_备份_20261025.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "学习系统-四周上手计划"
+              "title": "00_今日交接_备份_20261025"
             }
           }
         ]
@@ -195,6 +195,8 @@
   },
   "active": "844142bb92cadd2e",
   "lastOpenFiles": [
+    "raw/books/_pending_ocr_now.json",
+    "wiki/学习系统-四周上手计划.md",
     "books/085-manzaikuai/tests/manzai-quality-price/test-prompts.json",
     "books/085-manzaikuai/tests/manzai-risk-no-leverage/test-prompts.json",
     "books/085-manzaikuai/tests/manzai-position-control/test-prompts.json",
@@ -206,7 +208,6 @@
     "books/085-manzaikuai/tests/manzai-position-control",
     "books/085-manzaikuai/tests/manzai-quality-price",
     "books/085-manzaikuai/tests/test-results.md",
-    "books/085-manzaikuai/tests/manzai-risk-no-leverage",
     "books/083-jinrongxinlixue/tests/test-results.md",
     "从这里开始.md",
     "插件使用指南.md",
@@ -230,7 +231,6 @@
     "wiki/syntheses/短线体系总览.md",
     "wiki/books/05其他/金融怪杰 华尔街的顶级交易员（典藏版）.md",
     "wiki/books/05其他/cis股票交易术.md",
-    "wiki/books/05其他/半小时漫画股票实战法.md",
     "raw/_tmp/g.png",
     "raw/_tmp/f.png",
     "raw/books/05其他/见龙在田 做熟一种盈利模式/_tmp_97.png",
