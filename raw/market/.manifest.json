@@ -160,5 +160,23 @@
     "rows": 84,
     "page": "wiki/market/2026-11-11.md",
     "synced_at": "2026-11-12T07:05:53"
+  },
+  "2026-11-12": {
+    "zt": "E:/股票/复盘数据/zt20261112.xlsx",
+    "zt_hash": "1e52bc138a3b06458bdc790597e1f754",
+    "rd": "E:/股票/复盘数据/20261112RD.xlsx",
+    "rd_hash": "0a67406d2583c082e96a4f2ee4573be7",
+    "rows": 37,
+    "page": "wiki/market/2026-11-12.md",
+    "synced_at": "2026-11-12T21:33:47"
+  },
+  "2026-11-13": {
+    "zt": "E:/股票/复盘数据/zt20261113.xlsx",
+    "zt_hash": "7611151e2e0f2aa83e449a86bfd2c34d",
+    "rd": "E:/股票/复盘数据/20261113RD.xlsx",
+    "rd_hash": "1e2be232312302f6b40bef910aebae7f",
+    "rows": 37,
+    "page": "wiki/market/2026-11-13.md",
+    "synced_at": "2026-11-13T22:29:37"
   }
 }

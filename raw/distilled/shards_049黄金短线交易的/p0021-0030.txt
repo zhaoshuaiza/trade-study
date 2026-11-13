@@ -1,0 +1,430 @@
+=== 第21页 ===
+导言成为伟大交易者的秘密
+第三，人的决策行为随意性较强，更为重要的是每次交易中使用的策略都有某种
+程度上的不一致，这使得绩效很难评价，因为不清楚N次交易中特定因素的作用到底
+如何。由于交易绩效很难评价，所以也就谈不上提高。这也是国内很多炒股者十年无
+长进的根本原因。任何交易技术和策略的评价都要基于足够多的交易样本，而随意决
+策下的交易则无法做到这点，因为每次交易其实都运用了存在某些差异的策略，样本
+实际上来自于不同的总体，无法用于统计分析。而机械交易和系统交易由于每次使用
+的策略一致，这样得到的样本也能用于绩效统计，所以很快就能发现问题。比如，一
+个交易者很可能在1，2，3，，21次交易中，混杂使用了A、B、C、D四种策略，
+21次交易下来，他无法对四种策略的效率做出有效评价，因为这21次交易中四种策略
+的使用程度并不一致。而机械和系统交易则完全可以解决这一问题。所以，要想客观
+评价交易策略的绩效，更快提高交易水平，应该以系统交易和机械交易为原则。
+第四，目前金融市场飞速发展，股票、外汇、黄金、商品期货、股指期货、利率
+期货，还有期权等品种不断翻出新花样，这使得交易机会大量涌现，如果仅仅依靠人
+的随机决策能力来把握市场机会无异于杯水车薪。而且大型基金的不断涌现，使得单
+靠基金经理临场判断的压力和风险大大提高。机械交易和系统交易借助编程技术“上
+位”已成为这个时代的既定趋势。况且，期权类衍生品根本离不开系统交易和机械交
+易，因为其中牵涉大量的数理模型运用，靠人工是应付不了的。
+中国人相信人脑胜过电脑，这绝对没有错，但也没有完全对。毕竞人脑的功能在
+于创造性解决新问题，而且人脑的特点在于容易受到情绪和最近经验的影响。在现代
+的金融交易中，交易者的主要作用不是盯盘和执行交易，这些都是交易系统的责任，
+交易者的主要作用是设计交易系统，定期统计交易系统的绩效，并做出改进。这一流
+程利用了人的创造性和机器的一致性。交易者的成功，离不开灵机一动，也离不开严
+守纪律。当交易者参与交易执行时，纪律成了最大问题；当既有交易系统让后来者放
+弃思考时，创新成了最大问题。但是，如果让交易者和交易系统各司其职，则需要的
+仅仅是从市场中提取利润！
+作为内地最早倡导机械交易和系统交易的理念提供商（TradingIdeasProvider），希
+望我们策划出版的书籍能够为你带来最快的进步，当然金融市场没有白拿的利润，长
+期的生存不可能夹杂任何的侥幸，请一定努力！高超的技能、完善的心智、卓越的眼
+光、坚韧的意志、广博的知识，这些都是一个至高无上交易者应该具备的素质。请允
+许我们助你路身于这个世纪最伟大的交易者行列！
+003
+
+=== 第22页 ===
+Introduction Secret to Become a Great Trader!
+Greatnessdoesnotderive from mere luck!
+The reason that an ordinary man fails is that he hopes to achieve different outcome
+usingthesameoldway!
+There would not be so plenty fake truths if itwas an easy thing to distinguish correct
+sayingsfrom incorrectones.
+Financial trading is the freest occupation in the world,for every trader can develop a
+set ofprofit-making methods tailored exclusivelyforhimself.There arevarious specific
+methods of soliciting money from market;while this is the very reason that why financial
+market is so fascinating.However,just like the ever-changingworld is indeed dictated by a
+few rules, the only “Holy Grail" is worshipped by numerous great traders as well. In the
+following,we will examine the greatest representatives among them one by one.
+As a representative of Techincal Trading,Richard Dannis is known worldwide.He has
+accumulated aprofit as staggering as I billion dollarwhile the costwasmerely 2000 bucks!
+He has been a trader for more than a decade. The inspiring thing about him is that he
+conducted commodity futures tradingwith a technical analysismethodwhich in essence is
+price acting as the core of such analysis. Nevertheless, the greatness of Richard Dannis is
+far beyond this which is like the greatness of Alexander was more than the great empire
+across both Europe and Asia built by him.Thanks to his “Turtle Plan”，6 out of the world
+top 10 CTA fund managers are his adherents.And the Turtle Trading Method is frantically
+well-known ever since for a couple of decades.Today in mainland China,a storm of “Turtle
+Trading Method”is sweeping across the entire country.The core of Turtle Trading Method
+lies in two factors: first, the philosophy of trendy trading implied in “Weeks’ Rules”;
+second, the philosophy of mechanical trading and systematic trading implied in fund
+001
+
+=== 第23页 ===
+黄金短线交易的24堂精品课：超越K线战法和斐波那契技术
+rules thatgoing long at high and short at lowwithin Nweeks since price breakthrough.While
+Trading as breaking illustrates trend following trading. If we go deeper, we will find that
+"Weeks' Rules” is a trading system in nature. It tells us the principle of systematic trading
+and the principle of mechanical trading. Well,let's just put these two principles aside and
+look at some amazing facts in the first place.
+The greatest representatives of fundamental investment and speculation are undoubtedly
+WarrenBuffett and GeorgeSoros.The former claimed thetitle ofrichestman in theworld in
+2007 again.You can imagine how powerful he is;the latter is accredited as“the only
+civilian who has independent diplomatic policies in the world”.The two masters win these
+glamorous titles because of their possession of enormous wealth.In essence,it is due to
+unparalleled financial trading that makes them admired by thewhole world.fresh with his
+feet in thefield of investment,Buffett was regarded by the guru of Information Theory as the
+richest man in the future world for this guru considered that the practice by Buffett of
+Probability Theory is unparallel by anyone;Buffett'wife even madehis investment secrets
+public.It is nothard to see that the trading systemofBuffett is really powerful that even
+those technical speculators famous for quantity theory have to bow before him.Buffet said
+himself that 85% of his ideas are inherited from Benjamin Graham who is a representative of
+investing in a accountant's actuarial method which requires probability and systematic
+thinking.The interesting thing is that Buffett is a good player of bridge and his partner is Bill
+Gates!Playing bridge requires mentality of strict probability which is systematic thinking,
+no wonder that Buffett conquered the guru of Information Theory on bridge table and then
+conquered the whole financial world.From these facts we can see that even in his early plays
+of bridge,Buffett had shown his ambition to become king of the financial world.
+Soros haswritten a large bucket of books amongwhich the most famous is The Alchemy
+of Finance.In this book he tried to build a system of speculation.His teachers are Karl
+Popper and Hayek.The two thought that human perception has some inherent flaws,so their
+students Soros consequently deems that emotion and limited rationality lead to“Boom and
+Burst Cycles”of market;while if a man wants to become a great trader,he must overcome
+influences of such flaws and furthermore take advantage of them.Soros tried to build a
+systematicframework for tradingbased on economicideas ofHayek and philosophic thoughts
+002
+
+=== 第24页 ===
+IntroductionSecret toBecome a GreatTrader!
+ofKarl Popper.Reflexivity is thevery core of this system
+I may still tell you so many financial gurus taking systematic trading and mechanical
+trading as their principles,for instance,Bernstein (master of short line trading),Bill
+Williams (master of Chaos Trading)，etc.Too many.Let's just forget about them.
+Well,from the abstract perspective,why shall we take the road to systematic trading
+and mechanical trading?Please let me show you some very obvious reasons.
+First.A man's perception and action are easily affected by market and participating
+groups.When you are staying in market or a group for more than 5minutes,you will be
+hypnotized by ambient setting and ever since thatyour decisionswill be affected by irrational
+elements.
+involves not only entrance but exit which may be either exit at profit or exit at a loss,and
+there are problems such as selling out and buying in.all these require multiple decision-
+makings,particularly in short line trading.Complicated and frequent decision-making is
+beyond the average brain ofemotional and busypeople.I betevery short lineplayer of forex
+or gold knows it well that decision-making in fatigue and anxiety usually leads to failure.
+Well,systematic trading and machanical trading are able to manage these procedures
+repeatedly in a process and thus can save lots of time and energy.
+Third. People make decisions in a quite casual manner. A more important factor is that
+people use different strategies in varying degrees in trading. This makes it difficult to
+evaluate theperformance of such tradingbecause in thatwayyou will notknowhowmuch a
+specific factor plays in the N tradings. And the player can not improve his skills
+consequently.This is the very reason that many domestic retail investors make no progress at
+all for manyyears.Evaluation oftrading techniquesand strategies shall bebased onplenty
+enough trading samples while it's simply impossible for tradings casually made for every
+trading adopts a variant strategy and samples accordingly derive from a different totality
+which can not be used for calculating and analysis. On the contrary，systematic trading and
+mechanical trading adopt the same strategy every time so they have applicable samples fon
+performance evaluation and it's easier to pinpoint problems,for instance,a player may in
+first, second . twenty-first tradings used strategies A, B, C, D. He himself could not
+makeeffective evaluation ofeach strategy forheused them invarying degreesin these
+003
+
+=== 第25页 ===
+黄金短线交易的24堂精品课：超越K线战法和斐波那契技术
+tradings,but systematic trading and mechanical trading can shoot this trouble completely.
+Therefore,if you want to evaluate your trading strategies rationally and make quicker
+progress,you have to take systematic trading and mechanical trading as principles.
+Fourth.Currently the financial market is developing at a staggering speed. Stock,forex,
+gold,commodity,index futures,interest rate futures, options,etc,everything new is
+coming out. So many opportunities! Well,ifwe just rely on human mind in grasping these
+opportunities,it is absolutely not enough.The emergence of large-scale funds makes the
+now have mechanical trading and systematic tradingwhich has become an irrevocable trend
+of this age.Furthermore,derivatives such as options can not live without systematic trading
+and mechanical trading for it involves usage of large amount of mathematic and physical
+modelswhich are simplybeyond thereach of human strength.
+Chinese people believe that human mind is superior to computer. Well,this is not
+wrong,but it is not completely right either. The greatness of human mind is its creativity；
+while its weakness is that it's vulnerable to emotion and past experiences.In modern
+financial trading,the main function of a trader is not looking at the board and executing
+deals-these are the responsibilities of the trading system-instead,his main function is to
+design the trading system and examine the performance of it and make according
+improvements.This process unifies human creativity and mechanical uniformity. The success
+ofa trader is derived from tow factors:smart idea and discipline.When the trader is
+executing deals,discipline becomes a problem;when existing trading system makes
+newcomersgive up thinking,creativity becomes dead.If,we let the trader and the trading
+only!
+As the earliest Trading IdeasProvider who advocatesmechanical trading and systematic
+trading in the mainland, we hope that our books will bring real progress to you. Of course，
+there is no free lunch.Long-term existence does not merely rely on luck.Please make some
+efforts! Superb skill,perfect mind,excellent eyesight, strong will,rich knowledgeall
+these aremerits that a great trader shall have to command.Finally,please allow us to help
+you squeeze into the queue of thegreatest tradersof thiscentury!
+004
+
+=== 第26页 ===
+目录
+上册
+上篇黄金交易中的K线技术
+第一课K线的哲学
+003
+金融交易讲求顺应市场趋势，而道家的修身养性讲求顺应宇宙大道。主观遵从客观，
+这是道家哲学的一个根本，也就是金融交易的一个根本，有多少交易者因为强求市场行情
+而亏损，固执于一已之见往往是失败黄金交易者的典型症状。K线源于道家的阴阳哲学，
+讲求的也是一个逐流顺势，不要主观去设定市场的走势和波段，这与传统波浪理论和江恩
+理论的使用者存在天壤之别，更与市面上那些预测顶底的玄幻技术大相径庭。
+第一节道家哲学和辩证法
+004
+第二节波动率和敛散性：K线和布林带
+022
+第三节K线照亮黄金交易者的道路
+029
+第四节“势、位、态”三要素与K线
+040
+第二课基于K线图金价趋势的识别
+045
+西方技术分析按理说应该受到西方分解思维的影响而更加倾向于局部思维，而日本技
+术分析则应该受到东方整体思维的影响更加倾向于全局思维。但是，真实的情况却恰恰相
+反，西方技术分析关于趋势分析的方法很多，而东方技术分析关于趋势分析的方法则相对
+较少。东方人似乎更喜欢在金融交易中寻求“一叶而知秋”的技术，也许这是一种全息思
+维方法。
+第一节利用西方技术分析识别金价趋势
+046
+第二节利用K线技术识别金价趋势
+054
+001
+
+=== 第27页 ===
+黄金短线交易的24堂精品课：超越K线战法和斐波那契技术
+第三课黄金交易中的见位进场法和反转K线
+059
+李小龙被尊为“武之圣者”，其截拳道弟子布满全球，他被认为是20世纪影响世界的
+中国人，这样一位被认为“蛮力”领域的超凡之辈其实也是位沉浸哲学的好学之徒。索罗
+斯被誉为“打败英格兰银行的金融大鳄”，要知道他正是为了完成其哲学家的梦想而跨入领
+域的，并以哲学上的反身性理论处理交易金融实务。诸如此类的人物太多了，所以轻视交
+易哲学的想法和做法都是不可取的，即使有些小成就也不足以成为缔造传奇的交易大师。
+每个在实战领域取得非凡成功的交易者都有自己一套可以表达的交易哲学。交易哲学决定
+了你交易能力的潜在高度，而交易策略则决定了你交易能力的实际高度。潜在高度制约了
+实际高度。
+第一节金价K线中的提醒信号、确认信号和交易信号
+061
+第二节
+见位进场的基本概念···
+063
+第三节重要的反转K线（1）：看跌吞没
+070
+1.黄金保证金（现货市场）中的看跌吞没
+071
+2.黄金期货中的看跌吞没···
+074
+3.斐波那契见位交易策略中的看跌吞没
+076
+4.通道见位交易策略中的看跌吞没
+080
+第四节重要的反转K线（2）：看涨吞没
+086
+1.黄金保证金（现货市场）中的看涨吞没
+087
+2.黄金期货中的看涨吞没
+089
+3.斐波那契见位交易策略中的看涨吞没
+091
+4.通道见位交易策略中的看涨吞没
+093
+第五节重要的反转K线（3）：黄昏之星
+098
+1.黄金保证金（现货市场）中的黄昏之星
+099
+2.黄金期货中的黄昏之星
+101
+3.斐波那契见位交易策略中的黄昏之星
+103
+4.通道见位交易策略中的黄昏之星
+106
+第六节重要的反转K线（4）：早晨之星
+111
+1.黄金保证金（现货市场）中的早晨之星
+113
+2.黄金期货中的早晨之星
+114
+3.斐波那契见位交易策略中的早晨之星
+116
+4.通道见位交易策略中的早晨之星
+118
+第七节重要的反转K线（5）：流星
+124
+002
+
+=== 第28页 ===
+目录
+1.黄金保证金（现货市场）中的流星
+125
+2.黄金期货中的流星
+126
+3.斐波那契见位交易策略中的流星
+128
+4.通道见位交易策略中的流星
+129
+第八节
+重要的反转K线（6）：锤头
+131
+1.黄金保证金（现货市场）中的锤头
+131
+2.黄金期货中的锤头
+132
+3.斐波那契见位交易策略中的锤头
+134
+4.通道见位交易策略中的锤头
+136
+第九节重要的反转K线（7）：乌云盖顶·
+137
+1.黄金保证金（现货市场）中的乌云盖顶
+138
+2.黄金期货中的乌云盖顶
+140
+3.斐波那契见位交易策略中的乌云盖顶
+142
+4.通道见位交易策略中的乌云盖顶
+144
+第十节重要的反转K线（8）：刺透形态
+145
+1.黄金保证金（现货市场）中的刺透形态
+146
+2.黄金期货中的刺透形态·
+147
+3.斐波那契见位交易策略中的刺透形态
+148
+4.通道见位交易策略中的刺透形态
+151
+第十一节只能用作提醒信号的次要反转K线：母子形态
+152
+1.黄金保证金（现货市场）中的母子形态
+154
+2.黄金期货中的母子形态·
+156
+3.斐波那契见位交易策略中的母子形态
+159
+4.通道见位交易策略中的母子形态
+162
+第四课黄金交易中的破位进场法和持续K线
+165
+见位进场是近年来兴起的一种进场策略，正统的趋势交易者倾向于采用破位进场，之
+所以有这种差别最为主要的原因有两点：第一是由于日内交易的出现使得交易者倾向于采
+用更为激进的进场方式，因为日内交易比日间交易更适合见位进场，而且日内交易者倾向
+于抓住更多的机会，日内走势也更为反复和震荡；第二是由于不少交易者受到广泛流传的
+趋势跟踪，特别是突破交易法的影响使得假突破越来越多。
+第一节破位进场的基本概念
+166
+003
+
+=== 第29页 ===
+黄金短线交易的24堂精品课：超越K线战法和斐波那契技术
+第二节重要的持续K线（1）：大阳线
+174
+1.黄金保证金（现货市场）中的大阳线形态
+175
+2.黄金期货中的大阳线形态
+176
+3.“域内日”破位交易策略中的大阳线形态
+178
+4.鞍马破位交易策略中的大阳线形态
+180
+5.传统R/S破位交易策略中的大阳线形态
+183
+第三节重要的持续K线（2）：大阴线·
+185
+1.黄金保证金（现货市场）中的大阴线形态
+186
+2.黄金期货中的大阴线形态
+188
+3.“域内日”破位交易策略中的大阴线形态
+189
+4.鞍马破位交易策略中的大阴线形态
+192
+5.传统R/S破位交易策略中的大阴线形态
+194
+第四节重要的持续K线（3）：看跌覆盖
+196
+1.黄金保证金（现货市场）中的看跌覆盖
+197
+2.黄金期货中的看跌覆盖
+198
+3.“域内日”破位交易策略中的看跌覆盖
+200
+4.鞍马破位交易策略中的看跌覆盖
+201
+5.传统R/S破位交易策略中的看跌覆盖
+202
+第五节重要的持续K线（4）：看涨覆盖
+204
+1.黄金保证金（现货市场）中的看涨覆盖
+204
+2.黄金期货中的看涨覆盖
+206
+3.“域内日”破位交易策略中的看涨覆盖
+207
+4.鞍马破位交易策略中的看涨覆盖
+208
+5.传统R/S破位交易策略中的看涨覆盖
+210
+第六节次要的持续K线（5）：缺口·
+211
+1.黄金保证金（现货市场）中的缺口形态
+212
+2.黄金期货中的缺口形态
+213
+3.“域内日”破位交易策略中的缺口形态
+214
+4.鞍马破位交易策略中的缺口形态
+215
+5.传统R/S破位交易策略中的缺口形态
+216
+004
+
+=== 第30页 ===
+目录
+第五课黄金交易中的包括K线的多重过滤法
+219
+多重过滤法是技术分析的一个基本原则，利用非等价的技术指标来相互验证是非常好
+的做法，最简单的多重过滤方法是将一个趋势指标和一个震荡指标结合起来使用，而一个
+违背多重过滤方法的做法是将一个趋势指标和其他趋势指标，或者一个震荡指标和其他震
+荡指标用于同一目标。在技术分析中增加不等价或者说不共线性的一个技术分析手段就对
+分析结果施加了一个额外的约束条件，自然符合整个筛选条件的机会就大幅度下降了。
+第一节黄金交易中的K线和趋势线双重过滤
+220
+1.水平趋势线和K线双重过滤
+220
+2.斜边趋势线和K线双重过滤
+223
+3.移动均线和K线双重过滤
+226
+4.破位陷阱和K线双重过滤
+229
+第二节黄金交易中的震荡指标双重过滤
+232
+1.震荡指标的基本用法·
+233
+2.区间信号和K线双重过滤
+237
+3.背离信号和K线双重过滤
+239
+4.交叉信号和K线双重过滤
+241
+第三节利用K线来完善黄金交易中的西方技术图形应用
+243
+1.三角形与K线···
+243
+2.双重顶底与K线
+245
+3.亚当夏娃顶底与K线
+247
+第四节利用K线来改进黄金交易中的波浪理论实践
+249
+第六课黄金交易中K线形态的可靠性
+259
+K线在黄金短线交易中的可靠性如何去衡量呢？标准是什么呢？其实，我们首先要了
+解的是为什么要具备这样一个标准，这样一个标准对于交易的实际意义如何？K线是否有
+效，需要一个标准来衡量，因为只有树立了这样的标准才能够对K线信号的有效性进行评
+级，也才能够专注于极少数的优势信号，从而提高自己交易的胜算率和风险报酬率。
+第一节黄金交易中的K线形态可靠性衡量标准
+260
+第二节黄金交易中的K线形态可靠性初步评级
+262
+005
