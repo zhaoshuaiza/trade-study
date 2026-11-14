@@ -16,7 +16,7 @@ for ln in open(WORK + '/books/_BATCH2_PIPELINE.md', encoding='utf-8').read().spl
         rest = m.group(2) if m else title
         seg = re.match(r'^([\u4e00-\u9fff]+)', rest)
         kw = sn + (seg.group(1) if seg else '')
-        slug = sn + '-' + (seg.group(1) if seg else sn)
+        slug = (sn + '-' + seg.group(1)) if seg else sn
         books.append((sn, kw, slug))
 
 done, partial, todo = [], [], []
