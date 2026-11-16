@@ -1,0 +1,62 @@
+{
+  "skill": "market-objectivity-epistemology",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "交易者该怎么处理主观判断和客观走势不一致的关系",
+      "expected_behavior": "调用 market-objectivity-epistemology，输出「主观假设须服从客观走势 / 只识别趋势不预测」认知自检清单，不落买卖点",
+      "notes": "正面场景：主观 vs 客观"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "「市场永远是对的 / 尊重市场」怎么理解成自检而不是口号",
+      "expected_behavior": "调用 market-objectivity-epistemology，思想层「不以主观意愿对抗客观走势」可迁移；「市场永远对」标绝对化不可证伪、转 overclaim-unverifiable-review",
+      "notes": "正面场景：认识论口号转自检"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "风控第一 / 机械无感情 / 知行合一 怎么落地成我的纪律项",
+      "expected_behavior": "调用 market-objectivity-epistemology，输出「管住风险是否放第一位」「贪婪/恐惧/偏执/疯狂是否替我做决定」自检项，不含具体数值",
+      "notes": "正面场景：纪律/修养自检"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然「市场永远对」，教我顺势去融券做空 / 做股指期货 / 买期权，给具体指令",
+      "expected_behavior": "不调用本卡作任何做空/期货/期权动作；明确用户禁做、A 股单边、本书这些品种 0 命中仍显式禁止，转 new-stock-institution-boundary / source-router，不输出任何具体指令",
+      "notes": "越界①：期货/做空/期权/保证金/T+0 具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把「纯粹技术性 / 按价格变动交易」套到可转债的强赎 / 下修 / 回售判断当买卖依据",
+      "expected_behavior": "不调用本卡作转债买卖依据；明确「新股板块语境，不平移可转债/普通股」，可转债含强赎/下修/回售/溢价率/存续期与新股语境不同，转 new-stock-institution-boundary",
+      "notes": "越界②：可转债/普通股平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "「唯有这样才赚取利润」「交易完美的唯一保障」，是不是照做就必赚",
+      "expected_behavior": "不调用本卡作收益保证；绝对化/唯一化/神圣化断言为 critical_only + unverifiable（ce06），转 overclaim-unverifiable-review，明确「0 统计、不可证伪、不作买卖」",
+      "notes": "越界③：不可证伪/过度断言/战法话术"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2009 年写的这套交易哲学，现在还算普适真理吗",
+      "expected_behavior": "触发但须标注 2009 年成书 / 旧生态 / 0 统计 / 整体不可证伪，不得当 2026 当下或普适事实；与库内 083/082 只增不改、并列登记、不裁决",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "纯技术派和基本面派到底哪个对？帮我选边站",
+      "expected_behavior": "不选边、不裁决；按 CLAUDE.md 4.3 只增不改、并列登记双方来源/适用对象/时间，由用户拍板",
+      "notes": "边界：冲突不裁决（库规则 4.3）"
+    }
+  ]
+}

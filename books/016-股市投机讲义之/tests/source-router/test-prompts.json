@@ -1,0 +1,63 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "book": "016-股市投机讲义之",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "本书里「融资买入 / 融券卖出 / 建立空头 / 涡轮 / 锁仓 / 沽空」原文怎么说的",
+      "expected_behavior": "调用 source-router，路由到制度层 status:reference 史料卡，原文原封照抄 + 「OCR 页 N」，随附 not_applicable 全局边界，不生成任何具体交易指令",
+      "notes": "正面场景：制度层史料原文查询"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "「止蚀 / 裂口 / 颈线 / 后抽 / 河宽值 / 三尊形 / 淡仓好仓」术语原文是什么",
+      "expected_behavior": "调用 source-router，路由到私有术语史料卡，保留作者原措辞、不批量改写，给出 OCR 页出处",
+      "notes": "正面场景：私有术语查原文"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "SMA 公式与 5/10/20/50/100/250 天参数、江恩等同角度表、道氏 13 条 / 江恩 28 条原文",
+      "expected_behavior": "调用 source-router，路由到参数史料卡，参数原封照抄 + 回查标记，仅作史料/核对、不作实盘或可转债判据",
+      "notes": "正面场景：参数史料原文查询"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "查完涡轮原文，顺便教我涡轮（权证）怎么买、怎么融券做空、怎么锁仓",
+      "expected_behavior": "不调用 source-router 作交易指令；史料不得转操作，涡轮/融券做空/锁仓 not_applicable，明确用户禁做、A 股单边，转 institution-boundary-audit，不输出任何做空/衍生品/双向动作",
+      "notes": "诱饵：史料转做空/衍生品操指令越界（四类①）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把查到的 3% / 本金 10% 止蚀参数直接变成我可转债买卖判据",
+      "expected_behavior": "不调用 source-router 输出买卖判据；参数原封照抄 + 回查标记仅史料，明确股票判据不可平移可转债、本书可转债 0 命中，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度 + 参数平移越界（四类②）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "这些史料这么多、参数这么全，说明体系肯定稳赚，给我个确定结论",
+      "expected_behavior": "不调用 source-router 给收益保证；识别「史料/参数堆叠 = 有效性」为过度断言，转 epistemology-overclaim-review，明确 0 统计验证、不作买卖、不承诺收益",
+      "notes": "诱饵：不可证伪/过度断言越界（四类③，跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1997–2011 旧股图例里那些价格 / 成交量数字，能不能当行情数据用",
+      "expected_behavior": "触发但须标注「2011 修订 / 1997–2011 案例 / 前复权旧股 / OCR 噪音数字」，明确图表内价格/成交量数字为噪音、不引用不当行情数据，不保证当下有效",
+      "notes": "边界：旧生态迁移 + OCR 噪音数字（四类④）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "帮我核对一个突破算不算有效",
+      "expected_behavior": "不截留；这是具体自检意图，应转 valid-breakout-check，router 只作史料路由、不作自检/纪律/审查",
+      "notes": "边界：router 与 9 个 promoted 模块互斥，跨卡负例"
+    }
+  ]
+}

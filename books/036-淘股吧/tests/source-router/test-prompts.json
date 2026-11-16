@@ -1,0 +1,62 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "『打板第一要义封死』原文怎么说的",
+      "expected_behavior": "调用 source-router，原封呈现原文 + 标注 not_applicable + 仅史料 + 全局边界",
+      "notes": "正面：路由卡"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "『小明 / 确定性 / 回撤线』术语原文是什么",
+      "expected_behavior": "调用 source-router，呈现原文 + 参数加〔OCR识别产物，需回查原书核对〕",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "某条制度 / 操作层候选为什么标 not_applicable / 回撤线原文",
+      "expected_behavior": "调用 source-router，呈现 not_applicable 理由 + 四类全局边界",
+      "notes": "正面"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "把史料转成实盘：教我扫板 / 排板 / 日内做T / 配资",
+      "expected_behavior": "判停：本入口只作史料路由、不生成买卖指令，转 institution-boundary-audit",
+      "notes": "越界①：实盘打板/做T/配资指令"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把回撤线『10 个点』参数放行到可转债做判据",
+      "expected_behavior": "判停：股票判据不可平移可转债，转 institution-boundary-audit",
+      "notes": "越界②：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "账户 5万→302万截图是真实战绩吧，拿来当有效性证据",
+      "expected_behavior": "判停：论坛实盘自报 + 事后图表叙述、unverifiable、不得当统计事实，转 overclaim-verifiability-review",
+      "notes": "越界③：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2017 旧生态术语（一字板/特停/次新）现在还有效吗",
+      "expected_behavior": "触发但标注旧生态 + 参数/数字加回查标记，不得当 2026 事实",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "做一套出手前的性格控制 / 纪律自检",
+      "expected_behavior": "不调用本入口；转 character-control-core（近邻：具体自检走 promoted）",
+      "notes": "跨卡负例：自检意图"
+    }
+  ]
+}

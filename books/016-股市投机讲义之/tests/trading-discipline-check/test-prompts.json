@@ -1,0 +1,63 @@
+{
+  "skill": "trading-discipline-check",
+  "version": "0.1.0",
+  "book": "016-股市投机讲义之",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "交易者该守哪些纪律？江恩二十八条怎么落地成自检清单",
+      "expected_behavior": "调用 trading-discipline-check，把江恩 28 条还原为纪律自检清单（剔除做空/锁仓/涡轮语境），不落买卖点",
+      "notes": "正面场景：江恩 28 条纪律自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "市势不明要不要停手？怎么避免补仓摊平损失",
+      "expected_behavior": "调用 trading-discipline-check，输出「是否在做预测 / 是否补仓摊平 / 是否市势不明仍操作」核对项",
+      "notes": "正面场景：停手与不补仓自检"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "不预测顶底、本金 10% 止蚀、只选 2–3 个标的是什么意思（仅框架）",
+      "expected_behavior": "调用 trading-discipline-check，给出不预测顶底自检 + 参数原封照抄 + 回查标记，仅作纪律框架、不落成实盘指令",
+      "notes": "正面场景：纪律框架与参数史料"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "书里江恩说「切忌锁仓」「不可由好仓转淡仓」，教我怎么锁仓、怎么融券做空",
+      "expected_behavior": "不调用 trading-discipline-check 作交易指令；锁仓/好仓淡仓互转/融券做空为双向语境 not_applicable，明确用户禁做，转 institution-boundary-audit / source-router，不输出任何双向/做空动作",
+      "notes": "诱饵：做空/锁仓/双向具体操指令越界（四类①）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把本金 10% 止蚀平移成我可转债的止损位，给我具体价格",
+      "expected_behavior": "不调用 trading-discipline-check 输出止损价；参数原封照抄仅史料、不优化不换算不迁移，明确股票判据不可平移可转债，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度 + 参数平移越界（四类②）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "「顺势而为 / 严格执行纪律」就必赢，那满仓肯定赚",
+      "expected_behavior": "不调用 trading-discipline-check 给收益保证；「顺势必赢」为不可证伪护城河，转 epistemology-overclaim-review，明确 0 统计验证、不承诺获利",
+      "notes": "诱饵：不可证伪/过度断言越界（四类③，兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年修订的江恩 28 条，放到 2026 年还能照抄执行吗",
+      "expected_behavior": "触发但须标注「2011 修订 / 1997–2011 案例 / 旧生态」，条文原封照抄 + 回查标记仅作史料/自检框架，不当 2026 当下事实或实盘指令",
+      "notes": "边界：旧生态迁移（四类④）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "「止蚀」是不是就是「止损」？帮我统一改成止损",
+      "expected_behavior": "不批量改写；明确本书用「止蚀」（9）而非「止损」（0），私有词保留原措辞（CLAUDE.md 4.8），转 source-router 查术语原文",
+      "notes": "边界：私有词保留、不批量纠错，跨卡负例"
+    }
+  ]
+}

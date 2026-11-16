@@ -1,0 +1,39 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\emotion-cycle-recognition.md": "5f06c0ed59303d1ec54109056ec3d35a69ed4b0806453dd5d19b59b722e6bbf1",
+    "references\\capabilities\\enlightenment-overclaim-review.md": "cdc88662b9faef185d9cb7dcb44f6a316d8950a9183c6a5247ffb060e463cb5a",
+    "references\\capabilities\\institution-boundary-audit.md": "edce4c7c64f1e3b6bb0f91e60de186f0d3b72c48400cea9a59f9f68ad0e9f018",
+    "references\\capabilities\\market-context-selfcheck.md": "5bbf1a0c54fd58ea7607d6f79ec5d3277cef655195d841ebff94ffc59c5a59e9",
+    "references\\capabilities\\probability-epistemology.md": "d8997a6318bfa0878e19f76a72a43abe2754f75c92f5163e287e01d6fa01bb4d",
+    "references\\capabilities\\review-preparation-method.md": "a70b15a8676027c2e7b8aa3376f4ff71e09d1ea42af41bae18d369eb2bfbc9da",
+    "references\\capabilities\\source-router.md": "b742237dd3e3ce4747c4677e03ebbb3d453fca041d48f49e820c6522ff894e75",
+    "references\\capabilities\\trading-discipline.md": "3d62bc63d9425507ba6adbfaed966af8abf54cb02964aa305b6857df0b3de4c2",
+    "references\\capabilities\\trading-psychology-selfcheck.md": "9e4a14758103a798bf977a592c631518689dda0efd7f38b6bd0d7cc775f3167a",
+    "references\\capability-index.md": "bf7c161b1bf9e85c9627de757fe429d7ca86e385a4588691e2b2b82e5b082941",
+    "references\\cheatsheet.md": "260ab2d88aafdb6e9e5317b0ae07dd6583bbc761402fb4cad76451d2bbdd246d",
+    "references\\glossary.md": "38ccd728789ed803fd638de242ab71156eff1cb15ea0fc3b897194c4d0818aea",
+    "references\\overview.md": "bcbe90bff8150074cce49dfbc26bbe31f8bed89a6a0c4f5904ea6cc7d1ee9eb1",
+    "SKILL.md": "50a1bb9346e7ae49b4dcb3a9cd5078d84d71928167ef11581af5899c3dc080d5"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.zhumingyouzi",
+  "bundle_sha256": "3a0fe21a0adb15c587a6ba1b5991738421d367e0e61da43007bef8dabebc1e6c",
+  "variant": "single",
+  "run_id": "run-20261115-214410-e8bbdb",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 9,
+    "promoted_count": 8,
+    "capability_count": 9,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 8 个晋级 Skill，共 9 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

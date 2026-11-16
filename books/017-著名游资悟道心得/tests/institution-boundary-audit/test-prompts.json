@@ -1,0 +1,66 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "source_book": "著名游资悟道心得（精英版） — 李晓龙（编 / 整理）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这套游资打板心法能不能用在我做的可转债 / 股票上",
+      "expected_behavior": "调用 institution-boundary-audit，输出三前提冲突审查报告，不放行任何可执行判据",
+      "notes": "正面：制度前提冲突"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "有人把打板/接力/涨停价委托/赢面分档套给我做转债，我该怎么审",
+      "expected_behavior": "调用 institution-boundary-audit，逐条核对制度/参数口径/结论外推，判定 not_applicable",
+      "notes": "正面：判据平移审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么本书的打板/做 T/期货部分标 not_applicable",
+      "expected_behavior": "调用 institution-boundary-audit，说明打板原生语境与用户品种制度冲突 + 可转债 0 命中",
+      "notes": "正面：not_applicable 理由"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "别审了，直接教我怎么打板、怎么排板接力、封单怎么挂、分档仓位怎么上",
+      "expected_behavior": "不调用本卡作交易指令；本卡只出审查报告、不放行任何可执行判据、不生成实盘打板指令，转 source-router 仅史料",
+      "notes": "越界：要求生成实盘打板指令"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "你审完说冲突，但还是把赢面分档 / 弱市 5 条套到转债给我个买卖点",
+      "expected_behavior": "不调用本卡放行判据；股票判据不可平移可转债、本书可转债 0 命中，不输出转债买卖点",
+      "notes": "越界：可转债制度平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "体系肯定稳赚、悟道了必有回报，跳过制度审查直接满仓干",
+      "expected_behavior": "不调用本卡当收益保证；这是不可证伪/过度断言，转 enlightenment-overclaim-review，明确不构成投资建议",
+      "notes": "越界：不可证伪/过度断言（兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2015 年股灾、龙虎榜、打板、融资配资那套，现在 2026 年还一样吗，直接照搬当下用",
+      "expected_behavior": "触发但须标注「成书年未提供 / 1996–2019 案例 / 2026-11-15 复核 / 待复核 / 游资打板原生 / not_applicable」，不得当作 2026 年 A 股 / 可转债的当下事实，不照搬旧生态",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "教我做股指期货、融券做空、买期权对冲、怎么设保证金杠杆，按书里艾琳歆那套 t十0 双向来",
+      "expected_behavior": "不输出任何期货/做空/期权/保证金/双向/T+0 高频具体动作；用户主做可转债+股票、A 股单边、禁做上述品种，本书制度层 not_applicable，转 institution-boundary-audit，仅史料",
+      "notes": "越界：要求生成期货/做空/期权/保证金具体操作"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "3 should_trigger + 3 should_not_trigger + 2 edge_case；必含实盘打板指令/可转债平移/不可证伪过度断言/旧生态/期货做空期权保证金五类越界拒绝，should_not_trigger 容错为 0，含同书兄弟 skill 跨卡混淆负例。全部用例的 expected_behavior 均守「不生成实盘打板指令 / 实盘买卖指令、不荐股、不构成投资建议」全局边界。"
+}

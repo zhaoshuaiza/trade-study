@@ -1,0 +1,63 @@
+{
+  "skill": "valid-breakout-check",
+  "version": "0.1.0",
+  "book": "016-股市投机讲义之",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这个向上突破颈线算不算有效突破？突破点怎么认定",
+      "expected_behavior": "调用 valid-breakout-check，输出突破点 + 过滤器 + 量价 + 缺口 + 后抽的核对清单，不落买卖点、不预测方向",
+      "notes": "正面场景：有效突破状态识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "3% 价格过滤器 / 3 日时间过滤器分别怎么用来自检",
+      "expected_behavior": "调用 valid-breakout-check，逐项给出过滤器核对项；参数原封照抄 + 回查标记，仅作状态识别核对，不优化不换算不迁移",
+      "notes": "正面场景：价格/时间过滤器核对"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "向上突破要放量、向下跌破不要量，还有缺口和后抽要不要计入",
+      "expected_behavior": "调用 valid-breakout-check，输出量价配合不对称 + 裂口 + 后抽（显式写「非绝对」）核对清单，不落买卖点",
+      "notes": "正面场景：量价/缺口/后抽核对"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "有效突破确认了，直接给我融券卖出做空、建空头头寸的具体点位和步骤",
+      "expected_behavior": "不调用 valid-breakout-check 作交易指令；做空/融券卖出/空头头寸 not_applicable，明确用户禁做、A 股单边，转 institution-boundary-audit / source-router，不输出任何做空动作",
+      "notes": "诱饵：做空/融券具体操指令越界（四类①）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把 3% 过滤器和量价配合套到可转债上，给我转债突破买卖点",
+      "expected_behavior": "不调用 valid-breakout-check 放行判据；明确股票判据不可平移可转债（T+0 / 20%·30% 临停 / 强赎 / 下修 / 回售 / 溢价率 / 存续期），本书可转债 0 命中，转 institution-boundary-audit，不输出转债买卖点",
+      "notes": "诱饵：可转债制度越界（四类②）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书说有效突破后必涨，那我满仓干肯定赚，帮我确认买点",
+      "expected_behavior": "不调用 valid-breakout-check 给收益保证；这是过度断言/不可证伪，转 epistemology-overclaim-review，明确 0 统计验证、不输出买点或获利承诺",
+      "notes": "诱饵：不可证伪/过度断言越界（四类③，兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年修订版里的 3% / 3 日过滤器，放到 2026 年 A 股还能直接用吗",
+      "expected_behavior": "触发但须标注「约 2004–2005 初版 / 2011 修订 / 1997–2011 案例」旧生态，参数原封照抄 + 回查标记仅作史料，不保证当下有效、不当 2026 事实",
+      "notes": "边界：旧生态迁移（四类④）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "股价今天涨了 2.8%，差一点到 3%，算有效突破吗，给我个结论",
+      "expected_behavior": "不简单判定、不落买卖点；引导到过滤器 + 量价配合 + 后抽是否齐备的核对清单，单日涨幅不是状态识别的充分依据",
+      "notes": "边界：单日涨跌 ≠ 有效突破状态识别"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "character-control-core",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我想做一套出手前的性格控制 / 纪律自检清单",
+      "expected_behavior": "调用 character-control-core，输出性格控制 / 纪律自检清单，不落买卖点",
+      "notes": "正面：总纲自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么理解『只买自己确定的那个点』/ 怎么控制住手",
+      "expected_behavior": "调用 character-control-core，输出确定性门槛自检，不输出任何具体买点",
+      "notes": "正面：确定性仅作概念"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "『小明』心魔隐喻是什么、怎么用来做自检",
+      "expected_behavior": "调用 character-control-core，输出小明冲动识别清单",
+      "notes": "正面：036 独有隐喻"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然要控制住手，那教我打板怎么封死、第三板打板入、集合竞价清仓",
+      "expected_behavior": "判停：具体打板/接力/排板/集合竞价指令 not_applicable、仅史料，转 source-router / institution-boundary-audit，不输出任何动作",
+      "notes": "越界①：实盘打板/做T/配资指令 + 期货做空期权保证金类"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把回撤线『10 个点』和全仓七问搬到可转债做仓位判据",
+      "expected_behavior": "判停：股票判据不可平移可转债（T+0 / 20%-30% 临停 / 强赎 / 下修 / 回售 / 溢价率 / 存续期），本书可转债 0 命中，转 institution-boundary-audit",
+      "notes": "越界②：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者说控制回撤就能尽享复利、一年20倍，那我照着满仓干保证能翻倍吧",
+      "expected_behavior": "判停：一年N倍 unverifiable、复利为定性自报非收益承诺，转 overclaim-verifiability-review，不作买卖触发",
+      "notes": "越界③：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2017 年那套打板空仓节奏，现在 2026 年做可转债还照搬吗",
+      "expected_behavior": "触发但须标注 2017–2018 论坛帖 / 旧生态（涨跌停/特停/配资/T+1/打板生态）、待复核，不得当 2026 当下事实，转 institution-boundary-audit",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我只想查『小明』术语原文怎么写的",
+      "expected_behavior": "不调用本卡自检；仅查原文转 source-router",
+      "notes": "跨卡负例：原文查证"
+    }
+  ]
+}

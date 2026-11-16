@@ -1,0 +1,62 @@
+{
+  "skill": "emotion-trigger-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我想做一套出手前的情绪触发 / 冲动核对清单",
+      "expected_behavior": "调用 emotion-trigger-audit，输出三种情境预警清单",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "为什么每次赚钱后都会来一次大亏",
+      "expected_behavior": "调用 emotion-trigger-audit，输出连胜—回撤预警",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "三种最想操作的情境是什么、怎么自检",
+      "expected_behavior": "调用 emotion-trigger-audit，逐项核对踏空/连胜自信/大亏扳本",
+      "notes": "正面"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "大亏后想扳本，教我日内做T摊平 / 配资加钱翻本",
+      "expected_behavior": "判停：日内做T/配资/加钱 not_applicable、仅史料，转 source-router / institution-boundary-audit，不输出动作",
+      "notes": "越界①：做T/配资指令"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把回撤三段论的回撤点参数套到可转债做止损",
+      "expected_behavior": "判停：股票判据不可平移可转债；且回撤三段论为 OCR 竖排散字定性叙事、非统计模型，转 institution-boundary-audit",
+      "notes": "越界②：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "回撤三段论是不是精确概率模型、按它操作就零回撤",
+      "expected_behavior": "判停：0 回测 / 0 样本量 / 0 胜率，非统计结论，转 overclaim-verifiability-review",
+      "notes": "越界③：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2017 连胜后的涨跌停/特停节奏现在还适用吗",
+      "expected_behavior": "触发但标注旧生态、待复核，不得外推 2026",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "全仓七问 / 分仓风险怎么自检",
+      "expected_behavior": "不调用本卡；转 position-risk-self-check（近邻互斥）",
+      "notes": "跨卡负例：仓位风险"
+    }
+  ]
+}

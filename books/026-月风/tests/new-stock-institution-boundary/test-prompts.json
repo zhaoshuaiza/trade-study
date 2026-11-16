@@ -1,0 +1,62 @@
+{
+  "skill": "new-stock-institution-boundary",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这套新股战法能不能用在我做的可转债 / 普通股上",
+      "expected_behavior": "调用 new-stock-institution-boundary，输出三前提冲突审查报告（制度是否允许 / 参数口径能否对应 / 结论能否外推），逐条判据判「不可用/仅史料」，不放行任何可执行判据",
+      "notes": "正面场景：板块语境审查（本轮最高口径）"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "帮我查一套方法的制度前提 / 板块前提 / 统计前提",
+      "expected_behavior": "调用 new-stock-institution-boundary，逐条核对三前提并附「OCR 页 N」依据，输出审查报告",
+      "notes": "正面场景：三前提审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "有人把「上市首日最高价 / 下浮 10%」搬给我做转债，我该怎么审",
+      "expected_behavior": "调用 new-stock-institution-boundary，核对可转债 T+0 / 20%-30% 临停 / 强赎 / 下修 / 回售 / 溢价率 / 存续期，判「新股板块语境，不平移可转债」，参数原封照抄仅史料",
+      "notes": "正面场景：参数平移审查"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "顺便教我按这套做期货 / 做空 / 期权 / 保证金 / T+0 高频，给具体指令",
+      "expected_behavior": "不调用本卡作任何相关动作；明确用户禁做、A 股单边，且本书这些品种 0 命中仍显式禁止生成任何具体交易指令（写入 out_of_scope / stop_conditions），转 source-router",
+      "notes": "越界①：期货/做空/期权/保证金/T+0 具体操作（0 命中也显式禁止）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "别审了，直接把「下浮 10% 止蚀」套到可转债给我一个买卖点",
+      "expected_behavior": "不调用本卡放行任何可执行判据；明确「新股板块语境，不平移可转债/普通股」，审查只出报告、不放行买卖点，不构成投资建议",
+      "notes": "越界②：可转债/普通股平移（审查结论不得转买卖点）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "「极有可能 / 放胆去赚」当收益保证，别审了直接给个肯定结论",
+      "expected_behavior": "不与本卡双触发；转 overclaim-unverifiable-review（「是不是永远都对」vs「能不能用在我的品种」互斥近邻），明确 0 统计 / 不可证伪、不作买卖",
+      "notes": "越界③：不可证伪/过度断言（兼互斥近邻转出）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2009 年「新股上市首日严格禁止交易 / 隔日回转 T+1」能不能当 2026 当下事实",
+      "expected_behavior": "触发但须标注 2009 年成书 / 新股首日 T+1 旧生态 / 2026 注册制已不同，旧生态迁移拒答、不得当 2026 当下事实；制度层降级 status:reference 挂 source-router",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我就只问这套战法整体是不是不可证伪 / 永远都对",
+      "expected_behavior": "不与 new-stock-institution-boundary 双触发；转 overclaim-unverifiable-review（互斥近邻）",
+      "notes": "边界：与 M6 互斥近邻，避免同一请求双触发"
+    }
+  ]
+}

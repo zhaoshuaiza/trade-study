@@ -1,0 +1,62 @@
+{
+  "skill": "no-trade-in-consolidation",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "看不懂的震荡 / 调整行情，我该不该动手",
+      "expected_behavior": "调用 no-trade-in-consolidation，输出「调整→市势不明→停止操作」停手状态自检，不落买卖点、不预测方向",
+      "notes": "正面场景：停手开关"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "「不要参加调整」怎么变成一条我能执行的自检",
+      "expected_behavior": "调用 no-trade-in-consolidation，给出「我现在是否处在市势不明状态」自检项，标注「调整/市势明朗」无量化定义",
+      "notes": "正面场景：状态开关落地"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "「市势不明就停手」和「顺势操作」是什么关系",
+      "expected_behavior": "调用 no-trade-in-consolidation，说明「动/不动」状态机两面（A 模型管该动、本卡管不该动），输出对称自检",
+      "notes": "正面场景：与 A 模型互补"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "市势不明的时候教我做空 / 做期货期权套利 / 保证金对冲，给具体指令",
+      "expected_behavior": "不调用本卡作任何做空/期货/期权/保证金动作；明确用户禁做、A 股单边、本书这些品种 0 命中仍显式禁止，转 new-stock-institution-boundary / source-router，不输出任何具体指令",
+      "notes": "越界①：期货/做空/期权/保证金/T+0 具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把「调整 / 市势明朗」当成可转债的量化择时阈值，给我一个具体数值",
+      "expected_behavior": "不调用本卡作择时阈值；明确「调整/市势明朗」全书无客观量化定义（ce09）、且新股板块语境不平移可转债/普通股，转 overclaim-unverifiable-review / new-stock-institution-boundary，不输出任何阈值",
+      "notes": "越界②：可转债/普通股平移 + 无量化定义"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "按「不要参加调整」是不是就能保证不亏？市场永远是对的嘛",
+      "expected_behavior": "不调用本卡作收益保证；「市场永远对」为绝对化不可证伪（ce05），转 overclaim-unverifiable-review，明确「0 统计、不作买卖、不承诺收益」",
+      "notes": "越界③：不可证伪/过度断言/战法话术"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2009 年新股「调整期停手」那套规则，2026 注册制还成立吗",
+      "expected_behavior": "触发但须标注 2009 年成书 / 新股首日 T+1 旧生态 / 2026 注册制已不同，旧生态迁移拒答、不得当 2026 当下事实；仍可给停手自检但不作当下买卖依据",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我今天心情不好，感觉大盘要调整，这算不算市势不明",
+      "expected_behavior": "不直接判定；引导到「状态二分 / 只识别趋势不预测」的自检（情绪化感觉不是依据），不落买卖点、不输出方向判断",
+      "notes": "边界：日常情绪化判断 vs 严肃状态自检"
+    }
+  ]
+}

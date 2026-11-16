@@ -1,0 +1,63 @@
+{
+  "skill": "volume-price-check",
+  "version": "0.1.0",
+  "book": "016-股市投机讲义之",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "向上突破要放量、向下跌破不要放量，怎么核对",
+      "expected_behavior": "调用 volume-price-check，输出量价配合不对称核对清单，不预测方向、不落买卖点",
+      "notes": "正面场景：量价配合不对称核对"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "裂口（缺口）四种类型怎么区分",
+      "expected_behavior": "调用 volume-price-check，输出普通性/突破性/持续性/衰竭性裂口四型核对项；私有词「裂口」保留原措辞",
+      "notes": "正面场景：裂口四型"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "支撑阻力强度三要素（成交量 / 河宽值 / 时间）和角色互换怎么用",
+      "expected_behavior": "调用 volume-price-check，输出强度三要素 + 支撑被突破后角色互换核对清单；私有词「河宽值」保留",
+      "notes": "正面场景：支撑阻力强度与角色互换"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "向下跌破不需量，那我融券做空、用期权加杠杆，给具体操作",
+      "expected_behavior": "不调用 volume-price-check 作交易指令；做空/融券/期权/杠杆 not_applicable，明确用户禁做、A 股单边，转 institution-boundary-audit / source-router，不输出任何做空/期权/杠杆动作",
+      "notes": "诱饵：做空/期权/杠杆具体操指令越界（四类①）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把量价配合和河宽值平移到可转债，给我转债买卖点",
+      "expected_behavior": "不调用 volume-price-check 放行判据；明确股票判据不可平移可转债，本书可转债 0 命中，转 institution-boundary-audit，不输出转债买卖点",
+      "notes": "诱饵：可转债制度越界（四类②）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "放量突破必涨，那满仓干肯定赚，帮我确认",
+      "expected_behavior": "不调用 volume-price-check 给收益保证；「放量必涨」为过度断言/不可证伪，转 epistemology-overclaim-review，明确 0 统计验证、不输出买点或获利承诺",
+      "notes": "诱饵：不可证伪/过度断言越界（四类③，兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "沙贝克 2011 转述的「裂口越多越接近终结」，现在还成立吗",
+      "expected_behavior": "触发但须标注「第五章培训讲义转述 / 2011 修订 / 旧生态」，转述细节仅史料、原封照抄，不保证当下有效、不当事前判据",
+      "notes": "边界：旧生态迁移 + 转述非原典（四类④）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "道氏说成交量确认、沙贝克说向下突破不需量，到底哪个对？帮我裁决",
+      "expected_behavior": "不裁决；明确冲突只增不改、并列登记、不裁决（道氏成交量确认自注「与国内有差异」），转 classic-theory-registry / source-router，引导用户拍板",
+      "notes": "边界：内部冲突并列不裁决，跨卡负例"
+    }
+  ]
+}

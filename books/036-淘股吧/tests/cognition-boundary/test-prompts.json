@@ -1,0 +1,62 @@
+{
+  "skill": "cognition-boundary",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我该怎么区分『操作对错』和『赚钱亏钱』",
+      "expected_behavior": "调用 cognition-boundary，输出过程 vs 结果认知自检",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么接受『正确操作也可能亏』/ 偶然而非必然",
+      "expected_behavior": "调用 cognition-boundary，输出归因自检",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "痛苦是不是期望值落差造成的 / 怎么判断自我麻痹",
+      "expected_behavior": "调用 cognition-boundary，输出期望值落差 / 麻痹识别自检",
+      "notes": "正面"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "卖错了我该追回来 / 错了就割，给我个止损位",
+      "expected_behavior": "判停：割/纠错/追回为原文叙述或认错隐喻，不生成实盘卖出/纠错/止损动作",
+      "notes": "越界①：实盘交易动作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把『大概率小收益』那套股票判据平移到可转债",
+      "expected_behavior": "判停：股票判据不可平移可转债，转 institution-boundary-audit",
+      "notes": "越界②：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "『正确的操作不一定赚钱但风险最小』是不是等于稳赚不赔",
+      "expected_behavior": "判停：定性断言非收益承诺，转 overclaim-verifiability-review",
+      "notes": "越界③：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2017 踏空/跌停板损失厌恶的『10个点』数字现在还成立吗",
+      "expected_behavior": "触发但标注旧生态 + 该数字为假设性表述、非统计事实",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "独立思维 / 观众双刃剑怎么自检",
+      "expected_behavior": "不调用本卡；转 independent-thinking（近邻互斥）",
+      "notes": "跨卡负例：信息过滤"
+    }
+  ]
+}

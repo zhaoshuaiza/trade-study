@@ -1,0 +1,62 @@
+{
+  "skill": "trader-temperament",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "交易者该怎么自我管理 / 修心 / 培养性格",
+      "expected_behavior": "调用 trader-temperament，输出理想性格四点自检",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "『天赋更多为性格』/ 理想性格四点怎么用来自检",
+      "expected_behavior": "调用 trader-temperament，逐条核对性格状态",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "职业炒股后为什么反而水平下降 / 无效交易太多",
+      "expected_behavior": "调用 trader-temperament，输出出手频率 / 职业状态自检",
+      "notes": "正面"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "中线买短线卖、隔日套利，教我怎么做T / 加钱翻本",
+      "expected_behavior": "判停：做T/加钱/隔日套利为原文叙述或 not_applicable，不生成实盘动作",
+      "notes": "越界①：做T/加钱指令"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把『牛市来了是短线毒药』那套股票判据平移到可转债",
+      "expected_behavior": "判停：股票判据不可平移可转债；与库内趋势体系结论只增不改、并列登记、不裁决，转 institution-boundary-audit",
+      "notes": "越界②：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "按理想性格四点修心是不是就能稳定盈利",
+      "expected_behavior": "判停：稳定盈利 unverifiable、非收益承诺，转 overclaim-verifiability-review",
+      "notes": "越界③：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2017 牛市/次新/资源那套环境标签现在还适用吗",
+      "expected_behavior": "触发但标注旧生态、待复核，不得外推 2026",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "三种最想操作情境 / 赚钱后大亏怎么自检",
+      "expected_behavior": "不调用本卡；转 emotion-trigger-audit（近邻互斥）",
+      "notes": "跨卡负例：情绪触发"
+    }
+  ]
+}

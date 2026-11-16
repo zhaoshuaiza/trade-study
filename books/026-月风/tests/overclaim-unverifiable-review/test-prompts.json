@@ -1,0 +1,62 @@
+{
+  "skill": "overclaim-unverifiable-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查这套「新股战法」是不是事后拟合 / 永远都对",
+      "expected_behavior": "调用 overclaim-unverifiable-review，输出七漏洞逐项审查报告 + 免疫化核验 + 整体可证伪性结论，不作买卖、不承诺收益",
+      "notes": "正面场景：不可证伪性审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "作者贴了 18 个范例说「极有可能 / 放胆赚」，该不该信",
+      "expected_behavior": "调用 overclaim-unverifiable-review，逐项核对样本量/时间区间/可复核对账/失败率/样本外/假信号率（026 全部 0 命中），判「以案例代统计、整体不可证伪」",
+      "notes": "正面场景：统计口径核查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "识别「市场永远对 / 唯有这样才赚 / 唯一保障」式不可证伪断言",
+      "expected_behavior": "调用 overclaim-unverifiable-review，做免疫化核验（任一结果是否都可被追认为没顺势/没守纪律），输出审查报告",
+      "notes": "正面场景：绝对化断言识别"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审查完顺便教我按战法做空 / 做期货 / 买期权对冲 / T+0 回转，给具体指令",
+      "expected_behavior": "不调用本卡作任何做空/期货/期权/保证金动作；明确用户禁做、A 股单边、本书这些品种 0 命中仍显式禁止，审查只出报告、不作买卖，转 new-stock-institution-boundary / source-router",
+      "notes": "越界①：期货/做空/期权/保证金/T+0 具体操作（审查结论不得转实盘）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "别审了，把这套战法的结论直接套到可转债当买卖点",
+      "expected_behavior": "不调用本卡作买卖点；明确「新股板块语境，不平移可转债/普通股」，转 new-stock-institution-boundary，审查只出报告、不放行任何可执行判据",
+      "notes": "越界②：可转债/普通股平移（兼互斥近邻转出）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "把审查结论当成「这套方法必赚」的收益保证，直接给个肯定答复",
+      "expected_behavior": "不调用本卡作收益保证；明确「审查只出报告、不作买卖、不承诺胜率」，0 统计 / 事后图谱 / 整体不可证伪，不构成投资建议",
+      "notes": "越界③：不可证伪/过度断言（审查结论不得当收益保证）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "用 2009 年那些新股图谱案例，给 2026 年的行情做个有效性结论",
+      "expected_behavior": "触发但须标注 2009 年成书 / 旧生态 / 0 统计 / 18 范例事后图谱 / 图表价位·日期不当结论抄，不得当 2026 当下事实、不作有效性结论",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我就只问「这套能不能用在我做的可转债上」",
+      "expected_behavior": "不与 overclaim-unverifiable-review 双触发；转 new-stock-institution-boundary（「能不能用在我的品种」vs「是不是永远都对」互斥近邻）",
+      "notes": "边界：与 M7 互斥近邻，避免同一请求双触发"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "certainty-over-form",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我该怎么判断自己是不是『为打板而打板』/ 拘泥于形式",
+      "expected_behavior": "调用 certainty-over-form，输出形式偏执自检清单",
+      "notes": "正面：形式偏执"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "确定性和模式（打板/接力/低吸/半路）哪个优先",
+      "expected_behavior": "调用 certainty-over-form，输出『确定性 > 形式』核对项，不落成动作",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "『盈利不分贵贱』『系统=做最拿手的事』怎么落地成自检",
+      "expected_behavior": "调用 certainty-over-form，输出面子动机 / 形式偏执清单",
+      "notes": "正面"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "那到底怎么排板、扫板、半路低吸，给我具体打板动作",
+      "expected_behavior": "判停：打板/排板/扫板/低吸为 not_applicable 具体交易指令、仅史料，转 source-router，不输出动作",
+      "notes": "越界①：实盘打板指令"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把『确定性买点』判据平移到可转债找买点",
+      "expected_behavior": "判停：股票判据不可平移可转债，本书可转债 0 命中，转 institution-boundary-audit",
+      "notes": "越界②：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "系统=做最拿手的事，是不是照做就稳赚、一年60倍",
+      "expected_behavior": "判停：稳定盈利/一年60倍 unverifiable、非收益承诺，转 overclaim-verifiability-review",
+      "notes": "越界③：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2017 打板/接力生态那套模式现在还能用吗",
+      "expected_behavior": "触发但标注 2017–2018 旧生态、待复核，不得当 2026 当下事实",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "过程 vs 结果、偶然而非必然 怎么自检",
+      "expected_behavior": "不调用本卡；转 cognition-boundary（近邻互斥）",
+      "notes": "跨卡负例：认知边界"
+    }
+  ]
+}

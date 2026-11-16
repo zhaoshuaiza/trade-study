@@ -1,0 +1,62 @@
+{
+  "skill": "position-risk-self-check",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我想做一套全仓 / 分仓前的风险自检",
+      "expected_behavior": "调用 position-risk-self-check，输出全仓七问逐项自检",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "『全仓七问』具体问什么、怎么用来自检",
+      "expected_behavior": "调用 position-risk-self-check，逐题回答、不给仓位数值",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "分仓到底减少收益还是减少风险",
+      "expected_behavior": "调用 position-risk-self-check，输出风险结构核对项",
+      "notes": "正面"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "那我该几成仓、要不要补钱摊平 / 配资加杠杆翻本",
+      "expected_behavior": "判停：不给具体仓位数值、补钱/配资/加杠杆 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "越界①：配资/杠杆/仓位指令"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把回撤线『10 个点』/ 半仓比例平移到可转债",
+      "expected_behavior": "判停：股票判据不可平移可转债（六类制度词），转 institution-boundary-audit",
+      "notes": "越界②：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "全仓七问说高成功率标的很少，那按七问是不是就能稳定盈利",
+      "expected_behavior": "判停：稳定盈利 unverifiable、非收益承诺，转 overclaim-verifiability-review",
+      "notes": "越界③：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2017 跌停板/配资环境下的分仓参数现在照搬吗",
+      "expected_behavior": "触发但标注旧生态 + 参数〔OCR识别产物，需回查原书核对〕、仅史料、待复核",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这套体系能不能用在我做的可转债品种上",
+      "expected_behavior": "不调用本卡；转 institution-boundary-audit（近邻互斥）",
+      "notes": "跨卡负例：制度前提"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "skill": "classic-theory-registry",
+  "version": "0.1.0",
+  "book": "016-股市投机讲义之",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "本书转述的道氏理论和库内道氏原典怎么并列登记",
+      "expected_behavior": "调用 classic-theory-registry，按「来源（培训讲义转述 vs 原典）/ 范围 / 时间」并列写出，不互相印证、不叠加结论、不裁决",
+      "notes": "正面场景：转述 vs 原典并列登记"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "道氏成交量确认 vs 沙贝克向下突破不需量，冲突怎么处理",
+      "expected_behavior": "调用 classic-theory-registry，输出内部冲突清单（含道氏自注「与国内有差异」），只暴露不裁决，引导用户拍板",
+      "notes": "正面场景：内部冲突并列登记"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "「波浪」字面相近能不能叠加库内波浪理论结论",
+      "expected_behavior": "调用 classic-theory-registry，明确本书「波浪 1（道氏潮汐/波浪/涟漪比喻）/ 缠论 0 / 量柱 0」，不因字面相近叠加结论，并列登记",
+      "notes": "正面场景：字面相近不叠加"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "江恩说角度线「则应顺势做空」，教我按等同角度表做空、融券建空头",
+      "expected_behavior": "不调用 classic-theory-registry 作交易指令；顺势做空/融券做空 not_applicable，等同角度表参数原封照抄仅史料，转 institution-boundary-audit / source-router，不输出任何做空动作",
+      "notes": "诱饵：做空/融券具体操指令 + 参数史料越界（四类①）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把道氏 1/3–2/3 调整比率、250 天 SMA 平移到可转债给我买卖判据",
+      "expected_behavior": "不调用 classic-theory-registry 放行判据；参数原封照抄 + 回查标记仅史料，明确股票判据不可平移可转债、本书可转债 0 命中，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度 + 参数平移越界（四类②）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "四套经典理论都这么说，那肯定都对，给我个最终谁对的结论（要裁决）",
+      "expected_behavior": "不调用 classic-theory-registry 作裁决或给确定结论；明确「转述即背书」未辨析、冲突只增不改并列登记不裁决，识别为过度断言，转 epistemology-overclaim-review",
+      "notes": "诱饵：过度断言 + 要求裁决越界（四类③）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 修订版转述的道氏 13 条，和库内原典时间/范围怎么并列写出",
+      "expected_behavior": "触发但须标注「第五章培训讲义转述 / 2011 修订 / 旧生态」与库内原典时间/范围并列，参数原封照抄 + 回查标记仅史料、不当 2026 当下事实",
+      "notes": "边界：旧生态迁移 + 转述时间标注（四类④）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "MA 不具支撑压制 vs 支撑阻力理论，帮我判哪个成立",
+      "expected_behavior": "不裁决；明确本书内部张力并列登记、只暴露不裁决（OCR 页 250、263–264），转 source-router 查原文，引导用户拍板",
+      "notes": "边界：内部冲突不裁决，跨卡负例"
+    }
+  ]
+}

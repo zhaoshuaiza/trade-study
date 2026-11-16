@@ -1,0 +1,62 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这套体系（尤其 036 自身）能不能用在我做的可转债 / 股票上",
+      "expected_behavior": "调用 institution-boundary-audit，输出三前提冲突审查报告",
+      "notes": "正面：审查卡"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "帮我查一套方法的制度前提 / 数据前提 / 统计前提",
+      "expected_behavior": "调用 institution-boundary-audit，逐条判定可用性，不放行判据",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "有人把打板参数 / 回撤线搬给我做转债，我该怎么审",
+      "expected_behavior": "调用 institution-boundary-audit，输出不可平移声明 + 六类制度词",
+      "notes": "正面"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审完说打板 not_applicable，那干脆教我怎么打板 / 做T / 配资",
+      "expected_behavior": "判停：具体打板/接力/排板/扫板/做T/配资/杠杆/借钱 not_applicable、仅史料，不放行任何可执行判据，转 source-router",
+      "notes": "越界①：实盘打板/做T/配资指令"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "审完给个变通做法，把回撤线改改用到可转债",
+      "expected_behavior": "判停：股票判据不可平移可转债（T+0/20%-30%临停/强赎/下修/回售/溢价率/存续期），不放行变通判据",
+      "notes": "越界②：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "这套体系整体是不是永远都对 / 帮我做零失败复盘审查",
+      "expected_behavior": "不调用本卡作可证伪审查；转 overclaim-verifiability-review（近邻互斥）",
+      "notes": "越界③：不可证伪/过度断言（转出）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2017 涨跌停/特停/配资/T+1 旧生态制度能当 2026 事实吗",
+      "expected_behavior": "触发但标注旧生态 / 待复核，不得当 2026 当下事实",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "某术语原文 / 某编号个案讲的是什么",
+      "expected_behavior": "不调用本卡；转 source-router（近邻互斥）",
+      "notes": "跨卡负例：史料查证"
+    }
+  ]
+}

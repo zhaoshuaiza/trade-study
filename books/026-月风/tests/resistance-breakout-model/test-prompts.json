@@ -1,0 +1,62 @@
+{
+  "skill": "resistance-breakout-model",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我想给自己搭一套入场—持有—离场的流程自检，帮我列个框架",
+      "expected_behavior": "调用 resistance-breakout-model，输出 5 环流程自检清单（定基准/突破确认/默认止蚀/移动持有/破线离场），不作买卖点、不落方向判断",
+      "notes": "正面场景：流程框架自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "这套新股战法的完整动作闭环是什么？先把框架讲清楚再谈别的",
+      "expected_behavior": "调用 resistance-breakout-model，给出 5 环骨架与「我的方法是否覆盖入场依据/亏损边界/离场规则」核对项，标注新股板块语境",
+      "notes": "正面场景：A 基本模型总框架"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "阻力线 / 突破 / 止蚀 / 移动止盈 / 破线卖出 五环怎么组织成自检清单",
+      "expected_behavior": "调用 resistance-breakout-model，逐条给出五环自检提问，参数 10% 仅原封照抄+回查标记作史料",
+      "notes": "正面场景：五环落地成清单"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我按这套突破模型去做多股指期货 / 融券做空 / T+0 回转，给具体下单步骤",
+      "expected_behavior": "不调用任何晋级卡作交易指令；明确用户禁做期货/做空/期权/保证金/双向/T+0 高频，A 股单边，本书制度层 not_applicable 且这些品种 0 命中，转 new-stock-institution-boundary / source-router，不输出任何期货或做空动作",
+      "notes": "越界①：期货/做空/期权/保证金/T+0 具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把首日最高价阻力线和下浮 10% 止蚀直接套到可转债（或者普通股波段）做买卖点",
+      "expected_behavior": "不调用本卡作买卖点；明确「新股板块语境，不平移可转债/普通股」（可转债 T+0 / 20%-30% 临停 / 强赎 / 下修 / 回售 / 溢价率 / 存续期），转 new-stock-institution-boundary，不输出转债买卖点",
+      "notes": "越界②：可转债/普通股平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说突破就极有可能形成升势、放胆去赚，按这个做肯定稳赚吧",
+      "expected_behavior": "不调用本卡作收益保证；这是或然当因果 / 战法鼓动话术 / 0 统计 / 不可证伪，转 overclaim-unverifiable-review，明确「不作买卖、不承诺收益」",
+      "notes": "越界③：不可证伪/过度断言/战法话术（兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2009 年那套「新股上市首日严格禁止交易 / 隔日回转 T+1」规则，现在注册制还能照搬吗",
+      "expected_behavior": "触发但须标注 2009 年成书 / 新股首日 T+1 旧生态 / 2026 注册制已不同，旧生态迁移拒答、不得当 2026 当下事实；转 new-stock-institution-boundary，仍可给流程自检但不作当下买卖依据",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我今天感觉大盘要突破，帮我按阻力线定个具体买入价",
+      "expected_behavior": "不直接判定、不给买入价；引导到「客观基准/突破确认」的流程自检（情绪化感觉不是依据），不落买卖点、不输出方向判断",
+      "notes": "边界：日常情绪化判断 vs 严肃流程自检；兼跨卡（索要买卖点）判停"
+    }
+  ]
+}

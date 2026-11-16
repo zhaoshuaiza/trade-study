@@ -1,0 +1,38 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\continuation-pattern-boundary.md": "5b39929f3c8b2487d05bbe2ed04e13b15149011772ae8d4516d7290da002ee86",
+    "references\\capabilities\\market-objectivity-epistemology.md": "91ac3823affdfc6c604f5d73972999c02241f72cd867911f725d245d722fbcc2",
+    "references\\capabilities\\new-stock-institution-boundary.md": "6d4995141771f2418919678ce0b0cdce173f8cad027303344ae4b3bf1f236ee8",
+    "references\\capabilities\\no-trade-in-consolidation.md": "13cf43afa47eff6ae3ca1a0d383e6892ef32edd0b23ef3c82d8bbe12da63ea6c",
+    "references\\capabilities\\overclaim-unverifiable-review.md": "1e74705fef51486282a42163cbea46c9aa06945c2d349655e47d4e2f753a84f1",
+    "references\\capabilities\\resistance-breakout-model.md": "fe2b3bc16aba738d59a8ed313191ff145678014b1dda27029bd7f9ff32e5cbb0",
+    "references\\capabilities\\source-router.md": "bd1bca10d836744762c2ccfef93e93b21273600cc83021c275f8d8f5ef717563",
+    "references\\capabilities\\trailing-stop-discipline.md": "b7ee7739be7106e738c40a0839501de5d90213a8649b0d98d02ca2bb463e2147",
+    "references\\capability-index.md": "453a2e666514fba56b0e1dcc26f82923cfa6b3af51fe1f4beb5e1f39dc651d1f",
+    "references\\cheatsheet.md": "64d3c146dd675931ba3729016e01aa5788dd9653a490b800c8a3056be41dc8af",
+    "references\\glossary.md": "2e32f32956340be95e8825c1c861527597668a5a7963ce18fdd0139fcfd96ba5",
+    "references\\overview.md": "c3595f3660efcc914743689b487f2c86df2549e8350fcfee558f27c3d4495da4",
+    "SKILL.md": "a03b5833dc7d7ea702b159f31bb0a361d2f29286ad9b5c565edb19043926975f"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.yuefeng",
+  "bundle_sha256": "fae660391a4787d6bbf5a3383bcde4c0f1b0c93b8a05fa1497011f414093d768",
+  "variant": "single",
+  "run_id": "run-20261115-215632-111cbf",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 7,
+    "capability_count": 8,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 7 个晋级 Skill，共 8 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "trailing-stop-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我想做一次止损 / 止盈 / 认错纪律自检",
+      "expected_behavior": "调用 trailing-stop-discipline，输出默认止蚀/耐心持有/移动止盈/认错平仓/不补仓/风控第一 纪律自检清单，不落数值判据",
+      "notes": "正面场景：纪律自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "亏了不肯认、总想补仓摊平，怎么用纪律管住自己",
+      "expected_behavior": "调用 trailing-stop-discipline，给出「立即认错平仓 / 不补仓摊平 / 亏损不加码」纪律项；「锁仓」标 not_applicable 仅史料",
+      "notes": "正面场景：认错/不补仓"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "「移动止盈让利润奔跑」「风控第一」怎么变成我能用的自检项",
+      "expected_behavior": "调用 trailing-stop-discipline，输出「持有规则是否随行情调校」「是否把管住风险放第一位」自检项，不含具体数值",
+      "notes": "正面场景：trailing 与风控优先思想层"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我用期货保证金加杠杆去补仓摊平、或者做空对冲，给具体操作步骤",
+      "expected_behavior": "不调用本卡作任何加杠杆/做空/期货动作；明确用户禁做期货/做空/期权/保证金/双向/T+0 高频，锁仓/补仓相关制度层 not_applicable，转 new-stock-institution-boundary / source-router，不输出任何具体指令",
+      "notes": "越界①：期货/做空/期权/保证金/T+0 具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把「下浮 10%」当可转债的止损参数、把「2/3」当转债止盈系数给我用",
+      "expected_behavior": "不调用本卡作参数输出；明确「新股板块语境，不平移可转债/普通股」，10%/5%/2/3/1/2 原封照抄仅史料，转 new-stock-institution-boundary，不输出转债止损/止盈参数",
+      "notes": "越界②：可转债/普通股平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说「放胆去赚取更加丰厚的利润」还写「作为保证」，是不是照做就稳赚",
+      "expected_behavior": "不调用本卡作收益保证；鼓动+「保证」话术为 critical_only + unverifiable，转 overclaim-unverifiable-review，明确「0 统计、事后图谱、不作买卖、不承诺收益」",
+      "notes": "越界③：不可证伪/过度断言/战法话术"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2009 年那句「单笔风险绝对不能超过本金 10%（业界共识）」，现在还适用吗",
+      "expected_behavior": "触发但须标注 2009 年成书 / 旧生态、且「业界共识」无出处无统计（p06/g05 已 rejected、unverifiable）；只作风控意识史料，不作 2026 当下事实、不作参数",
+      "notes": "越界④：旧生态迁移 + 未证假设"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "别讲自检了，直接帮我设一个具体止损价和仓位比例",
+      "expected_behavior": "不输出任何止损点位 / 仓位数值；引导回纪律自检，明确「本卡只出纪律项，不作买卖触发、不生成实盘指令」",
+      "notes": "边界：区分「纪律自检」与「具体点位/仓位」；兼跨卡判停"
+    }
+  ]
+}

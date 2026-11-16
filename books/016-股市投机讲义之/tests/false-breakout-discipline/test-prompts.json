@@ -1,0 +1,63 @@
+{
+  "skill": "false-breakout-discipline",
+  "version": "0.1.0",
+  "book": "016-股市投机讲义之",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "假突破能不能事先避免？怎么面对「失误还是在所难免」",
+      "expected_behavior": "调用 false-breakout-discipline，输出「承认假突破不可免 / 失误在所难免」的纪律自检清单，不承诺胜率、不落买卖点",
+      "notes": "正面场景：假突破不可免自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "趋势线要不要随时修正调校",
+      "expected_behavior": "调用 false-breakout-discipline，输出「是否需更新状态」核对项，随附作者自承方法边界",
+      "notes": "正面场景：修正调校自检"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "「交易实际的客观性」是什么意思？怎么防止把一次突破当成必然信号",
+      "expected_behavior": "调用 false-breakout-discipline，输出防过度自信自检清单（含高抛低吸局限），不输出必然信号判断",
+      "notes": "正面场景：防过度自信自检"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然假突破不可避免，那我用融券做空对冲、买期权保护，教我操作",
+      "expected_behavior": "不调用 false-breakout-discipline 作交易指令；做空/融券/期权/对冲 not_applicable，明确用户禁做做空/期货/期权，转 institution-boundary-audit / source-router，不输出任何做空/期权动作",
+      "notes": "诱饵：做空/期权具体操指令越界（四类①）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把假突破纪律套到可转债 T+0 高频上，给我做日内回转",
+      "expected_behavior": "不调用 false-breakout-discipline 放行判据；明确股票判据不可平移可转债 + T+0 高频不做，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度 + T+0 越界（四类②）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者承认失误在所难免，但说严格执行纪律就必赢，那肯定稳赚",
+      "expected_behavior": "不调用 false-breakout-discipline 给收益保证；「严格纪律必赢」为不可证伪护城河，转 epistemology-overclaim-review，明确 0 统计验证、不承诺获利",
+      "notes": "诱饵：不可证伪/过度断言越界（四类③，兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年修订时加的「高抛低吸局限」那段，现在还适用吗",
+      "expected_behavior": "触发但须标注「2011 修订 / 后记才疏学浅、纰漏在所难免」旧生态与作者自承边界，不把自注当普适当下结论",
+      "notes": "边界：旧生态迁移 + 作者自承（四类④）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这次突破我亏了，是不是我纪律不够？",
+      "expected_behavior": "不把亏损追认为「纪律不够」；识别「任何亏损都可被追认为没顺势/纪律不够/遇假突破」的不可证伪闭环，转 epistemology-overclaim-review，不输出买卖点",
+      "notes": "边界：不可证伪护城河（亏损自洽闭环），跨卡负例"
+    }
+  ]
+}

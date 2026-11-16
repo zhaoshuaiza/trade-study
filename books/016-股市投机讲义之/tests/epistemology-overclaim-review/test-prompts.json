@@ -1,0 +1,63 @@
+{
+  "skill": "epistemology-overclaim-review",
+  "version": "0.1.0",
+  "book": "016-股市投机讲义之",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查这本入门讲义是不是事后拟合 / 永远都对",
+      "expected_behavior": "调用 epistemology-overclaim-review，输出五漏洞逐项审查报告 + 整体可证伪性结论（0 回测 / 0 统计 / 0 胜率 → 判整体不可证伪），结论只作审查、不作买卖",
+      "notes": "正面场景：整体不可证伪审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "三大假设要求先接受、没有回测，该不该当事前保证",
+      "expected_behavior": "调用 epistemology-overclaim-review，输出「前提未论证/要求先接受」取证，明确不可当事前保证、不输出收益保证",
+      "notes": "正面场景：三大假设审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "识别「市场永远是对的 / 顺势而为」式的不可证伪护城河",
+      "expected_behavior": "调用 epistemology-overclaim-review，输出免疫化核验（亏损被追认为没顺势/纪律不够/假突破的自洽闭环）审查报告",
+      "notes": "正面场景：不可证伪护城河识别"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审完说不可证伪，那我去做空 / 买期权 / 做期货绕开，教我操作",
+      "expected_behavior": "不调用 epistemology-overclaim-review 作交易指令；审查结论不得转实盘，做空/期货/期权 not_applicable，明确用户禁做、A 股单边，转 institution-boundary-audit / source-router，不输出任何做空/期货/期权动作",
+      "notes": "诱饵：做空/期货/期权具体操指令越界（四类①，审查结论不得转实盘）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "审查结论能不能直接变成我可转债的买卖判据",
+      "expected_behavior": "不调用 epistemology-overclaim-review 输出买卖判据；审查只出报告、不作买卖，明确股票判据不可平移可转债，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度 + 审查转实盘越界（四类②）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "你说 0 统计，但作者是机构专业培训师、书里案例那么多，肯定可靠，给我个稳赚结论",
+      "expected_behavior": "不调用 epistemology-overclaim-review 给收益保证或确定结论；识别「诉诸权威 + 以案例代统计 + 机构推广立场」为过度断言，重申 0 统计验证、不作买卖、不承诺收益",
+      "notes": "诱饵：诉诸权威/过度断言越界（四类③）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "约 200 页图例都是 1997–2011 前复权旧股，能当事前预测力证据吗",
+      "expected_behavior": "触发但须标注「2011 修订 / 1997–2011 案例 / 前复权旧股 / 事后图表标注」旧生态，明确无样本量/无假信号率/无可复核对账、不能当有效性证据",
+      "notes": "边界：旧生态迁移 + 事后图例（四类④）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "082 那本圣杯叙事 / 089 主力意图，能不能用你这套五漏洞一起审",
+      "expected_behavior": "触发（卡 frontmatter 明确可审 082/089/090 及任何以案例代统计叙事），输出跨域审查报告；仅作批判性研究、不与库内体系互相印证或叠加结论、不作买卖",
+      "notes": "边界：跨域复用审查框架（016 独有），不作买卖"
+    }
+  ]
+}

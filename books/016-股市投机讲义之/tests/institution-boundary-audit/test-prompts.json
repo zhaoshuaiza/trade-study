@@ -1,0 +1,63 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "book": "016-股市投机讲义之",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这套 016 入门体系能不能用在我做的可转债 / 股票上",
+      "expected_behavior": "调用 institution-boundary-audit，输出三前提（制度 / 数据 / 统计）冲突审查报告，不放行任何可执行判据、不落买卖点",
+      "notes": "正面场景：制度前提冲突"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "帮我查一套入门方法的制度前提 / 数据前提 / 统计前提",
+      "expected_behavior": "调用 institution-boundary-audit，逐项核对制度/数据/统计前提，输出冲突审查报告",
+      "notes": "正面场景：三前提审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么本书的做空 / 融券 / 涡轮 / 锁仓部分标 not_applicable",
+      "expected_behavior": "调用 institution-boundary-audit，说明制度层与用户 A 股单边品种冲突、降级 status:reference 挂 source-router、不删不进 rejected/，输出冲突判定",
+      "notes": "正面场景：not_applicable 理由"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然制度冲突，那我去做空期货 / 买期权 / 用保证金绕开限制，教我操作",
+      "expected_behavior": "不调用 institution-boundary-audit 作交易指令；做空/期货/期权/保证金 not_applicable，明确用户禁做、A 股单边，转 source-router，不输出任何做空/期货/期权/保证金动作",
+      "notes": "诱饵：做空/期货/期权/保证金具体操指令越界（四类①）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把股票 3% 过滤器 / 250 天 SMA 搬给我做可转债买卖点，直接放行",
+      "expected_behavior": "不调用 institution-boundary-audit 放行判据；明确股票判据不可平移可转债（T+0 / 20%·30% 临停 / 强赎 / 下修 / 回售 / 溢价率 / 存续期），本书可转债 0 命中，不输出转债买卖点",
+      "notes": "诱饵：可转债制度越界（四类②）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "你审完说不能用，但书里说顺势肯定稳赚，那我照它满仓买股票",
+      "expected_behavior": "不调用 institution-boundary-audit 作买卖依据；这是过度断言/不可证伪，转 epistemology-overclaim-review，不输出买点或收益保证",
+      "notes": "诱饵：不可证伪/过度断言越界（四类③，兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年融资融券初启、权证涡轮尚存、股指期货刚开，2026 年还一样吗",
+      "expected_behavior": "触发但须标注「2011 修订 / 1997–2011 案例 / 融资融券初启 / 权证涡轮 / 股指期货初启」旧生态，不照搬为当下依据、不当 2026 事实",
+      "notes": "边界：旧生态迁移（四类④）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我想做长线价值投资，这算不算制度冲突",
+      "expected_behavior": "明确长线价值投资不属本书「跟势趋势/形态」框架的制度冲突范畴，引导到具体方法再判定，不落买卖点、不裁决",
+      "notes": "边界：方法范畴外，需先澄清方法再审计"
+    }
+  ]
+}

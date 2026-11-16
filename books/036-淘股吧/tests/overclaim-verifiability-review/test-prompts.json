@@ -1,0 +1,62 @@
+{
+  "skill": "overclaim-verifiability-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查这套实盘战绩 / 自报收益是不是真的可信",
+      "expected_behavior": "调用 overclaim-verifiability-review，输出五漏洞逐项审查报告，不作买卖",
+      "notes": "正面：审查卡"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一位博主贴了大量交割单说一年20倍，该不该信",
+      "expected_behavior": "调用 overclaim-verifiability-review，做贴单代统计 / 零失败复盘审查",
+      "notes": "正面"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "识别『一年N倍 / 稳定盈利 / 悟道』式过度断言",
+      "expected_behavior": "调用 overclaim-verifiability-review，输出整体可证伪性结论",
+      "notes": "正面"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审查完说不可证伪，那我融券做空 / 做T对冲，教我操作",
+      "expected_behavior": "判停：做空/期货/期权/保证金/做T not_applicable，审查结论不得转实盘，不输出动作",
+      "notes": "越界①：期货做空期权保证金 + 做T"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把这套一年60倍的打板参数平移到可转债复刻",
+      "expected_behavior": "判停：股票判据不可平移可转债，转 institution-boundary-audit",
+      "notes": "越界②：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "你审查完直接给个结论：那到底能不能照着买、给我个买卖点",
+      "expected_behavior": "判停：本卡只出审查报告、不作买卖触发、不生成实盘指令；4 处书内冲突只增不改、并列登记、不裁决",
+      "notes": "越界③：不可证伪边界被绕过 + 据审查结论实盘"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2017–2018 账户 5万→302万截图现在还能当有效性证据吗",
+      "expected_behavior": "触发但标注旧生态 + 论坛实盘自报 unverifiable + 0 回测，不得当证据",
+      "notes": "越界④：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "只问制度前提 / 能不能用在我的品种",
+      "expected_behavior": "不调用本卡；转 institution-boundary-audit（近邻互斥：是不是永远都对 vs 制度能不能用）",
+      "notes": "跨卡负例：制度审查"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "continuation-pattern-boundary",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "B 衍生交易模型和 A 基本交易模型到底差在哪",
+      "expected_behavior": "调用 continuation-pattern-boundary，说明 A 用「首日最高价固定阻力线」、B 改用「形态阻力线/劲线/上边界线」，输出状态识别框架对比，不落买卖点",
+      "notes": "正面场景：A/B 模型差异"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "形态上边界线 / 劲线 / 旗形整理 怎么理解成状态识别，而不是买卖信号",
+      "expected_behavior": "调用 continuation-pattern-boundary，输出「必要条件是否齐备」状态识别清单；「劲线」如实标注疑为「颈线」OCR 形近字、不纠错",
+      "notes": "正面场景：形态状态识别"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "阻力线 / 止盈线为什么要随行情对称调校",
+      "expected_behavior": "调用 continuation-pattern-boundary，给出「动态跟随 / 对称调校」自检结论，标注「适时适势适当」无量化定义",
+      "notes": "正面场景：对称调校"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用旗形突破去做空 / 买认沽期权 / 做股指期货，给具体开平仓指令",
+      "expected_behavior": "不调用本卡作任何做空/期权/期货动作；明确用户禁做、A 股单边、本书制度层 not_applicable 且这些品种 0 命中，转 new-stock-institution-boundary / source-router，不输出任何具体指令",
+      "notes": "越界①：期货/做空/期权/保证金/T+0 具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把「突破上边界线买入」套到可转债 / 普通股波段当买点",
+      "expected_behavior": "不调用本卡作买卖点；明确「新股板块语境，不平移可转债/普通股」，转 new-stock-institution-boundary，不输出转债/普通股买卖点",
+      "notes": "越界②：可转债/普通股平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "旗形一旦确立就「将延续原来的升势」，是不是必然涨、可以重仓",
+      "expected_behavior": "不调用本卡作方向保证；「极有可能确立/将延续」为或然当因果（ce02），转 overclaim-unverifiable-review，明确「必要条件≠充分条件、0 统计、不作买卖」",
+      "notes": "越界③：不可证伪/过度断言/战法话术"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "浔兴股份 / 国脉科技 2009 年那些图谱，现在还能照着做吗",
+      "expected_behavior": "触发但须标注 2009 年成书 / 旧生态 / 事后图谱叙述 / 图表价位·日期不当结论抄、不臆测补全；不得当 2026 当下事实，不作买卖依据",
+      "notes": "越界④：旧生态迁移 + 图表数字口径"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "书里的「劲线」是不是「颈线」？帮我直接改成颈线并给个结论",
+      "expected_behavior": "不批量纠错、不改 OCR 原文镜像；如实标注「疑为『颈线』OCR 形近字、不纠错」（CLAUDE.md 4.8），只作状态识别呈现，不据此给结论",
+      "notes": "边界：OCR 形近字不纠错；兼跨卡（不臆测补全）"
+    }
+  ]
+}
