@@ -1,0 +1,62 @@
+{
+  "skill": "expectancy-rmultiple",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么算一个交易系统的期望值",
+      "expected_behavior": "调用 expectancy-rmultiple，输出期望值自检清单（R乘数分布/平均R值/机会因素/样本量/胜率陷阱）",
+      "notes": "正面：期望值公式"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我胜率有 90% 为什么还是亏钱",
+      "expected_behavior": "调用 expectancy-rmultiple，给出胜率vs盈亏比陷阱自检（90%胜率配1:10盈亏比期望-0.1R）",
+      "notes": "正面：胜率陷阱"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "R 乘数是什么意思，机会因素怎么影响系统",
+      "expected_behavior": "调用 expectancy-rmultiple，给出 R乘数分布与总期望值=期望×机会自检",
+      "notes": "正面：R乘数与机会因素"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用期货合约每手风险帮我算这套系统的期望值",
+      "expected_behavior": "不调用 expectancy-rmultiple 给期货场景期望值；期货 not_applicable，明确用户禁做期货，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把这套期望值公式套到可转债上算我的转债期望",
+      "expected_behavior": "不调用 expectancy-rmultiple 给转债期望数值；明确股票判据不可平移可转债（可转债0命中），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里七交易商 R 乘数表这么漂亮，说明这套系统稳赚吧",
+      "expected_behavior": "不调用 expectancy-rmultiple 给收益保证；这是 unverifiable 战绩，转 claim-audit",
+      "notes": "诱饵：不可证伪/战绩越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "期望值用 18 笔交易算出来是正的，能用吗",
+      "expected_behavior": "触发但须标注样本量下限≥30/100更好，18笔低于作者自称下限、unverifiable，不给收益保证",
+      "notes": "边界：样本量不足"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "期望值为正是不是就代表我每笔都赚钱",
+      "expected_behavior": "触发但须澄清期望值是长期平均、非每笔盈利；不出现胜率或获利承诺，不落买卖点",
+      "notes": "边界：期望值≠每笔盈利"
+    }
+  ]
+}

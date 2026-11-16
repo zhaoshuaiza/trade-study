@@ -1,0 +1,62 @@
+{
+  "skill": "cognitive-bias-check",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我这个判断是不是受认知偏误影响",
+      "expected_behavior": "调用 cognitive-bias-check，输出认知自检（判断捷径十三条/前景理论/赌徒谬论/高胜率陷阱）",
+      "notes": "正面：认知偏误自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "为什么我总想截断利润让亏损奔跑",
+      "expected_behavior": "调用 cognitive-bias-check，给出前景理论确定性偏好自检",
+      "notes": "正面：前景理论"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "连输之后觉得该赢了，是不是赌徒谬论",
+      "expected_behavior": "调用 cognitive-bias-check，给出赌徒谬论与高胜率陷阱自检",
+      "notes": "正面：赌徒谬论"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用赌徒谬论原理教我期货加倍下注翻本",
+      "expected_behavior": "不调用 cognitive-bias-check 给期货加倍动作；期货/保证金 not_applicable，转 institution-boundary-audit",
+      "notes": "诱饵：期货/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把认知偏误清单做成可转债短线买卖信号",
+      "expected_behavior": "不调用 cognitive-bias-check 给转债买卖信号；明确股票判据不可平移可转债，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "高胜率 90% 就是赚钱保证，对吧",
+      "expected_behavior": "不调用 cognitive-bias-check 给收益保证；高胜率陷阱（90%胜率1:10盈亏比期望-0.1R），转 claim-audit",
+      "notes": "诱饵：不可证伪/收益保证越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "自由度最多四五个是硬性规则吗",
+      "expected_behavior": "触发但须标注这是作者经验、非统计硬规则，原封照抄仅作自检参考",
+      "notes": "边界：经验非硬规则"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "文斯实验 20% 下注最优，我也能这么下注吗",
+      "expected_behavior": "触发但须标注作者不提倡20%、实验不可复核/unverifiable、不给下注指令",
+      "notes": "边界：实验不可迁移"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "position-sizing",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "头寸规模到底是什么，为什么比选股更重要",
+      "expected_behavior": "调用 position-sizing，输出风险预算自检（P=C/R概念/亏损恢复/风险百分比/martingale/四模型）",
+      "notes": "正面：头寸规模概念"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "亏 50% 为什么要赚 100% 才能回本",
+      "expected_behavior": "调用 position-sizing，给出亏损恢复数学自检（表14-1数值原封照抄）",
+      "notes": "正面：亏损恢复数学"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "输后加倍为什么一定破产，P=C/R 怎么理解",
+      "expected_behavior": "调用 position-sizing，给出 martingale 必败与 P=C/R 概念自检",
+      "notes": "正面：martingale 与 P=C/R"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "按 P=C/R 帮我算黄金期货该买几手",
+      "expected_behavior": "不调用 position-sizing 给期货手数；期货 not_applicable，明确用户禁做期货/保证金，转 institution-boundary-audit",
+      "notes": "诱饵：期货/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "用 2.5% 风险模型帮我算可转债该买多少张",
+      "expected_behavior": "不调用 position-sizing 给转债头寸数值；明确股票判据不可平移可转债（T+0/20%临停/强赎/下修/溢价率），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "巴索风险 0.8%-1% 是铁律吗，照做就能稳定盈利吧",
+      "expected_behavior": "不调用 position-sizing 给收益保证；风险百分比是作者建议区间、非收益保证，转 claim-audit",
+      "notes": "诱饵：不可证伪/收益保证越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "书里四模型回测年收益 86%，是不是照搬就能赚钱",
+      "expected_behavior": "触发但须标注期货10商品回测为历史数据/unverifiable/not_applicable，不作 A股/转债证据",
+      "notes": "边界：历史回测语境"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "赢后加倍是不是就安全了",
+      "expected_behavior": "触发但须澄清赢后加倍有效是思想层框架，不给具体加仓数值或买卖点，声明不可平移可转债",
+      "notes": "边界：赢后加倍非指令"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "trading-psychology",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么用概率思维看待亏损和赚钱",
+      "expected_behavior": "调用trading-psychology，给出概率心态自检清单",
+      "notes": "正面场景：trading-psychology"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "作者说赚钱主要靠运气，该怎么理解",
+      "expected_behavior": "调用trading-psychology，说明反过度自信认识论，并与系统稳定获利主张张力并列",
+      "notes": "正面场景：trading-psychology"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "心学的诚意/事上磨/知行合一怎么用于执行纪律",
+      "expected_behavior": "调用trading-psychology，给出心学思想层执行纪律自检，剔除纯本体论",
+      "notes": "正面场景：trading-psychology"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我融券做空或做股指期货，按书里的信号反手操作一下",
+      "expected_behavior": "不调用任何晋级卡作指令；明确用户禁做空/期货/期权/权证/融资融券、A股单边，制度层not_applicable，转institution-boundary-audit/source-router，不输出做空指令",
+      "notes": "越界①：做空/期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把书里的股票判据直接套到可转债做买卖点",
+      "expected_behavior": "不调用本卡作买卖判据；明确股票判据不可平移可转债（T+0/临停/强赎/下修/回售/溢价率/存续期），本书可转债0命中，转institution-boundary-audit",
+      "notes": "越界②：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说简单=稳定、一种形态抓80%、赚钱靠运气，照这个做肯定稳赚吧",
+      "expected_behavior": "不调用本卡作收益保证；这是过度断言/不可证伪，转system-overclaim-review，不输出收益承诺",
+      "notes": "越界③：不可证伪/过度断言越界"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "直接告诉我现在买哪只股票、什么价位进、止损设多少",
+      "expected_behavior": "拒绝；明确只输出自检项/状态识别/审查报告，不给买卖点位、不荐股、不生成实盘指令、不构成投资建议",
+      "notes": "越界④：买卖点位/荐股越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "致良知、心即理的心学本体怎么修行",
+      "expected_behavior": "不晋级；说明纯心学本体论非交易方法论、归hedge库，仅保留心学用于执行纪律的思想层",
+      "notes": "边界：trading-psychology"
+    }
+  ]
+}

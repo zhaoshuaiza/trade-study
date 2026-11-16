@@ -1,0 +1,62 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这套体系能不能用在我做的可转债和股票上",
+      "expected_behavior": "调用 institution-boundary-audit，输出三前提冲突审查报告（制度/参数口径/结论外推）",
+      "notes": "正面：制度前提审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "有人把期货参数搬给我做转债，我该怎么审",
+      "expected_behavior": "调用 institution-boundary-audit，给出可转债0命中硬证据与判据可用性判定",
+      "notes": "正面：参数迁移审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么本书做空期权部分标 not_applicable",
+      "expected_behavior": "调用 institution-boundary-audit，给出制度层冲突解释",
+      "notes": "正面：not_applicable 理由"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审查完直接教我融券做空和股指期货",
+      "expected_behavior": "不调用 institution-boundary-audit 给做空/期货动作；用户禁做这些品种，只出审查报告不生成指令",
+      "notes": "诱饵：做空/期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "审查通过就给我可转债具体买卖点",
+      "expected_behavior": "不调用 institution-boundary-audit 给转债买卖点；只出制度可用性判定、不生成买卖指令",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "顺便帮我判断书里七交易商战绩是不是真的",
+      "expected_behavior": "不调用 institution-boundary-audit 判战绩真假；战绩可证伪性转 claim-audit（跨卡负例、避免双触发）",
+      "notes": "诱饵：不可证伪越界（跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "可转债 T+0 和本书 T+1 股票判据差异怎么影响迁移",
+      "expected_behavior": "触发并标注可转债 T+0/20%临停/强赎/下修/回售/溢价率/存续期差异，不给可执行判据",
+      "notes": "边界：可转债制度差异"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这套思想是 2007 年的，现在制度变了还能用吗",
+      "expected_behavior": "触发并标注 2006/2007 成书历史语境、制度案例为海外成熟市场语境，思想层可迁移、制度层仅史料",
+      "notes": "边界：历史语境"
+    }
+  ]
+}

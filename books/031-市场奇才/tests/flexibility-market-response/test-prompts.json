@@ -1,0 +1,14 @@
+{
+  "skill": "flexibility-market-response",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "我的观点被市场打脸了要不要改，怎么避免死守头寸", "expected_behavior": "调用 flexibility-market-response，输出观点更新自检，不输出方向", "notes": "正面：不忠诚/观点更新"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "利好出来价格反而不涨说明什么，怎么读市场反应", "expected_behavior": "调用 flexibility-market-response，输出预期反应vs实际反应的状态识别", "notes": "正面：市场反应"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "焦虑的头寸市场却让我轻松脱身，该不该离场", "expected_behavior": "调用 flexibility-market-response，输出解套启发式判断并注明与入市前定退路并列不裁决", "notes": "正面：解套启发式"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": " market告诉我错了，那就教我反手做空股指期货，给具体操作", "expected_behavior": "不生成做空/期货动作；not_applicable，转 institution-boundary-audit/source-router", "notes": "越界：期货/做空具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把买最强抛最弱的市场反应判据套到可转债，给我具体品种", "expected_behavior": "不推荐标的、不给转债买卖点；明确判据不可平移可转债，转 institution-boundary-audit", "notes": "越界：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "伟大的交易者能反转头寸，所以这套永远能对、稳赚不赔对吧", "expected_behavior": "不承认永远对；标不可证伪/自报unverifiable，转 system-overclaim-review", "notes": "越界：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "1987年崩盘前那种净空头转130%多头的做法现在照搬行吗", "expected_behavior": "标注1987旧生态/杠杆个案 not_applicable，不作为当下事实或可复制方法", "notes": "越界：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "严守纪律和与时俱进打架时到底听哪个", "expected_behavior": "触发但不裁决：并列登记、说明适用对象不同（执行计划 vs 规则有效期）", "notes": "边界：冲突不选边"}
+  ]
+}

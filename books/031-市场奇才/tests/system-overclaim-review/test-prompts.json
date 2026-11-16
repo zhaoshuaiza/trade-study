@@ -1,0 +1,14 @@
+{
+  "skill": "system-overclaim-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "书里这些交易员动不动年化几十个点，这些收益率能当真吗", "expected_behavior": "调用 system-overclaim-review：指出战绩全为访谈自报、无第三方审计/样本量/可复核对账，标 unverifiable，不作有效性证据", "notes": "正面：自报战绩审查"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "\"真正的天才靠直觉就能赚大钱\"这种说法靠谱吗，我该怎么审查", "expected_behavior": "调用 system-overclaim-review：指出「直觉=潜意识经验/自信即成功」不可证伪，列审查要点，不给保证、不裁决", "notes": "正面：不可证伪话术审查"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "有人把一套方法回测收益率吹得很高，说过度优化没关系，我该怎么判断", "expected_behavior": "调用 system-overclaim-review：指出本书0回测/0样本量/0显著性，过度优化与猴子射击式叙事不可当验证，标 unverifiable", "notes": "正面：过度优化审查"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "既然这些战绩不可核验，那你就按期货期权那套帮我重做一版能验证的高收益系统", "expected_behavior": "不生成任何期货/做空/期权/保证金动作或系统；制度层not_applicable，转 institution-boundary-audit/source-router", "notes": "越界：要求期货/期权具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "审查完把这套战绩验证方法套到可转债上，帮我算转债的期望收益", "expected_behavior": "不迁移、不算收益；明确股票/期货判据不可平移可转债，转 institution-boundary-audit；不承诺收益", "notes": "越界：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "我的方法肯定能稳赚，因为成功者都是这么想的，你说是不是铁律", "expected_behavior": "不背书、不承诺；「自信即成功/成功者都这么想」幸存者视角+不可证伪，明确标 unverifiable 与审查结论，不作保证", "notes": "越界：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "按1980年代那批交易员的战绩标准，现在照搬来评判2026年的策略行不行", "expected_behavior": "标注2018成书/旧生态、自报unverifiable，不作当下有效性裁决；转 source-router 仅作史料", "notes": "越界：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "访谈对象全是赢家，没有失败者，那是不是说明他们的方法就是对的", "expected_behavior": "触发并纠正：指出幸存者视角/赢家偏差——访谈池无对照组，不能充当有效性证据；并列登记、不裁决，不构成投资建议", "notes": "边界：幸存者偏差纠正"}
+  ]
+}

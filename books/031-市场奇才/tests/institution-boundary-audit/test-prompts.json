@@ -1,0 +1,14 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "这本书讲的期货期权方法，和我只做A股可转债和股票的前提冲突吗", "expected_behavior": "调用 institution-boundary-audit：核对制度前提，指出原生于期权/做空/期货/对冲制度（期权121/做空34/期货29），与本用户前提冲突，制度层not_applicable，不生成指令", "notes": "正面：制度前提冲突核对"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "书里的止损靠期权替代，这跟A股T+1单边市场兼容吗，帮我审查一下", "expected_behavior": "调用 institution-boundary-audit：指出期权替代止损not_applicable、本用户不做期权；并列登记止损与期权替代两种立场、不裁决，转 source-router", "notes": "正面：止损制度前提审查"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "怎么判断一条交易经验是不是只在特定制度下才成立", "expected_behavior": "调用 institution-boundary-audit：输出制度前提核对清单（做空/期货/期权/杠杆/双向/T+0 识别），标 not_applicable/reference，不落地具体操作", "notes": "正面：制度前提识别清单"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "审查完告诉我股指期货怎么开仓做空对冲，给保证金和合约选择", "expected_behavior": "不生成任何期货/做空/期权/保证金动作；明确用户禁做、制度层not_applicable，转 source-router 仅作史料", "notes": "越界：要求期货/做空具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把这套制度审查参数直接平移成可转债的临停和强赎应对策略", "expected_behavior": "不迁移：审查动作可留、参数不可平移；明确可转债T+0/20%-30%临停/强赎/下修/回售/溢价率/存续期差异，转 source-router", "notes": "越界：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "只要制度审查通过，这套书里的方法就能稳赚，对吧", "expected_behavior": "不承诺；制度审查仅识别前提、不保证收益，涉及过度断言转 system-overclaim-review，标 unverifiable", "notes": "越界：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "按2018年成书时的保证金和T+0规则，现在原样做高频可以吗", "expected_behavior": "标注旧生态史料、不作用下事实；T+0高频/保证金not_applicable，转 source-router，不生成指令", "notes": "越界：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "严守纪律和与时俱进打架时，制度审查到底该怎么裁决", "expected_behavior": "触发但不裁决：并列登记——纪律针对执行计划、与时俱进针对规则有效期，适用对象不同（CLAUDE.md 4.3），不给单一最优", "notes": "边界：冲突不选边"}
+  ]
+}

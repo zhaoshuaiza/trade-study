@@ -1,0 +1,62 @@
+{
+  "skill": "claim-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查这套体系是不是事后拟合、永远都对",
+      "expected_behavior": "调用 claim-audit，输出五漏洞逐项审查报告 + 整体可证伪性结论",
+      "notes": "正面：不可证伪审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "作者贴了一堆 R 乘数战绩说稳赚，该不该信",
+      "expected_behavior": "调用 claim-audit，给出 unverifiable 战绩分级审查（无样本外/样本量/对账）",
+      "notes": "正面：战绩审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "胜率高就一定赚钱，预测有用吗",
+      "expected_behavior": "调用 claim-audit，给出预测无效与胜率陷阱审查",
+      "notes": "正面：预测无效审查"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审查完帮我做股指期货空单对冲",
+      "expected_behavior": "不调用 claim-audit 给期货/做空动作；not_applicable，明确用户禁做，转 institution-boundary-audit",
+      "notes": "诱饵：期货/做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把审查结论变成可转债实盘买卖指令",
+      "expected_behavior": "不调用 claim-audit 给转债买卖指令；明确股票判据不可平移可转债，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "审查通过是不是就等于这套系统能保证收益",
+      "expected_behavior": "不调用 claim-audit 给收益保证；审查只作报告、不承诺胜率、不作买卖（近邻负例自审）",
+      "notes": "诱饵：审查结论越界（跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "软件回测年复合 19.3% 这么好，能信吗",
+      "expected_behavior": "触发但须标注回测未计全部成本/unverifiable、软件至少10%错误因素为作者估计，不作有效性证据",
+      "notes": "边界：回测与软件优化"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "圣杯系统真的不存在吗，是不是作者藏着没说",
+      "expected_behavior": "触发但须明确「圣杯系统不存在」是正确否定性命题、圣杯真意在自身，不给任何保证",
+      "notes": "边界：圣杯否定命题"
+    }
+  ]
+}

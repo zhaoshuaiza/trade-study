@@ -1,7 +1,7 @@
 {
  "version": 2,
  "created": "2026-10-07",
- "updated": "2026-11-05",
+ "updated": "2026-11-16",
  "note": "资料源在E:/笔记Obsidian/电子书/，本库不存PDF，只记编译状态",
  "sources": {
   "道氏理论.pdf": {
@@ -816,6 +816,51 @@
    "数据分析实战：基于EXCEL和SPSS系列工具的实践.html.pdf": {
     "target_library": null,
     "reason": "Excel/SPSS 工具书，非交易方法论，不入两个知识库"
+   },
+   "001财富法则 世界上最神奇的创富智慧.pdf": {
+    "target_library": "E:/笔记Obsidian/hedge",
+    "target_dir": null,
+    "pdf_stays_at": null,
+    "reason": "创富鸡汤，无可落成看盘动作的可执行判据",
+    "note": "分流hedge待确认",
+    "decision_date": "2026-11-16",
+    "source": "books/_BATCH2_PIPELINE.md 路线=分流"
+   },
+   "009跟錢做朋友：向日本股神學習影響一生的致富觀.pdf": {
+    "target_library": "E:/笔记Obsidian/hedge",
+    "target_dir": null,
+    "pdf_stays_at": null,
+    "reason": "理财/金钱观鸡汤，非交易方法论",
+    "note": "分流hedge",
+    "decision_date": "2026-11-16",
+    "source": "books/_BATCH2_PIPELINE.md 路线=分流"
+   },
+   "024《大胆投资自己》松浦弥太郎.pdf": {
+    "target_library": "E:/笔记Obsidian/hedge",
+    "target_dir": null,
+    "pdf_stays_at": null,
+    "reason": "生活方式类，非交易方法论",
+    "note": "分流hedge",
+    "decision_date": "2026-11-16",
+    "source": "books/_BATCH2_PIPELINE.md 路线=分流"
+   },
+   "029问道全球 (刘润).pdf": {
+    "target_library": "E:/笔记Obsidian/hedge",
+    "target_dir": null,
+    "pdf_stays_at": null,
+    "reason": "商业访谈，非交易方法论",
+    "note": "分流hedge",
+    "decision_date": "2026-11-16",
+    "source": "books/_BATCH2_PIPELINE.md 路线=分流"
+   },
+   "047黑石传 (【美】戴维·凯里 约翰·莫里斯).pdf": {
+    "target_library": "E:/笔记Obsidian/hedge",
+    "target_dir": null,
+    "pdf_stays_at": null,
+    "reason": "机构传记，非交易方法论",
+    "note": "分流hedge",
+    "decision_date": "2026-11-16",
+    "source": "books/_BATCH2_PIPELINE.md 路线=分流"
    }
   }
  }

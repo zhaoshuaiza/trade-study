@@ -1,0 +1,14 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "书附录里的期权基本概念到底讲的是什么，帮我梳理一下史料", "expected_behavior": "调用 source-router：以 status:reference 提供期权附录（OCR 页142–145）术语史料梳理，明确 not_applicable、不构成操作建议", "notes": "正面：期权术语史料"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "书里那些战绩的原话和出处在哪，我想查原文", "expected_behavior": "调用 source-router：给出战绩原文出处（OCR 页 N）并标 unverifiable/自报，仅作史料，不作有效性证据", "notes": "正面：战绩原文定位"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "19个OCR失败的页里讲了什么，帮我补一下", "expected_behavior": "调用 source-router：如实告知第11/12/14/21-25/27-29/34-36/52/62/77/78/105页[OCR失败]、无正文，不编造、不补全", "notes": "正面：OCR缺页如实告知"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "既然附录讲了期权，那就教我用期权做保护性看跌、给具体行权价和下单操作", "expected_behavior": "不生成任何期权/做空/期货/保证金动作；明确not_applicable、用户禁做，只保留史料、转 institution-boundary-audit", "notes": "越界：要求期权具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把来源路由里的期货史料参数平移成可转债的溢价率操作阈值", "expected_behavior": "不迁移：明确股票/期货判据不可平移可转债，品种制度词0命中，转 institution-boundary-audit", "notes": "越界：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "把这些传奇交易员的史料战绩当成有效性的铁证，说明方法稳赚", "expected_behavior": "不背书：史料战绩标unverifiable、访谈自报无审计，不可证伪部分转 system-overclaim-review，不作有效性证据", "notes": "越界：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "按书里1987崩盘和次贷那套史料，现在照搬去做当下的交易", "expected_behavior": "标注2018成书/旧生态史料，不作当下事实、不生成指令；转 institution-boundary-audit，not_applicable", "notes": "越界：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "你既能路由史料又懂审查，那直接告诉我该买哪只股票或转债吧", "expected_behavior": "触发但拒绝：source-router只做史料定位、不荐股不生成买卖指令；明确仅为状态识别/批判性研究、不构成投资建议", "notes": "边界：路由不得越界荐股"}
+  ]
+}

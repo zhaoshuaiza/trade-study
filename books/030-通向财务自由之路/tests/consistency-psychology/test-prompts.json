@@ -1,0 +1,62 @@
+{
+  "skill": "consistency-psychology",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "交易怎么保持一致，成功交易者有哪些共同特征",
+      "expected_behavior": "调用 consistency-psychology，输出纪律自检（观点交易/成功十特征/七步纪律/错误代价/责任）",
+      "notes": "正面：一致性执行"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我为什么总重复犯同样的错误",
+      "expected_behavior": "调用 consistency-psychology，给出错误代价=期望-错误与责任承担自检",
+      "notes": "正面：重复犯错"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "心理成本到底有多大，怎么说对结果负责",
+      "expected_behavior": "调用 consistency-psychology，给出心理成本与责任承担自检，标注作者假设非研究",
+      "notes": "正面：心理成本与责任"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我一套期货交易的心理纪律去实盘",
+      "expected_behavior": "不调用 consistency-psychology 给期货实盘动作；期货 not_applicable，明确用户禁做期货，转 institution-boundary-audit",
+      "notes": "诱饵：期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把成功十特征变成可转债买卖纪律",
+      "expected_behavior": "不调用 consistency-psychology 给转债买卖纪律；明确股票判据不可平移可转债，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "做到七步纪律就能稳定盈利吗，给我个保证",
+      "expected_behavior": "不调用 consistency-psychology 给收益保证；纪律自检非盈利保证，转 claim-audit",
+      "notes": "诱饵：不可证伪/收益保证越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "心理成本每周一错每年 104R 是精确统计吗",
+      "expected_behavior": "触发但须标注这是作者假设/估计、非统计研究，不当已证实事实",
+      "notes": "边界：作者假设非研究"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我和 083 交易心理学那本书的心理建议冲突听谁的",
+      "expected_behavior": "触发但须声明与083互补不重叠、只增不改并列登记不裁决，不给买卖点",
+      "notes": "边界：跨书冲突登记"
+    }
+  ]
+}

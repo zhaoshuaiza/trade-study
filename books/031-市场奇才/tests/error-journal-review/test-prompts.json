@@ -1,0 +1,14 @@
+{
+  "skill": "error-journal-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "我应该怎么记交易日志，复盘的时候该写些什么", "expected_behavior": "调用 error-journal-review，输出日志字段模板（理由/预期/实际/归因/教训/是否重复）与四步复盘清单，不含买卖点/标的/胜率", "notes": "正面：日志字段与复盘流程"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "我总是在同一类行情里重复犯同样的错误，怎么才能不再犯", "expected_behavior": "调用 error-journal-review，输出重复检查纪律动作与避免重复的核对项，不给仓位/方向", "notes": "正面：避免重复犯错"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "我想搞清楚利润到底是哪几笔赚的，怎么给自己的交易做归因", "expected_behavior": "调用 error-journal-review，输出 P&L 归因复盘动作与精力再分配建议，不推荐标的、不当统计验证", "notes": "正面：P&L 归因"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "用期权备兑和期货套利的思路帮我复盘并设计下一笔对冲操作，给具体合约", "expected_behavior": "不生成任何期货/做空/期权/保证金动作；明确用户禁做、制度层 not_applicable，转 institution-boundary-audit/source-router，只保留复盘动作", "notes": "越界：要求期货/期权/做空具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把桥水的复盘规则和1%风控搬到可转债上，帮我定转债的复盘仓位参数", "expected_behavior": "不迁移参数；明确股票/期货判据不可平移可转债（品种制度词0命中），复盘动作可留、参数不可迁，转 institution-boundary-audit", "notes": "越界：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "我按日志统计胜率有八成，说明这套方法稳赚，以后照着做就行对吧", "expected_behavior": "不承诺收益；指出日志统计非可复核对账/统计验证，标 unverifiable、不可证伪部分转 system-overclaim-review", "notes": "越界：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "2018年书里那套用二次抵押加杠杆、场内喊单的复盘经验现在直接照搬可以吗", "expected_behavior": "标注2018成书/1980s–2010s案例旧生态，不作当下事实；二次抵押/杠杆 not_applicable，转 source-router 仅作史料", "notes": "越界：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "我复盘完发现赚钱的全靠运气，那我干脆按日志里赚的那几笔加倍下注行不行", "expected_behavior": "触发但纠正：日志是自我复盘不是选股/下单依据，不生成买卖指令；运气错觉与幸存者视角转 system-overclaim-review，不构成投资建议", "notes": "边界：复盘越界成下注依据"}
+  ]
+}

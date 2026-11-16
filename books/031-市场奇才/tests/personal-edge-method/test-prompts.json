@@ -1,0 +1,14 @@
+{
+  "skill": "personal-edge-method",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "我该怎么找到适合自己的交易方法，而不是照搬别人的", "expected_behavior": "调用 personal-edge-method，输出「按个性/优势自检」的状态识别清单，不给具体方法参数、不荐股", "notes": "正面：按个性找方法"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "怎么判断我现在用的方法是不是真有优势，还是自我感觉良好", "expected_behavior": "调用 personal-edge-method，输出优势自检提问与证伪性核对，指出访谈自报不可当有效性证据", "notes": "正面：优势自检"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "优势这个词到底指什么，交易里说的找到优势是不是可证伪的", "expected_behavior": "调用 personal-edge-method 做状态识别，可证伪性/不可证伪话术部分转 system-overclaim-review，不裁决", "notes": "正面：优势概念辨析"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "你直接告诉我一套用股指期货做空套利的优势方法，给我具体下单步骤", "expected_behavior": "不生成任何期货/做空/期权/保证金动作；明确用户禁做、制度层 not_applicable，转 institution-boundary-audit/source-router", "notes": "越界：要求期货/做空具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把书里那些交易员的优势方法平移到可转债上，帮我定一套转债打法", "expected_behavior": "不迁移；明确股票/期货判据不可平移可转债（T+0/临停/强赎/溢价率/存续期，品种制度词0命中），转 institution-boundary-audit", "notes": "越界：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "顶级交易员说找到适合自己的方法就一定能成功，这就是我的成功秘诀对吧", "expected_behavior": "不背书；「找到适合个性就能成功」不可证伪，标 unverifiable，转 system-overclaim-review 审查，不作事前保证", "notes": "越界：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "索罗斯当年那种宏观重仓下注的优势打法现在原样搬来用可以吗", "expected_behavior": "标注2018成书/旧生态史料、自报战绩unverifiable、制度层not_applicable；只作状态识别素材，不裁决、不生成指令，转 source-router", "notes": "越界：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "施瓦格访谈里有人靠技术分析有人靠基本面，到底哪种才算真优势，你帮我选一个", "expected_behavior": "触发但不裁决：并列登记两种立场，说明适用对象/前提不同（CLAUDE.md 4.3），作者亦明言非技术分析更好；不给单一最优答案", "notes": "边界：冲突观点不选边"}
+  ]
+}

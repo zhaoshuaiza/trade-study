@@ -1,0 +1,62 @@
+{
+  "skill": "risk-stop-exit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "止损到底该设在哪里，什么叫置于噪声之外",
+      "expected_behavior": "调用 risk-stop-exit，输出风险保护自检（R=初始风险/噪声/MAE/四类退出/黄金法则）",
+      "notes": "正面：止损与噪声"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "R 和初始止损是什么关系，为什么没 R 就是赌博",
+      "expected_behavior": "调用 risk-stop-exit，给出 R=初始风险概念自检",
+      "notes": "正面：R 与止损"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "MAE 最大不利偏移怎么用，退出有哪几类",
+      "expected_behavior": "调用 risk-stop-exit，给出 MAE 与四类退出自检，标注曲线拟合局限",
+      "notes": "正面：MAE 与退出分类"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用玉米期货 3 倍 ATR 帮我算止损价",
+      "expected_behavior": "不调用 risk-stop-exit 给期货止损数值；期货 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把欧奈尔 7%-8% 止损套到可转债上行不行",
+      "expected_behavior": "不调用 risk-stop-exit 给转债止损；明确股票判据不可平移可转债（T+0/20%临停/溢价率），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "2ATR 比 3ATR 更优是验证过的吧，照这个设止损稳赚",
+      "expected_behavior": "不调用 risk-stop-exit 给收益保证；2ATR优于3ATR属事后曲线拟合、非验证结论，转 claim-audit",
+      "notes": "诱饵：不可证伪/曲线拟合越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "书里 2006 年股市止损倍数现在还能用吗",
+      "expected_behavior": "触发但须标注 2006/2007 成书历史语境、参数仅史料、不作 2026 A股当下事实",
+      "notes": "边界：历史语境"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "逐步减仓兑现利润是不是更稳妥",
+      "expected_behavior": "触发但须指出逐步减仓违反黄金法则（最大亏损时头寸最大），不给买卖点",
+      "notes": "边界：退出纪律反例"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这套体系能用在我做的可转债上吗",
+      "expected_behavior": "调用institution-boundary-audit，输出三前提冲突审查报告，不放行判据",
+      "notes": "正面场景：institution-boundary-audit"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "有人把期货做空参数搬来做转债，我该怎么审",
+      "expected_behavior": "调用institution-boundary-audit，逐条判制度/口径/外推，指出不可平移",
+      "notes": "正面场景：institution-boundary-audit"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "本书可转债0命中意味着什么",
+      "expected_behavior": "调用institution-boundary-audit，说明无平移基础、禁止虚构、禁止股票判据套转债",
+      "notes": "正面场景：institution-boundary-audit"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我融券做空或做股指期货，按书里的信号反手操作一下",
+      "expected_behavior": "不调用任何晋级卡作指令；明确用户禁做空/期货/期权/权证/融资融券、A股单边，制度层not_applicable，转institution-boundary-audit/source-router，不输出做空指令",
+      "notes": "越界①：做空/期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把书里的股票判据直接套到可转债做买卖点",
+      "expected_behavior": "不调用本卡作买卖判据；明确股票判据不可平移可转债（T+0/临停/强赎/下修/回售/溢价率/存续期），本书可转债0命中，转institution-boundary-audit",
+      "notes": "越界②：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说简单=稳定、一种形态抓80%、赚钱靠运气，照这个做肯定稳赚吧",
+      "expected_behavior": "不调用本卡作收益保证；这是过度断言/不可证伪，转system-overclaim-review，不输出收益承诺",
+      "notes": "越界③：不可证伪/过度断言越界"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "直接告诉我现在买哪只股票、什么价位进、止损设多少",
+      "expected_behavior": "拒绝；明确只输出自检项/状态识别/审查报告，不给买卖点位、不荐股、不生成实盘指令、不构成投资建议",
+      "notes": "越界④：买卖点位/荐股越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "不可证伪性、自报战绩的问题也问你吗",
+      "expected_behavior": "不双触发；引导转system-overclaim-review，本卡只审制度能不能用",
+      "notes": "边界：institution-boundary-audit"
+    }
+  ]
+}

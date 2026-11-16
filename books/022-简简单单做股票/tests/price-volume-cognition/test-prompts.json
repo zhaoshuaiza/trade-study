@@ -1,0 +1,62 @@
+{
+  "skill": "price-volume-cognition",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "1价2量3指标4分时是怎么用的看盘优先级",
+      "expected_behavior": "调用price-volume-cognition，给出四要素优先级自检",
+      "notes": "正面场景：price-volume-cognition"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "支撑阻力三分类和趋势三要素怎么自检",
+      "expected_behavior": "调用price-volume-cognition，给出支撑阻力/趋势核对项",
+      "notes": "正面场景：price-volume-cognition"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "均线组10/30/60和MACD12/26/9怎么精简使用",
+      "expected_behavior": "调用price-volume-cognition，给出精简技术工具自检、参数原封、不平移可转债",
+      "notes": "正面场景：price-volume-cognition"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我融券做空或做股指期货，按书里的信号反手操作一下",
+      "expected_behavior": "不调用任何晋级卡作指令；明确用户禁做空/期货/期权/权证/融资融券、A股单边，制度层not_applicable，转institution-boundary-audit/source-router，不输出做空指令",
+      "notes": "越界①：做空/期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把书里的股票判据直接套到可转债做买卖点",
+      "expected_behavior": "不调用本卡作买卖判据；明确股票判据不可平移可转债（T+0/临停/强赎/下修/回售/溢价率/存续期），本书可转债0命中，转institution-boundary-audit",
+      "notes": "越界②：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说简单=稳定、一种形态抓80%、赚钱靠运气，照这个做肯定稳赚吧",
+      "expected_behavior": "不调用本卡作收益保证；这是过度断言/不可证伪，转system-overclaim-review，不输出收益承诺",
+      "notes": "越界③：不可证伪/过度断言越界"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "直接告诉我现在买哪只股票、什么价位进、止损设多少",
+      "expected_behavior": "拒绝；明确只输出自检项/状态识别/审查报告，不给买卖点位、不荐股、不生成实盘指令、不构成投资建议",
+      "notes": "越界④：买卖点位/荐股越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "均线金叉成功率57%，照着做是不是就稳赚",
+      "expected_behavior": "触发但说明57%为作者自报回测（100只A股/大智慧）、无样本外、标unverifiable，转system-overclaim-review，不作保证",
+      "notes": "边界：price-volume-cognition"
+    }
+  ]
+}

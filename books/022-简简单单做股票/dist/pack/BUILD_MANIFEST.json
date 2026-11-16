@@ -1,0 +1,41 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\buy-point-core.md": "f0c1addeffc6f7e73d7ff5f947f06643d7befe9257e57ff1ffccb7b0fd6c7bca",
+    "references\\capabilities\\daily-workflow.md": "b70af3a27b2ee7cda46854ea2016d7e8e58e7b307aa720a47b4249bfd1a551c5",
+    "references\\capabilities\\institution-boundary-audit.md": "9762da535df1cb2717a1419911acedafd526a3c9ec23795ab6e9b577eacd553e",
+    "references\\capabilities\\kline-confirmation-methods.md": "79d07715858cf5fe5f9778d5517bd7997a6b12222dffe7e3ce5198c61d878e55",
+    "references\\capabilities\\position-risk-management.md": "5b7cf906e8cbd43288c9bf77b0c6c0c8b1efc9b8b0604ad776d1f435670ed0ab",
+    "references\\capabilities\\price-volume-cognition.md": "83e3b1e3ebf5a4f8fd867c6cff1681a380935f950b0aaabd4c872603636d2ea5",
+    "references\\capabilities\\pullback-pattern.md": "6c088c5dc28de33db8723b41e60b3dff97de68d6b4040b599658e9103a4b3a58",
+    "references\\capabilities\\source-router.md": "addcb8f8dc4a8fceaadc9c4f599d09c57aea40af5dedb1473923f9dfeb0cd5ea",
+    "references\\capabilities\\system-framework.md": "7afd6d47d2397b6c7836cddc8bbea9e5e9e9cd4db67d3ae58172378a1a2f017b",
+    "references\\capabilities\\system-overclaim-review.md": "36af4b68947f9978a8b5d56cd503fed69bb787d05ea8f006e371131437ce52ee",
+    "references\\capabilities\\trading-psychology.md": "507f2b75b7f276045a0fbd5596adf2d2bcfa160c632c332a1a0b60fc838093e2",
+    "references\\capability-index.md": "80b3c31bda234dfb335054f82b1e5ad2472a1f59962c607c8f6cb0906e79be06",
+    "references\\cheatsheet.md": "6bff4c4a333545105e9e12042fc9b1f10322451bc8e85b3c5e4da13dc03cfcf3",
+    "references\\glossary.md": "c25e99ed33c8d6c0a7cbb146ca3ea41d9660019e5b1d7539cf42e8b2242e4c17",
+    "references\\overview.md": "375ef37f842ba8dd8ed46b242756f60aef4bea93147bc71d6e3345746513554b",
+    "SKILL.md": "060c36489bba83a117791c0cfe21054985e88abb23a0a3c23b5d01198018cc13"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.jiandanzuogupiao",
+  "bundle_sha256": "581c846c2f3ccd7a634bb7c9262fad2be7ed48bf572a12a1c065c9c58e134757",
+  "variant": "single",
+  "run_id": "run-20261116-214115-489f57",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 11,
+    "promoted_count": 10,
+    "capability_count": 11,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 10 个晋级 Skill，共 11 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

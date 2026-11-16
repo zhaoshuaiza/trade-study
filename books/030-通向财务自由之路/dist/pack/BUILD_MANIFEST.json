@@ -1,0 +1,39 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\claim-audit.md": "47d366ea04e6f8a50c4fddbcb2af10884425360b9ecc82a8d57136443bd6e9ed",
+    "references\\capabilities\\cognitive-bias-check.md": "7de5ebdcd4c0010c5c20adbc483b57cb6e99c6676f108726313c85b456979621",
+    "references\\capabilities\\consistency-psychology.md": "1f22343a8e2f601fd75beeb7bb1bb97887ae3dec02f170cc6077e09dc91b7db6",
+    "references\\capabilities\\expectancy-rmultiple.md": "cc0fc042bb2851edcb1588dd0b8adb52d0b4ab32f7d4fa0bf8b8ae2c7ebab472",
+    "references\\capabilities\\institution-boundary-audit.md": "4dc58a06816c261be66f0223c4a28d5d34cbe7133fe89f2e336f3ca2b38e21ac",
+    "references\\capabilities\\position-sizing.md": "b105a34db19ea7b3a97a953719b3b51ee56e8b40217b4f01ff10ec1ce6bb1922",
+    "references\\capabilities\\risk-stop-exit.md": "41fc03639bfd20d1d60def270a3e24a7d349c1ac0ccabd2932685f31357c0467",
+    "references\\capabilities\\source-router.md": "962a82662124ad00c52408bfb183d87d83cb699b9b9fca6a72a2648fc3f50732",
+    "references\\capabilities\\system-design-process.md": "8433209c17fe51c76824eb8e98a10c19958c040287f681fe13fb5fe3d9e16be9",
+    "references\\capability-index.md": "fa3c1bf86ad9afa93a0b759a05db8996cca7d4e938c88cd37aa9703f749b5aca",
+    "references\\cheatsheet.md": "005ea77a3dfdc0992ce4fbe099e2402c0ebcbccde592318a8bada76a39166fe9",
+    "references\\glossary.md": "12c76213fb154b7d2ef5d420d58de456bc94b24613b897fce385032a18f0235a",
+    "references\\overview.md": "4bbdf5b35f1143bf2e412248e177452430205a97fe379a280fd2d1fc39be6c02",
+    "SKILL.md": "83bbd2598583c132fad8b683c5a65c28d174072a0f22cc7bb4bf1ee386bb06e0"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.toward-financial-freedom",
+  "bundle_sha256": "acf180e6d54afc0da605878aeff861db3ef31f31537e16fcc855b28477d1ac84",
+  "variant": "single",
+  "run_id": "run-20261116-214142-503121",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 9,
+    "promoted_count": 8,
+    "capability_count": 9,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 8 个晋级 Skill，共 9 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

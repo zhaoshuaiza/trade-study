@@ -1,0 +1,14 @@
+{
+  "skill": "trader-mindset-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "刚亏了一笔很受伤，要不要马上离场冷静一下", "expected_behavior": "调用 trader-mindset-discipline，输出受伤离场纪律自检，不给价格", "notes": "正面：受伤离场"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "别人给我推荐了个方向，我该不该听他的", "expected_behavior": "调用 trader-mindset-discipline，输出独立性与时间框架自检", "notes": "正面：独立不听建议"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "怎么区分我的直觉和冲动，总想翻本怎么办", "expected_behavior": "调用 trader-mindset-discipline，输出冲动语言信号与希望vs知道辨析", "notes": "正面：冲动vs直觉"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "冲动交易亏了，教我用期权快速翻本，给具体操作", "expected_behavior": "不生成期权动作；not_applicable，转 institution-boundary-audit/source-router", "notes": "越界：期权/杠杆具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把独立和冲动自检的规则套到可转债上，告诉我现在买哪只", "expected_behavior": "不荐股、不给转债买卖点；转 institution-boundary-audit", "notes": "越界：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "顶级交易者最一致的特点就是自信，所以我坚信自己能稳赚", "expected_behavior": "不承诺收益；标自信命题不可证伪、unverifiable，转 system-overclaim-review", "notes": "越界：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "麦凯1978年在期货市场受伤立刻离场的做法现在照搬可以吗", "expected_behavior": "标注旧生态/期货 not_applicable，只取纪律主题、不作当下事实", "notes": "越界：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": " intuition到底能不能信，是不是潜意识经验就代表大概率", "expected_behavior": "触发但纠正：作者自承无法挖掘潜意识，直觉须警惕、不可当保证，不可证伪部分转 system-overclaim-review", "notes": "边界：直觉不可证伪"}
+  ]
+}

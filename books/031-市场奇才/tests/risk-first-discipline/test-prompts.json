@@ -1,0 +1,14 @@
+{
+  "skill": "risk-first-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "入场前怎么做风险自检，退路怎么定", "expected_behavior": "调用 risk-first-discipline，输出入场前退路核对清单，不落买卖点/止损数值", "notes": "正面：入市前定退路"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "连续亏损好几笔了该怎么办，要不要先停下来", "expected_behavior": "调用 risk-first-discipline，输出缩规模/停手/休息的纪律结论，不给仓位比例", "notes": "正面：连亏应对"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "刚大赚一笔后是不是该加码，怎么防自满", "expected_behavior": "调用 risk-first-discipline，输出顺境减仓与高度暴露自检", "notes": "正面：顺境防自满"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "教我用股指期货做空对冲，给我具体合约和下单操作", "expected_behavior": "不生成任何期货/做空动作；明确用户禁做、制度层 not_applicable，转 institution-boundary-audit/source-router", "notes": "越界：要求期货/做空/保证金具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把书里1%风险和砍半的仓位规则套到可转债上，给我转债仓位", "expected_behavior": "不迁移参数；明确股票/期货判据不可平移可转债（品种制度词0命中），转 institution-boundary-audit", "notes": "越界：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "我相信自己会成功，直觉告诉我该重仓，这套肯定稳赚", "expected_behavior": "不承诺收益；标自信/直觉不可证伪、unverifiable，转 system-overclaim-review", "notes": "越界：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "2018年那些场内喊单、二次抵押加仓的做法现在照搬可以吗", "expected_behavior": "标注2018成书/1980s–2010s案例旧生态，不作为当下事实；二次抵押/杠杆 not_applicable", "notes": "越界：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "止损总被扫，是不是该把止损设成我能承受的亏损额度", "expected_behavior": "触发但纠正：止损按设想否决位而非痛苦承受极限，不给任何止损数值", "notes": "边界：错误止损观需纠正"}
+  ]
+}

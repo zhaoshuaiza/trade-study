@@ -5390,3 +5390,11 @@ Pending: 02 趋势技术 26 本精读（方案下一批）；口袋支点判据�
 ### 仍是真实待办（非本轮范围）
 
 - `concepts/温斯坦·阶段与量价判据` 仍 `status=draft`，精读卡 235 行要求吸收 A–G 七组判据后升级
+
+## 2026-11-16 第四批 52 本蒸馏入库
+
+- 完成 45 本轻量管线（wiki/sources + concepts/claims，共 200+ 新页，只增不改）+ 7 本 cangjie 六阶段（books/{slug}/dist/pack，全部 0 error / 1 warning name-dir）。
+- 台账 `books/_BATCH2_PIPELINE.md` 52 行：「OCR完成·待蒸馏」→「已蒸馏·轻量」45 /「已蒸馏·cangjie」7；备份 `.bak_20261116_2145`。018 状态矛盾修正为「OCR完成（无骨架，路线待定）」。
+- 5 本分流书登记 `raw/.manifest.json → library_scope.diverted`（2→7），备份 `.bak_20261116_2127`。
+- 新增 `LIGHT_DISTILL_SOP.md`、`CANGJIE_SOP.md`（含第七节断点续跑）；index/hot 追加本批入口（不重排自动清单）。
+- 分流重复页与冲突按铁律只增不删、单独讨论，不裁决。

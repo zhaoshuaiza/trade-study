@@ -1,0 +1,40 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\error-journal-review.md": "b3901881b32e1187707881b1088c9732db4b8ee5bb3b89ebe4843b73f84a92f6",
+    "references\\capabilities\\flexibility-market-response.md": "b15a9d6db94f366e90d41cedc57fde5df8c0baa35e79c8b5d245df5bfe616b42",
+    "references\\capabilities\\institution-boundary-audit.md": "7d52301e2fd57af9d4fa3bf11ccf6f228026378482ede43719368bb4e2e84d23",
+    "references\\capabilities\\loss-acceptance-probability.md": "feaaaf03382b18664712bdbc38d6244020a9cf5d17dedb99fb221f8089d6757d",
+    "references\\capabilities\\patience-inaction.md": "bbe740788b86ae943d9564cc22d21e3f08d9d7c49ce445bdff2e1f6d63a1e538",
+    "references\\capabilities\\personal-edge-method.md": "06c21cd766c01e13e74b6072d7a5c17b1a1e28c189623566a86a07da569246b9",
+    "references\\capabilities\\risk-first-discipline.md": "c8f11b983f3c0666939648a5e6f1ac5b085949b1295ec86c5aed99bcf0975d6d",
+    "references\\capabilities\\source-router.md": "f1ed07411e0e3da86f39c2162cb5065c55d1497c7a44fd0197ed62cc114c3449",
+    "references\\capabilities\\system-overclaim-review.md": "7496c45e3b546fcc0c8ecc14654e15a4c792995ac5493b730d758c7f25f12aa8",
+    "references\\capabilities\\trader-mindset-discipline.md": "02e25c56a73f6bdbd3fd0cf2c9a1f51cda160931a3134d6b38a08371f2518748",
+    "references\\capability-index.md": "b0b98553f5546909aa1967cdd5424ba5ba48296d1d062b50a8ab2f515f7c36a1",
+    "references\\cheatsheet.md": "f9f62f73aa1ba90fe26ad936780354ac61bb29014eacad161c5a742c6b222bb3",
+    "references\\glossary.md": "db36151e6398b8c1482150662c99327ce6f93a2c9277582be6cd8e4762b08e23",
+    "references\\overview.md": "8b767b06657a7cb36aea62a9aca4dbb853cfbdfb2129ac17a963113f5af8c1c5",
+    "SKILL.md": "0e5554e55eefd01527dbf6eb1b69de25f8a782ac78450cbb24bb29e5095de139"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.shichangqicai",
+  "bundle_sha256": "e392e4ff8030ce81af4050bdc944720cc68055cb005c43e4b2de55b12c317cd4",
+  "variant": "single",
+  "run_id": "run-20261116-214405-c8c9e9",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 10,
+    "promoted_count": 9,
+    "capability_count": 10,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 9 个晋级 Skill，共 10 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

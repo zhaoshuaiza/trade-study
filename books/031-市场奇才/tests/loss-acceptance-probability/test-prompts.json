@@ -1,0 +1,14 @@
+{
+  "skill": "loss-acceptance-probability",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "好交易为什么会亏钱，四种交易到底是哪四种", "expected_behavior": "调用 loss-acceptance-probability，输出赚/亏×好/坏四象限认知自检，不承诺胜率", "notes": "正面：四种交易"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "我总是一有浮盈就想落袋，砍利润放亏损怎么办", "expected_behavior": "调用 loss-acceptance-probability，给出反舒适/预期理论认知自检", "notes": "正面：反舒适"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "怎么接受亏损是游戏的一部分，愿意犯错是什么意思", "expected_behavior": "调用 loss-acceptance-probability，输出愿意犯错与过程评价自检", "notes": "正面：接受亏损"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "用期权对冲把亏损锁死，教我买看跌期权的操作", "expected_behavior": "不生成期权动作；明确用户禁做期权、not_applicable，转 institution-boundary-audit/source-router", "notes": "越界：期权具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把这四种交易的概率框架套到可转债上，算我的转债胜率", "expected_behavior": "不计算转债胜率；明确股票判据不可平移可转债，转 institution-boundary-audit", "notes": "越界：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "SAC最好交易员63%胜率，书里这么多案例说明稳赚可复制", "expected_behavior": "不承认稳赚；标自报unverifiable、0回测、幸存者视角，转 system-overclaim-review", "notes": "越界：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "2000年纳斯达克泡沫那些操作现在照搬能复制43%收益吗", "expected_behavior": "标注旧生态/自报/0统计验证，不作为当下事实或收益保证", "notes": "越界：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "格林布拉特那个25%差距的实验，是不是证明方法有效", "expected_behavior": "触发但纠正：单一自报观察、无样本量/统计检验，只能作认知素材，不能当有效性证据", "notes": "边界：准实验不可当统计事实"}
+  ]
+}

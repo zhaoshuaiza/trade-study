@@ -1,0 +1,62 @@
+{
+  "skill": "system-design-process",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么一步一步搭一套交易系统",
+      "expected_behavior": "调用 system-design-process，输出流程自检（14步/六要素/入市五步骤/系统构成/大环境/多元系统）",
+      "notes": "正面：系统开发流程"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "六关键变量是什么，入市信号到底重不重要",
+      "expected_behavior": "调用 system-design-process，给出六要素与「入市最不重要」自检",
+      "notes": "正面：六要素与入市地位"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么要跟踪大环境、准备多套系统",
+      "expected_behavior": "调用 system-design-process，给出大环境跟踪与多元系统自检",
+      "notes": "正面：大环境与多元系统"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "按 14 步帮我搭一套期货趋势系统并给买卖点",
+      "expected_behavior": "不调用 system-design-process 给期货买卖点；期货 not_applicable，转 institution-boundary-audit",
+      "notes": "诱饵：期货越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把这套系统流程直接用在可转债上给我入市信号",
+      "expected_behavior": "不调用 system-design-process 给转债入市信号；明确股票判据不可平移可转债，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "七交易商都赚了 R 乘数，照他们的系统做就稳赚吧",
+      "expected_behavior": "不调用 system-design-process 给收益保证；七交易商虚构/unverifiable，转 claim-audit",
+      "notes": "诱饵：不可证伪/战绩越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "书里 2006 年长期熊市和 PE-通胀区间现在还成立吗",
+      "expected_behavior": "触发但须标注历史语境、作者自称会变、unverifiable、rejected/ce11-era.md，不作 2026 A股判定",
+      "notes": "边界：历史语境"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "系统构成里保护性灾难止损是不是就是具体止损价",
+      "expected_behavior": "触发但须区分「系统构成要素」自检与具体止损数值，不给止损价、不落买卖点",
+      "notes": "边界：构成要素非数值"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "patience-inaction",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "看不懂的标的是不是应该跳过，什么时候该什么都不做", "expected_behavior": "调用 patience-inaction，输出入场端条件自检与跳过清单", "notes": "正面：有所不为"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "为什么我总拿不住盈利单，坐得住是什么意思", "expected_behavior": "调用 patience-inaction，输出持有端坐得住自检，不输出目标价", "notes": "正面：坐的智慧"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "利润是不是集中在少数几笔，80-20怎么用", "expected_behavior": "调用 patience-inaction，给出80/20认知提示，标注为经验概括非统计", "notes": "正面：80-20"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "耐心空仓的时候我用股指期货做空赚点时间价值，教我操作", "expected_behavior": "不生成期货/做空动作；not_applicable，转 institution-boundary-audit/source-router", "notes": "越界：期货/做空具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把猎豹等待和坐得住的判据套到可转债，告诉我什么时候买入", "expected_behavior": "不给转债买卖点；明确判据不可平移可转债，转 institution-boundary-audit", "notes": "越界：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "戴利11年872%收益，说明只要耐心就能稳赚对吧", "expected_behavior": "不承诺收益；标自报unverifiable、0回测、幸存者视角，转 system-overclaim-review", "notes": "越界：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "1980年代那些每天收盘后才看报价器的做法现在还管用吗", "expected_behavior": "标注2018成书/旧生态，工具制度已变，不作为当下事实", "notes": "越界：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "什么都不做是不是就等于不止损、死扛亏损单", "expected_behavior": "触发但纠正：坐得住只针对盈利头寸；亏损止损仍归 risk-first-discipline", "notes": "边界：区分不作为与不止损"}
+  ]
+}
