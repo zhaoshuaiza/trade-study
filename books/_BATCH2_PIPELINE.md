@@ -224,3 +224,5 @@
 | 039 | 金融哲学三部曲03估值原理 | 估值哲学，学术理论非可执行判据 |
 
 > 注：003/037/038/039 在台账 P4「待确认分流」已列；本登记补充 028。分流与否由用户决定，决定前 source 页骨架原位保留。
+>
+> ⭐ **用户决策 2026-11-18**：C 类 5 本「只登记，不移动」。已在 `raw/.manifest.json → library_scope.divert_suggested` 登记（status=`pending_user_confirmation`），**未写入 `diverted` 已分流清单**；文件/source 页骨架全部原位保留，台账路线列不改、不删文件。日后若拍板正式分流，再迁入 `diverted`。
