@@ -257,6 +257,7 @@
 |---|---|---|---|
 | A · wiki包装 | 37个verified量柱页补全成完整能力卡（路由/A2边界/压力测试），不重读OCR | `dist/pack_wiki/` 47文件（37卡+2独立SKILL+术语/速查/索引） | validate 0 error/0 warning |
 | B · OCR全量 | 476KB source.txt 分块通读→cangjie六阶段重提取 | `dist/pack_ocr/` 22文件（8能力入口+7Promoted卡+2critical_only）+ BOOK_OVERVIEW/verified/candidates95/GLOSSARY32/tests64 | validate 0 error/0 warning |
-| 交叉验证 | 两路线差异并列登记，不裁决 | `wiki/comparisons/量柱体系·wiki与OCR交叉验证.md` | 进行中 |
+| 交叉验证 | 两路线差异并列登记，不裁决 | `wiki/comparisons/量柱体系·wiki与OCR交叉验证.md` | ✅ 共同9/A有B无27/B有A无37/冲突并列8 |
+| B有A无补建 | 用户11-20拍板「补建」37条→36新页（g19黄金仓已存在跳过） | wiki/concepts 16页 + wiki/claims 20页（含M6/M7两张critical_only审查页） | ✅ 存在36/36、免责36/36、双链249处0死链；规格 `books/042-liangzhu/_补建规格.md` |
 
 全程只增不改、参数原值+OCR回查标记、冲突只并列不裁决、股票判据不平移可转债、不做空/期货/期权/保证金/T+0高频、不构成投资建议。阶段断点见 `books/042-liangzhu/PIPELINE_STATE.md`。

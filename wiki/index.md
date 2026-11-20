@@ -1309,6 +1309,7 @@ python scan_library.py --add     # 确认后登记进manifest
 - [[comparisons/史丁巴格两书对照·心流训练vs每日教练]]
 - [[comparisons/预测派与跟随派·道氏波浪vs海龟]]
 - [[comparisons/量柱体系·wiki与OCR交叉验证]]（042双路线：共同核心9/A有B无27/B有A无37/冲突并列8，只登记不裁决）
+  - ⭐ 2026-11-20 用户拍板「补建」：B有A无37条→已补建36页（16 concepts + 20 claims，g19黄金仓已存在跳过），249双链0死链；详见该页第八节。8处冲突仍只并列不裁决。
 
 ### 跨体系（`syntheses/`，21 页）
 
