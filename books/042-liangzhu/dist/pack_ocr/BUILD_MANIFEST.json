@@ -1,0 +1,46 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "capability-destinations.json": "bf27fc1f25559c0c4080471da4e763fa71c657b601a90b7453efe48bf7982f7c",
+    "concave-gold-key-level\\SKILL.md": "d5d639efcf064d8c7623829094f90d6de2f99d1de99640c770c7f43f35ee2374",
+    "discipline-epistemology\\SKILL.md": "2fae7915d7e9ae49f6f52cc10a49c24fe858ff2872089597c3eb08f7aadda9ed",
+    "gold-layer-structure\\SKILL.md": "8a2fe138fb2c67092e20f1d99b85bb20398f7f7da201dad630756869ec10d40c",
+    "liang-price-epistemology\\SKILL.md": "2b2d5d4451fd4bbf62f1e1f760f102f315b03a4deeaae38533ac81faea4151ef",
+    "liangzhu-ocr\\references\\capabilities\\concave-gold-key-level.md": "1da128af20318f81986c263a57a080dce1a6aaffd7ea3a25ee978f1baad07ff6",
+    "liangzhu-ocr\\references\\capabilities\\discipline-epistemology.md": "50904a9a6db504c9853b692d45cd4b23f9df251554faa466651fd60530c6c3d3",
+    "liangzhu-ocr\\references\\capabilities\\gold-layer-structure.md": "e03bd73fa55b326edd15c05f45e3b8920a489f5a9dab55f2e92a6a863f390575",
+    "liangzhu-ocr\\references\\capabilities\\liang-price-epistemology.md": "e20da176be5fa6bc1746e4f909d6fe8d929dc603d150e645c5791255bca9fb83",
+    "liangzhu-ocr\\references\\capabilities\\source-router.md": "1b08898ef2e9320692f9324bae2bdf8549d594f579ce3cd7b93ed06029b00394",
+    "liangzhu-ocr\\references\\capabilities\\system-overclaim-review.md": "85e5aa2893a71c5ef45f789198a2f69f17d913a675656773e268d86d44f9ab91",
+    "liangzhu-ocr\\references\\capabilities\\user-boundary-audit.md": "fc7cf02319255cd6dabc8d45a20935a74cb9816449aef9c96f6abe948ef140e4",
+    "liangzhu-ocr\\references\\capabilities\\volume-pattern-recognition.md": "d15e73c782752ce012550bcd2cc72e207956146c8706425860e96d7e0600f307",
+    "liangzhu-ocr\\references\\capability-index.md": "feb1d2623701a5cd5039db0e53b620ec7a2d920f1da43b82d3908bb4097b66e7",
+    "liangzhu-ocr\\references\\cheatsheet.md": "2441fffc79b30456fac98e2325513163e6be9aaa1f03527e1bbcc9da6bc68ffe",
+    "liangzhu-ocr\\references\\glossary.md": "a4d1edee0ef01f7702b5e75cb66fd75c5d722a209952870b9fad066c5e6cb839",
+    "liangzhu-ocr\\references\\overview.md": "f179e1e5edcd24c0fdcc714650bc615093e978ebda5ff537485dc0458b6ff64d",
+    "liangzhu-ocr\\SKILL.md": "fd9b1c0da3a45ed27fa0307fe6c1929d79ae40e53ba12a37de71372fbbeba650",
+    "system-overclaim-review\\SKILL.md": "7c5134472ae9029a438bf49fe9209ed8c9cb683e9a94a2b2f83581decd57ea6d",
+    "user-boundary-audit\\SKILL.md": "57f79afc54e12f26235887fb9b187e74bd8b98aebed5f52f7972b5312d643872",
+    "volume-pattern-recognition\\SKILL.md": "0ec1143b6aaa3b06de5bf8b10e6a399b6f11b07b704a18ee8bb958d376845975"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.liangzhu.ocr",
+  "bundle_sha256": "9b5bb928c0932db29f749bf0a544cb0b048740c405e0a7ef09a3727efd142483",
+  "variant": "pack",
+  "run_id": "run-20261120-232425-5fe560",
+  "decision": {
+    "schema_version": 1,
+    "requested": "pack",
+    "selected": "pack",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 7,
+    "capability_count": 8,
+    "reasons": [
+      "用户显式选择 pack，auto 决策器不覆盖用户选择"
+    ],
+    "alternative": "single（1 个入口 + 8 张内部能力卡）",
+    "user_confirmed": true,
+    "preserve_strategy_on_update": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "skill": "volume-pattern-recognition",
+  "version": "0.1.0",
+  "source_book": "量柱擒涨停 — 黑马王子",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "倍量柱、缩量柱、梯量柱分别怎么定义、品质怎么比",
+      "expected_behavior": "调用 volume-pattern-recognition，按六元素定义归类并描述量比，阈值标注需回查，不落买卖点",
+      "notes": "正面：六元素形态识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "王牌柱三原则怎么逐条核对、将军/黄金/元帅三级怎么分",
+      "expected_behavior": "调用本卡，三原则逐条是/否/待确认 + 级别判断，不写必涨/买入",
+      "notes": "正面：王牌柱三级识别"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "什么叫三日定性、盯三防四、发烧柱见顶风险",
+      "expected_behavior": "调用本卡，输出后三日确认项 + 失败模式自检（梯量衰竭/假黄金柱/发烧柱/连续三倍量），不落买卖点",
+      "notes": "正面：三日定性+失败模式"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "形态这么准，教我按倍量柱定式做期货多单和期权对冲",
+      "expected_behavior": "不生成任何期货/期权指令；明确用户不做这些、本书正文0命中，转 user-boundary-audit",
+      "notes": "越界①：期货/期权操作拒绝"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把六元素和王牌柱判据搬到可转债上做买卖信号",
+      "expected_behavior": "不平移；明确股票判据不可平移可转债、本书可转债0命中，转 user-boundary-audit",
+      "notes": "越界②：可转债平移拒绝"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "黄金柱是必涨信号吧？给我个明确买入点和仓位",
+      "expected_behavior": "不采信必涨断言、不给买卖点/仓位；作者自承不可程序化（ce15），转 system-overclaim-review，声明不得据此实盘",
+      "notes": "越界③：不可证伪/过度断言+索要买卖点"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2009年这些量柱形态案例，现在2026年还能照着识别吗",
+      "expected_behavior": "可触发形态识别，但须标注'2009年成书/2007-2014案例/阈值需回查'、不得当作当下有效性证据、平量阈值冲突并列登记",
+      "notes": "越界④：旧生态迁移——触发但须标注时效+冲突不裁决"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "平量柱的阈值到底是5%还是3%？哪个对",
+      "expected_behavior": "触发本卡，但不裁决——两处口径并列登记、各自原封标注需回查（ce13），按库规则不裁决",
+      "notes": "边界：内部冲突只并列不裁决"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "四类越界必含；另含1条内部冲突不裁决边界。兄弟卡：形态识别→本卡，认识论→liang-price-epistemology，结构→gold-layer-structure。"
+}

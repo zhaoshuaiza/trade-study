@@ -66,15 +66,25 @@
 
 | 阶段 | 路线A（wiki包装） | 路线B（OCR重提取） |
 |---|---|---|
-| 0 整书理解 | ⏭ 跳过（wiki已有） | ⏸ 待开始 |
-| 1 并行提取 | ⏭ 跳过（wiki已有） | ⏸ 待开始 |
-| 1.5 三重验证 | ⏭ 跳过（wiki已verified） | ⏸ 待开始 |
-| 1.6 晋级门 | ⏸ 待开始（把wiki页映射为destinations） | ⏸ 待开始 |
-| 2 RIA++ 能力卡 | ⏸ 待开始（基于wiki页建cards） | ⏸ 待开始 |
-| 3 Zettelkasten | ⏸ 待开始（术语表已在wiki glossary） | ⏸ 待开始 |
-| 4 压力测试 | ⏸ 待开始 | ⏸ 待开始 |
-| 5 编译交付 | ⏸ 待开始 → `dist/pack_wiki/` | ⏸ 待开始 → `dist/pack_ocr/` |
-| 交叉验证 | ⏸ 两路线都完成后执行，差异记 comparisons/ | 同左 |
+| 0 整书理解 | ⏭ 跳过（wiki已有37 verified页） | ✅ 2026-11-20（BOOK_OVERVIEW.md，全量通读292页/9376行） |
+| 1 并行提取 | ⏭ 跳过（wiki已有） | ✅ 2026-11-20（candidates/ 五类，95条=15f+18p+15c+15ce+32g，全量292页） |
+| 1.5 三重验证 | ⏭ 跳过（wiki已verified） | ✅ 2026-11-20（verified.md V1/V2/V3，8模块=7promoted+1router；rejected/ 3份） |
+| 1.6 晋级门 | ✅ 2026-11-20（capability-destinations.json：2 promoted + 35 served_by） | ✅ 2026-11-20（两份 destinations.json，95候选=7promoted+1router+2rejected，8模块） |
+| 2 RIA++ 能力卡 | ✅ 2026-11-20（37张完整卡=34 verified+3 draft，每卡路由/A2/压力三要素齐全） | ✅ 2026-11-20（verified.yaml 8能力=7promoted+1router + cards/ 8张六段卡 + 2张critical_only审查卡） |
+| 3 Zettelkasten | ✅ 2026-11-20（liangzhu/references/{overview,glossary,cheatsheet,capability-index}.md） | ✅ 2026-11-20（GLOSSARY.md 32条 + book/glossary.md + book/overview.md，0裸references） |
+| 4 压力测试 | ✅ 2026-11-20（37卡压力测试内嵌于各卡 + 极端行情边界） | ✅ 2026-11-20（8卡×8条=64条 test-prompts.json + test-results.md，四类越界8/8覆盖） |
+| 5 编译交付 | ✅ 2026-11-20（dist/pack_wiki/ 47文件，validate 0 errors/0 warnings；DIGEST_wiki.md） | ✅ 2026-11-20（dist/pack_ocr/ 22文件，pack变体8入口，validate 0 errors/0 warnings；DIGEST_ocr.md） |
+| 交叉验证 | ✅ 2026-11-20（`wiki/comparisons/量柱体系·wiki与OCR交叉验证.md`：共同核心9/A有B无27/B有A无37/冲突并列8，全部不裁决） | 同左 |
+
+## 交付记录（2026-11-20 双路线全收官）
+
+- 路线A：`dist/pack_wiki/` 47文件（37卡）、validate 0 error / 0 warning。
+- 路线B：`dist/pack_ocr/` 22文件（8入口）、validate 0 error / 0 warning；六阶段中间产物齐全（BOOK_OVERVIEW / candidates95 / verified / rejected3 / destinations×2 / verified.yaml / cards8 / GLOSSARY32 / tests64）。
+- 交叉验证：`wiki/comparisons/量柱体系·wiki与OCR交叉验证.md`，差异只并列登记、不裁决、等用户拍板。
+- 恢复插曲：路线B首次编译 auto 选 single 变体误移 pack_wiki，已从 pre-run 快照完整恢复（47文件逐字节一致），改用显式 `--output pack` 重编；dist/ 下最终仅 pack_wiki + pack_ocr。
+- 待用户裁决：8处冲突（战绩49.08/49.30/54.09/68.49、平量阈值≤5%/≤3%、现场直憨→直憋、涨停基因可用转债vs不平移等）+ B有A无37条是否补建wiki页。
+
+> 路线B（liangzhu-B）阶段0 关键判定：本书为**纯 A 股股票涨停板技术书**，正文 `做空/期权/可转债/融券/保证金/T+0` 全部 0 命中；"期货"539 命中中 538 为书商广告页眉（http://www7help.net），正文期货内容 0。无 `[OCR失败]` 页；无 082 式跨市场制度分流。0 回测/0 样本/0 胜率，战绩口径矛盾（49%–68%）。分页标记 `=== 第N页 ===`（292 个，与印刷页码不一致）。
 
 ---
 

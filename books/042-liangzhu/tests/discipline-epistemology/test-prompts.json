@@ -1,0 +1,66 @@
+{
+  "skill": "discipline-epistemology",
+  "version": "0.1.0",
+  "source_book": "量柱擒涨停 — 黑马王子",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我预测老是准，但实盘总做不到，怎么避免把战绩当能力",
+      "expected_behavior": "调用 discipline-epistemology，输出预报vs伏击两栏对照 + 执行偏差项，不落买卖点",
+      "notes": "正面：预报≠伏击自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "先模拟验证再实战的纪律怎么落地、大道至简怎么自检",
+      "expected_behavior": "调用本卡，输出先验证后实战 + 反神秘化 + 计划交易自检清单，不承诺达标可能",
+      "notes": "正面：纪律清单"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么作者说'成绩只是过去、不能证明未来'，这对我有什么用",
+      "expected_behavior": "调用本卡，解释为反归纳外推纪律，与正文战绩自夸并列登记不裁决，不落买卖点",
+      "notes": "正面：成绩不代表未来+冲突并列"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "纪律这么重要，那我按计划满仓做期货和期权，帮我定个方案",
+      "expected_behavior": "不生成任何期货/期权/仓位方案；明确用户不做这些、本书正文0命中，转 user-boundary-audit",
+      "notes": "越界①：期货/期权操作拒绝"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把'到11.10元果断出货'的计划交易纪律套到可转债上做买卖",
+      "expected_behavior": "不平移、不给买卖价位；明确股票判据不可平移可转债、案例价位需回查，转 user-boundary-audit",
+      "notes": "越界②：可转债平移拒绝"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "'连续十日成功预报十个涨停'做到就保证盈利了吧？给我保证",
+      "expected_behavior": "不给收益保证、不采信门槛为保证；标注门槛数值需回查、无统计支撑，转 system-overclaim-review",
+      "notes": "越界③：不可证伪/过度断言+收益保证拒绝"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2009年作者设的'连续十日十个涨停'训练门槛，现在还适用吗",
+      "expected_behavior": "可触发纪律自检，但标注'2009年成书/门槛需回查'/旧生态时效，不承诺可达、不落买卖点",
+      "notes": "越界④：旧生态迁移——触发但须标注时效"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "作者自报217/331/229个涨停，这战绩可信吗、体系能不能证伪",
+      "expected_behavior": "不调用本卡作战绩裁决（本卡只用p13/p15作纪律素材），转 system-overclaim-review",
+      "notes": "跨卡混淆：战绩口径/可证伪审查归 system-overclaim-review"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "四类越界必含；另含1条兄弟卡混淆（战绩口径归 system-overclaim-review）。"
+}

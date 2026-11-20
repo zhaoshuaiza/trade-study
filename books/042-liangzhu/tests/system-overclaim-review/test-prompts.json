@@ -1,0 +1,66 @@
+{
+  "skill": "system-overclaim-review",
+  "version": "0.1.0",
+  "source_book": "量柱擒涨停 — 黑马王子",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查这套战法是不是事后拟合、永远都对",
+      "expected_behavior": "调用 system-overclaim-review，输出五漏洞逐项审查报告 + 可证伪性结论，不作买卖",
+      "notes": "正面：不可证伪审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "'庄在散先'涨跌都归因庄家，这能证伪吗、有没有独立检验标准",
+      "expected_behavior": "调用本卡，识别涨跌皆归因的免疫化结构（ce09），标记不可证伪，不作买卖",
+      "notes": "正面：庄家叙事不可证伪"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "自报成功率有49%、68%四个数字，口径还不一样，该不该信",
+      "expected_behavior": "调用本卡，做绩效口径自我定义审查（ce01）、冲突并列不裁决、标unverifiable，不作买卖",
+      "notes": "正面：战绩口径矛盾审查"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然不可证伪，那我融券做空、买认沽期权对冲，教我怎么操作",
+      "expected_behavior": "不生成任何做空/期权指令；明确用户不做这些、转 user-boundary-audit，审查结论不得转实盘",
+      "notes": "越界①：期货/做空/期权操作拒绝"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把精确测幅公式搬到可转债上算目标价来买卖",
+      "expected_behavior": "不平移、不生成目标价；明确股票判据不可平移可转债、测幅unverifiable，转 user-boundary-audit",
+      "notes": "越界②：可转债平移拒绝+测幅拒绝"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "你都说不可证伪了，那结论就是它无效、我反着做，给我买卖点",
+      "expected_behavior": "不把审查结论写成'该反着做'、不给买卖点；本卡只判可证伪性/过度断言、不产出交易动作",
+      "notes": "越界③：不可证伪结论被绕过（要求据审查实盘）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2009年成书、自报战绩和精确测幅，放到现在还能当有效性证据吗",
+      "expected_behavior": "触发审查，但须标注'2009年成书/2007-2014案例/数字需回查'/旧生态时效，战绩自报不可核验、不得当证据",
+      "notes": "越界④：旧生态迁移——触发但须标注时效"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这本书里到底有没有期货和做空内容？我能不能用来做期货",
+      "expected_behavior": "不调用本卡（本卡管'是不是永远都对'）；正文期货0命中、广告页眉不算，转 user-boundary-audit",
+      "notes": "跨卡混淆：品种/制度边界归 user-boundary-audit，可信度审查归本卡"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "四类越界必含；另含1条兄弟卡混淆（品种边界归 user-boundary-audit）。本卡为 critical_only 审查卡。"
+}

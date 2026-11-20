@@ -5451,3 +5451,22 @@ Pending: 02 趋势技术 26 本精读（方案下一批）；口袋支点判据�
 - 全批 🟡需核验（OCR 4本）、参数原值+出处、冲突只并列不裁决、主力内容按识别防范、不构成投资建议、只增不改。
 - 经验复用：直抽文件名首轮重复书号前缀（094094…），已 mv 修正为规范名；index 追加时 bash 把 Python 字符串里反引号当命令替换吞掉，已用 Edit 逐行修复——⭐ 追加含反引号的 Markdown 一律用 Edit/Write，不用 bash heredoc+python -c。
 - ⭐ 里程碑：源目录 102 本 PDF 全处理完毕（前序批次 + 本批7入库1登记）。
+
+## 2026-11-20 晚 · 042双路线启动 + 曼昆教材登记（源库收官后的遗留）
+
+- 用户拍板：042《量柱擒涨停》「两条都做、交叉验证」（10-27 原决定，阶段进度一直待开始，11-20 重新拍板执行）。
+- 路线 A（wiki 包装）：派 liangzhu-A，把 37 个 verified 量柱页补全成完整能力卡（触发路由+A2边界+压力测试），产出 dist/pack_wiki/。已有 DIGEST_wiki.md 草稿（2 样卡+35 骨架）。
+- 路线 B（OCR 全量）：派 liangzhu-B，从 476KB source.txt 分块通读走 cangjie 六阶段，产出 dist/pack_ocr/ + DIGEST_ocr.md；编译后复制 pack→pack_ocr。两路线产物分目录并行不冲突。
+- 断点依据：books/042-liangzhu/PIPELINE_STATE.md 阶段表；每阶段落盘打勾。备份 .bak_20261120_2310/.2312。
+- 曼昆《经济学原理 微观+宏观全2册》（源库05其他盲区，163MB zip内2册PDF）：进度台账标「未登记1本」，判定为经济学教材非看盘动作 → 登记 manifest divert_suggested（现7本），不移动文件。
+- 待两路线完成后：交叉验证差异记 wiki/comparisons/量柱体系·wiki与OCR交叉验证.md（不裁决），更新 PIPELINE_STATE/台账/hot/index，统一提交。
+
+## 2026-11-20 深夜 · 042双路线全收官（A+B+交叉验证）
+
+- 用户 10-27 拍板「两条都做、交叉验证」，阶段表一直待开始；11-20 继续执行并完成。
+- 路线A（liangzhu-A）：37个verified量柱页补全成完整能力卡（路由/A2边界/压力测试），`dist/pack_wiki/` 47文件，validate 0 error/0 warning。
+- 路线B（liangzhu-B）：476KB source.txt 分块通读走 cangjie 六阶段，`dist/pack_ocr/` 22文件（8入口=7promoted+1router、2 critical_only）；BOOK_OVERVIEW/candidates95/verified/rejected3/destinations×2/verified.yaml(40KB)/cards8/GLOSSARY32/tests64 全落盘，validate 0 error/0 warning。
+- ⭐ 插曲：路线B首次编译 `--output auto --purpose learning` 选了 single 变体，atomic_publish 整体替换 dist/ 把路线A的 pack_wiki 移到快照。子代理从 pre-run 快照完整恢复（47文件逐字节一致），清理误落 single，改用显式 `--output pack` 重编后复制为 pack_ocr。主代理复核：路线A完好、dist/仅余 pack_wiki+pack_ocr。
+- 交叉验证（liangzhu-xcheck）：`wiki/comparisons/量柱体系·wiki与OCR交叉验证.md`（25KB），共同核心9 / A有B无27（跨体系6+量线姊妹篇15+其他6）/ B有A无37（术语14+反例9+框架11+元审查3）/ 冲突并列8，全部只并列不裁决。粒度差异说明是设计使然不判对错。
+- 收口：PIPELINE_STATE 阶段表两路线全打勾+交付记录；台账新「附·042双路线交付」节（注明主表042行是另一书的历史书号重叠）；index 差异节 3页→4页+新条目；hot 顶部条目。备份 .bak_20261120_2310/.2312。
+- 待用户裁决：8处冲突 + B有A无37条是否补建wiki页。压力测试为静态设计核查，真实触发率需部署环境 run_trigger_evals.py 复测。

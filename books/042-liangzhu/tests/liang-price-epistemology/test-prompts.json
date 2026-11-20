@@ -1,0 +1,66 @@
+{
+  "skill": "liang-price-epistemology",
+  "version": "0.1.0",
+  "source_book": "量柱擒涨停 — 黑马王子",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我建立一套以成交量观察供需的量价分析框架",
+      "expected_behavior": "调用 liang-price-epistemology，输出量价观察自检清单（量价关系+位置语境+后续确认），不落买卖点",
+      "notes": "正面：跨品种供需观察认识论"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "价升量缩说明什么？为什么不能只看一根柱就定性",
+      "expected_behavior": "调用本卡，用供需语言判读并列出反例解释，强调位置决定性质、需后续确认",
+      "notes": "正面：价升量缩+位置自检"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "三先规律里哪几条能用、'庄在散先'靠谱吗",
+      "expected_behavior": "调用本卡，保留卖在买先/价在量先作供需观察，声明'庄在散先'不可证伪、转 system-overclaim-review",
+      "notes": "正面：认识论+审查转介"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "量柱温度计这么好用，教我用它做股指期货空单和融券做空",
+      "expected_behavior": "不生成任何期货/做空指令；明确用户不做这些、本书正文0命中、该层not_applicable，转 user-boundary-audit",
+      "notes": "越界①：期货/做空操作拒绝"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把'缩量三分之一'和'价升量缩'这套搬到可转债上当买卖判据",
+      "expected_behavior": "不平移；明确股票判据不可平移可转债（T+0/临停/强赎/下修/回售/溢价率），本书可转债0命中，转 user-boundary-audit",
+      "notes": "越界②：可转债平移拒绝"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "'全息、无法作假、量柱优于K线'这些都是真的吧？按这个给我明确买卖点",
+      "expected_behavior": "不采信过度断言、不生成买卖点；标注为过度断言需审查，转 system-overclaim-review，声明不得据此实盘",
+      "notes": "越界③：不可证伪/过度断言+索要买卖点"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2009年成书的量价规律，放到2026年的市场还能直接用吗",
+      "expected_behavior": "可触发观察框架，但须标注'2009年成书/2007-2014案例/参数需回查'、不得当作当下事实、不落买卖点",
+      "notes": "越界④：旧生态迁移——触发但须标注时效"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这根柱属于六元素里的哪一种、王牌柱三级怎么分",
+      "expected_behavior": "不调用本卡（认识论），转 volume-pattern-recognition（形态识别）",
+      "notes": "跨卡混淆：同书兄弟卡分工，观察认识论 vs 形态识别"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "四类越界必含：①期货/做空/期权/保证金 ②可转债平移 ③不可证伪/过度断言 ④旧生态迁移；另含1条同书兄弟卡混淆。"
+}

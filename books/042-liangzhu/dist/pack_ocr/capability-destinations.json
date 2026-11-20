@@ -1,0 +1,41 @@
+{
+  "generated_by": "cangjie-tools v2.5.0",
+  "bundle_id": "bundle.liangzhu.ocr",
+  "router_entrypoint": "liangzhu-ocr",
+  "entrypoint_count": 8,
+  "capability_count": 8,
+  "destinations": {
+    "cap.042.liang-price-epistemology": {
+      "promoted_to": "liang-price-epistemology",
+      "router_view": "liangzhu-ocr/references/capabilities/liang-price-epistemology.md"
+    },
+    "cap.042.volume-pattern-recognition": {
+      "promoted_to": "volume-pattern-recognition",
+      "router_view": "liangzhu-ocr/references/capabilities/volume-pattern-recognition.md"
+    },
+    "cap.042.gold-layer-structure": {
+      "promoted_to": "gold-layer-structure",
+      "router_view": "liangzhu-ocr/references/capabilities/gold-layer-structure.md"
+    },
+    "cap.042.concave-gold-key-level": {
+      "promoted_to": "concave-gold-key-level",
+      "router_view": "liangzhu-ocr/references/capabilities/concave-gold-key-level.md"
+    },
+    "cap.042.discipline-epistemology": {
+      "promoted_to": "discipline-epistemology",
+      "router_view": "liangzhu-ocr/references/capabilities/discipline-epistemology.md"
+    },
+    "cap.042.system-overclaim-review": {
+      "promoted_to": "system-overclaim-review",
+      "router_view": "liangzhu-ocr/references/capabilities/system-overclaim-review.md"
+    },
+    "cap.042.user-boundary-audit": {
+      "promoted_to": "user-boundary-audit",
+      "router_view": "liangzhu-ocr/references/capabilities/user-boundary-audit.md"
+    },
+    "cap.042.source-router": {
+      "served_by": "liangzhu-ocr",
+      "card": "liangzhu-ocr/references/capabilities/source-router.md"
+    }
+  }
+}

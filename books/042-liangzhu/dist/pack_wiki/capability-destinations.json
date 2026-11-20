@@ -1,0 +1,157 @@
+{
+  "generated_by": "cangjie-tools v2.5.0 (wiki-pack variant)",
+  "bundle_id": "bundle.042-liangzhu-wiki",
+  "router_entrypoint": "liangzhu",
+  "entrypoint_count": 3,
+  "capability_count": 37,
+  "destinations": {
+    "cap.042.liangzhu-sanxian": {
+      "promoted_to": "liangzhu-sanxian",
+      "router_view": "liangzhu/references/capabilities/liangzhu-sanxian.md"
+    },
+    "cap.042.liangzhu-liu-yuansu": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/liangzhu-liu-yuansu.md"
+    },
+    "cap.042.huangjinzhu": {
+      "promoted_to": "huangjinzhu",
+      "router_view": "liangzhu/references/capabilities/huangjinzhu.md"
+    },
+    "cap.042.wangpai-zhusanj": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/wangpai-zhusanj.md"
+    },
+    "cap.042.beiliang-shensuo": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/beiliang-shensuo.md"
+    },
+    "cap.042.aodi-taojin": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/aodi-taojin.md"
+    },
+    "cap.042.jiayang-zhenyin": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/jiayang-zhenyin.md"
+    },
+    "cap.042.shuangyin-chuhuo": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/shuangyin-chuhuo.md"
+    },
+    "cap.042.yijian-fenghou": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/yijian-fenghou.md"
+    },
+    "cap.042.zhangting-jijin": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/zhangting-jijin.md"
+    },
+    "cap.042.bairi-di-liang": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/bairi-di-liang.md"
+    },
+    "cap.042.changtui-caixian": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/changtui-caixian.md"
+    },
+    "cap.042.jingzhun-xian": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/jingzhun-xian.md"
+    },
+    "cap.042.dengta-xian": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/dengta-xian.md"
+    },
+    "cap.042.taiji-xian": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/taiji-xian.md"
+    },
+    "cap.042.fenggu-xian": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/fenggu-xian.md"
+    },
+    "cap.042.fengding-pingheng-zonggang": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/fengding-pingheng-zonggang.md"
+    },
+    "cap.042.pingheng-xian": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/pingheng-xian.md"
+    },
+    "cap.042.xieheng-xian": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/xieheng-xian.md"
+    },
+    "cap.042.xieheng-tongdao": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/xieheng-tongdao.md"
+    },
+    "cap.042.tongdao-xian": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/tongdao-xian.md"
+    },
+    "cap.042.gudi-xian": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/gudi-xian.md"
+    },
+    "cap.042.huangjinti": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/huangjinti.md"
+    },
+    "cap.042.huangjin-xian": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/huangjin-xian.md"
+    },
+    "cap.042.huangjin-dao": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/huangjin-dao.md"
+    },
+    "cap.042.huangjin-shizijia": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/huangjin-shizijia.md"
+    },
+    "cap.042.huangjin-jie": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/huangjin-jie.md"
+    },
+    "cap.042.zhen-di-zhen-ding": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/zhen-di-zhen-ding.md"
+    },
+    "cap.042.liangxian-xitong": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/liangxian-xitong.md"
+    },
+    "cap.042.liangxian-qi-yuansu": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/liangxian-qi-yuansu.md"
+    },
+    "cap.042.xianchang-zhihan": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/xianchang-zhihan.md"
+    },
+    "cap.042.siba-chi-liudao": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/siba-chi-liudao.md"
+    },
+    "cap.042.donchian-channel": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/donchian-channel.md"
+    },
+    "cap.042.dow-three-movements": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/dow-three-movements.md"
+    },
+    "cap.042.dow-limits": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/dow-limits.md"
+    },
+    "cap.042.zulu-peg": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/zulu-peg.md"
+    },
+    "cap.042.lijie-sanhu": {
+      "served_by": "liangzhu",
+      "card": "liangzhu/references/capabilities/lijie-sanhu.md"
+    }
+  }
+}
