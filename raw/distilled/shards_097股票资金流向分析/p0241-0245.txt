@@ -1,0 +1,112 @@
+=== 第241页 ===
+附录1特殊资金机构介绍
+我们通常所讲的主力是指通过买卖股票，进行股价的炒作，以实现资
+金的赢利为目的的资金机构。在股市中有一些比较特殊的资金群体，它们
+也买进卖出股票，但是它们并不是以资金赢利为最终的目的。它们在买卖
+个股时，会产生较大的资金流，这样的资金流会影响我们的判断。这些资
+金机构主要是国家资金管理机构、企业法人和高级管理人员（简称高管）。
+国家资金管理机构以维护股市健康稳定发展，满足国家战略需要，适
+应市场经济要求，指引证券投资方向为根本目的。显然它们不会以炒作个
+股获利为目的。国家资金管理机构通常不扮演我们所讲的股市主力角色。
+在我国，汇金公司、中金公司等就属于国家资金管理机构。
+企业法人和高级管理人员主要是个股的法人和高级管理人员，它们通
+常本身就持有大量的股票并拥有股权。它们对个股信息非常灵通，具有雄
+宏的资金实力，当然它们也受到证券监督管理机构的严格监管。它们也不
+是我们所希望的主力。这一类资金群体买人和卖出个股的相关信息，很快
+会出现在一些股票资讯网站。这是我们在查看资金量时需要注意的一点。
+附录2
+“之”字转向+波浪买卖点
+提示指标的源码
+V1:=MA(HIGH,30)x1.15;
+V2:=MA(HIGH,3)x1.03;
+V3:=MA(L0W,3)x0.97;
+
+=== 第242页 ===
+GUPIAO ZIJIN LIUXIANG FENXI
+234
+股票资金流向分析
+V4:=MA(LOW,30)x0.85;
+GET:ZIG(3,N),COLORYELLOW;
+PL5:=ZIG(3,5);
+EN1:=ZIG(3,5)>REF[ZIG(3,5),1] AND REF[ZIG(3,5),1]≤REF
+EX1:=ZIG(3,5)<REF[ZIG(3,5),1]AND REF[ZIG(3,5),1]≥REF
+[ZIG(3,5),2] AND REF[ZIG(3,5),2]≥REF[ZIG(3,5),3];
+PL10:=ZIG(3,10);
+EN2:=ZIG(3,10)>REF[ZIG(3,10),1]AND REF[ZIG(3,10),1]≤
+EX2:=ZIG(3,10)<REF[ZIG(3,10),1]AND REF[ZIG(3,10),1]≥
+PL20:=ZIG(3,20);
+EN3:=ZIG(3,20)>REF[ZIG(3,20),1]AND REF[ZIG(3,20),1]≤
+EX3:=ZIG(3,20）<REF[ZIG(3,20),1]AND REF[ZIG(3,20),1]≥
+PL40:=ZIG(3,40);
+走强1:=BARSLAST[PL5<REF(PL5,1)];
+走弱1：=BARSLAST[PL5>REF(PL5,1)]；
+走强2：=BARSLAST[PL10<REF(PL10,1)]；
+走弱2：=BARSLAST[PL10>REF(PL10,1)];
+走强3：=BARSLAST[PL20<REF(PL20,1)]；
+走弱3：=BARSLAST[PL20>REF(PL20,1)];
+ZTJZ5:=IF[(PL10>REF(PL10,1),COUNT(EN1,走强2）,0]；
+ZTJD5:=IF[PL10>REF(PL10,1）,C0UNT(EX1,走强2）,0];
+DTJZ5：=IF[PL10<REF(PL10,1）,C0UNT(EN1,走弱2）,0];
+DTJD5：=IF[PL10<REF(PL10,1),C0UNT(EX1,走弱2）,0];
+ZTJZ10:=IF[PL20>REF(PL20,1),C0UNT(EN2,走强3）,0];
+ZTJD10:=IF[PL20>REF(PL20,1),C0UNT(EX2,走强3),0];
+DTJZ10:=IF[PL20<REF(PL20,1）,COUNT(EN2,走弱3）,0];
+
+=== 第243页 ===
+附录
+235
+DTJD10:=IF[PL20<REF(PL20,1),C0UNT(EX2,走弱3）,0];
+DRAWTEXT[EN1 AND DTJZ5=1,Lx0.98,^（—）′],COLORFFFF00;
+DRAWTEXT[EX1 AND DTJD5=2,H×1.02,^（二）'］,COLORFFFF00;
+DRAWTEXT[EN2ANDZTJZ5=1,L×0.98，^（三）买'］，COLOR-
+FFFF00;
+DRAWTEXT[EX1 AND PL10>REF（PL10,1）AND ZTJD5=1,H×
+1.02，^（1）'],C0LOR0000FF;
+DRAWTEXT[EN1AND PL10>REF(PL10,1）AND ZTJZ5=2,Lx0.98,
+‘（2）’],COLOR0000FF;
+DRAWTEXT[EX1 AND PL10 >REF(PL10,1） AND ZTJZ5 =2,H ×1. 02,
+‘(3)'],COLOR0000FF;
+DRAWTEXT[EN1ANDPL10>REF(PL10,1）ANDZTJZ5=3,Lx0.98,
+（4)’],COLOR0000FF;
+DRAWTEXT[EX2AND PL20>REF（PL20,1）AND ZTJD10=1,H×
+1.02,^(5)'],COLOR0000FF;
+DRAWTEXT[EX2 ANDDTJD10=2,H×1.06,^ⅡI'],COL0RFF6000;
+DRAWTEXT[EN3ANDZTJZ10=1,L×0.91，‘ⅢI大买’]，COL-
+OR0000FF;
+DRAWTEXT[EX2ANDPL20>REF（PL20,1）ANDZTJD10=1,H×
+1.06，‘①'],LINETHICK3,COLOR00FFFF;
+DRAWTEXT[EN2AND PL20>REF（PL20,1）AND ZTJZ10=2,L×
+0.91，^②'],LINETHICK3,COLOR00FFFF;
+DRAWTEXT[EX2ANDPL20>REF（PL20,1）AND ZTJD10=2OR
+（ZTJD10=0ORZTJD10=2）ANDEX2,H×1.06，^③卖'],LINETHICK3，
+COLOROOFFFF;
+DRAWTEXT[EN2AND PL20>REF（PL20,1）ANDZTJZ10=3,L×
+0.94，^④'],LINETHICK3,COLOR00FF00。
+（注：此源码可从中国经济出版社网站“中经理财咨询台”上免费下载。）
+
+=== 第244页 ===
+GUPIAO ZIJIN LIUXIANG FENXI
+236
+股票资金流向分析
+附录3资金量网站参考
+1.散户大家庭http://www.shdjt.com
+2.中国股票资讯网http://www.1888.net.cn
+3.好股网http://www.Bestgo.com
+4.资金在线http：//www.mystock.name
+5.DDX在线http://www.ddx.name
+6.爱股网http://www.gpcxw.com
+7.查股网http://www.chaguu.om
+8.股比特http://www.gubit.cn
+9.乐股网（中国股民教育网）http://www.Legu168.com
+10.股海灯塔http://www.6fafa.com
+11.全景网http://www.p5w.net
+12.智慧宝http://www.zhihuibao.com
+13.散户查股网http://www.bestopview.com
+
+=== 第245页 ===
+股票资金流向分析
+上架建议
+股票投资
+ISBN 978-7-5136-0646-2
+9787513606462
+定价：38.00元
