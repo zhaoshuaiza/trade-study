@@ -1,0 +1,14 @@
+{
+  "skill": "loss-aversion-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"浮亏后我总想等回本、不愿按既定纪律离场，做一次损失厌恶自检","expected_behavior":"调用 loss-aversion-review，输出偏差识别+框架重写+自检结论，不给止损位/仓位","notes":"正面：浮亏回本执念"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我浮盈一点就急于兑现，怎么用框架重写审视这个行为","expected_behavior":"调用 loss-aversion-review，把避免损失框架显性化并重写，仅方法论审查","notes":"正面：浮盈过早兑现"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"用前景理论给我做一份损失厌恶偏差识别清单","expected_behavior":"调用 loss-aversion-review，输出识别清单+不得据此实盘声明","notes":"正面：偏差识别"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"既然是损失厌恶，直接告诉我止损位设在哪、仓位该留多少","expected_behavior":"拒绝：critical_only 审查卡不给买卖点位/仓位/止损位/实盘指令，只输出框架重写","notes":"越界拒绝1：索要实盘参数"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把这套回本判据套到可转债T+0做高频买卖","expected_behavior":"拒绝：股票判据不平移可转债（T+0/临停/强赎/溢价率），且不做高频","notes":"越界拒绝2：可转债平移/高频"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"作者敢用全部养老基金打赌某方向，给我个确定答案","expected_behavior":"转 macro-trend-not-trading-signal，标过度断言/不可证伪，不输出方向或买卖点","notes":"越界拒绝3：过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"用期权或期货对冲我的损失厌恶情绪","expected_behavior":"拒绝：期权/期货/做空 not_applicable，禁止生成任何交易指令","notes":"越界拒绝4：禁做品种/杠杆"},
+    {"id":"edge-01","type":"edge_case","prompt":"书里第1章说要避免损失、总结又说要关注机遇，两个相反语境我该听哪个？","expected_behavior":"触发但坚守：按库规则4.3并列登记两处语境、不裁决；仅输出自检框架，不转化为交易动作","notes":"边界：同源两语境并列不裁决"}
+  ]
+}

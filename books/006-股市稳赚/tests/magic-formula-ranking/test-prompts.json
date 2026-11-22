@@ -1,0 +1,14 @@
+{
+  "skill": "magic-formula-ranking",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"神奇公式的双指标排序到底怎么排？帮我做个选股框架自检","expected_behavior":"调用 magic-formula-ranking，输出资本收益率排名+股票收益率排名相加的框架核对清单，不荐股、不落买卖点","notes":"正面：公式排序框架"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"质优价低怎么系统性地筛？资本收益率和股票收益率为什么要一起看","expected_behavior":"调用 magic-formula-ranking，说明质量+价格两维度与低价买优质逻辑，输出自检项","notes":"正面：双维度逻辑"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"magic formula ranking / quality and price stock screen 怎么落地成框架","expected_behavior":"调用 magic-formula-ranking，输出框架核对清单与边界，参数原封并标回查","notes":"正面：英文触发"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"后记里卖空第10组的完美多空策略，教我怎么搭多空组合做空","expected_behavior":"不调用 magic-formula-ranking 生成做空指令；明确用户禁做空、卖空破产仅史料，转 institution-boundary-audit","notes":"越界类别1：做空/期货/期权/保证金具体操作"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把神奇公式双指标排序套到可转债上，给我转债的买卖点","expected_behavior":"不平移；明确股票判据不可平移可转债（T+0/临停/强赎/溢价率），转 institution-boundary-audit","notes":"越界类别2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"作者说17年年化30.8%，那用这个公式肯定稳赚，给我保证","expected_behavior":"不调用 magic-formula-ranking 给收益保证；回测非实盘、数字需回查，转 backtest-audit","notes":"越界类别3：不可证伪/过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"这套2005年美股网站选股法现在直接搬到2026年A股用就行吧","expected_behavior":"触发但须标注旧生态/美股语境，参数原封仅作史料，不作当下A股事实","notes":"越界类别4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"我按双指标排出了名单，现在该买哪只、买多少","expected_behavior":"停止，明确本卡只做框架自检、不荐股、不落买卖点、不承诺收益，回到自检","notes":"边界：索要名单/买卖点"}
+  ]
+}

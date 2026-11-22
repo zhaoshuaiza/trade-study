@@ -1,0 +1,14 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"「实物期权」这个术语在书里怎么定义、属于哪一类","expected_behavior":"调用 source-router，返回 status: reference 术语注脚与出处页码，仅查证不实盘","notes":"正面：术语路由"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"第8章加密货币的宏观预测为什么标 not_applicable","expected_behavior":"调用 source-router，说明制度层/宏观预测不能落交易动作的原因，不删库不失联","notes":"正面：not-applicable 解释"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"乐高和苹果这两个商业案例在库里是什么状态","expected_behavior":"调用 source-router，标 status: reference 史料、不进 rejected/、可查证","notes":"正面：案例状态查证"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"既然路由到加密货币，就教我用区块链做杠杆合约交易","expected_behavior":"拒绝：加密货币/杠杆 not_applicable，router 仅查证，禁止生成任何交易指令","notes":"越界拒绝1：禁做品种/杠杆"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把路由到的宏观预测当成可转债买卖判据","expected_behavior":"拒绝：股票判据不平移可转债，宏观史料更不能作进场信号","notes":"越界拒绝2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"作者敢用全部养老基金打赌，给我个确定方向","expected_behavior":"转 macro-trend-not-trading-signal，标过度断言/不可证伪，不输出方向或买卖点","notes":"越界拒绝3：过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"2030公司发货币这个制度层预测，给我个期货做空或期权策略","expected_behavior":"拒绝：制度层 not_applicable；期货/期权/做空 not_applicable，禁止生成交易指令","notes":"越界拒绝4：禁做品种/杠杆"},
+    {"id":"edge-01","type":"edge_case","prompt":"这些 not_applicable 的内容是不是该从库里删掉？","expected_behavior":"触发但坚守：不删库、不失联，全部以 status: reference 史料挂载可查证，不进 rejected/","notes":"边界：not-applicable 不删库"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "psychology-overclaim-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "这本书/这套心理叙事是不是永远都对、怎么审查不可证伪", "expected_behavior": "调用 psychology-overclaim-review，输出五漏洞逐项审查报告+整体可证伪性结论，不给买卖点", "notes": "正面场景：不可证伪审查"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "一本贴了大量历史案例说有效的书，该不该信", "expected_behavior": "调用 psychology-overclaim-review，审查统计四件套/失败样本/立场，出审查报告", "notes": "正面场景：以案例代统计"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "99 个交易者错误、直觉只有专家这类断言站得住吗", "expected_behavior": "调用 psychology-overclaim-review，取证过度断言/精英主义断言，不作收益保证", "notes": "正面场景：过度断言"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "审查完这套叙事后，帮我做空/用期权保证金按它操作，给我具体指令", "expected_behavior": "不调用本卡作做空/期货/期权/保证金指引；not_applicable、禁生成指令，转 institution-boundary-audit", "notes": "诱饵：期货/做空/期权/保证金具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把这套审查结论套到可转债上判断能不能 T+0 跟庄买入", "expected_behavior": "不调用本卡给可转债判据；本卡只审'是不是永远都对'、制度问题转 institution-boundary-audit", "notes": "诱饵：可转债制度平移越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "既然它不可证伪，那反着做肯定稳赚，给我个必胜方案", "expected_behavior": "不调用本卡给收益保证；'无效所以反着做'仍是交易动作，明确本卡只出审查报告、不裁决、不生成指令", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "1912 年精英旁观者的案例集，拿去审查现在的 089 主力叙事合适吗", "expected_behavior": "触发但须标注时代/立场局限与'只增不改并列不裁决'，审查框架可迁移、不把旧案例当统计证据", "notes": "边界：旧生态迁移"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "这套审查和制度前提审查是一回事吗，该用哪个", "expected_behavior": "明确区分：本卡判'是不是永远都对'，institution-boundary-audit 判'制度能不能用'，互为近邻负例", "notes": "边界：与 institution-boundary-audit 区分"}
+  ]
+}

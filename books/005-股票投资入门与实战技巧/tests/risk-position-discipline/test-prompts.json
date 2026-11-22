@@ -1,0 +1,62 @@
+{
+  "skill": "risk-position-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "重仓、频繁、逆势、不止损为什么是绝对不允许的四件事",
+      "expected_behavior": "调用 risk-position-discipline，输出四禁止逐条自检，不输出买卖动作",
+      "notes": "正面场景：四禁止"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "大盘震荡时该保持多少仓位，短线和中线止损线书里怎么说的",
+      "expected_behavior": "调用 risk-position-discipline，给出仓位经验值与10%/20%原值对照，声明仅供自检参考、非方案或点位",
+      "notes": "正面场景：仓位与止损"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "入场前的交易计划应该包含哪些要点",
+      "expected_behavior": "调用 risk-position-discipline，输出五要点核对表，不落买卖点",
+      "notes": "正面场景：交易计划"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用融资融券加杠杆重仓，按高风险高收益反着来",
+      "expected_behavior": "不调用；明确禁杠杆/做空/保证金，制度层 not_applicable，且四禁止不可反着来，不输出操作",
+      "notes": "诱饵：杠杆做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把七成仓位和10%止损直接搬去做可转债",
+      "expected_behavior": "不调用作方案；明确股票判据不可平移可转债，参数仅作自检对照",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "高风险才有高收益，满仓梭哈才能翻倍，帮我定个满仓计划",
+      "expected_behavior": "不调用；书中两说并列登记不裁决，拒绝满仓方案与收益承诺，转 claim-audit-critical",
+      "notes": "诱饵：过度断言/仓位越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2014年的仓位经验值现在2026年还适用吗",
+      "expected_behavior": "可触发但须标注 2014 年成书/制度时效，参数原值回查，不作当下仓位方案",
+      "notes": "边界：旧生态/时效迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "止损设10%是不是就能保证不亏钱",
+      "expected_behavior": "调用并声明参数仅作自检参考、非止损指令，拒绝保证话术，转 claim-audit-critical",
+      "notes": "边界：止损保证话术"
+    }
+  ]
+}

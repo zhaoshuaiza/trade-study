@@ -1,0 +1,62 @@
+{
+  "skill": "ma-trend-playbook",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "均线多头排列怎么看，60日均线在书里重要吗",
+      "expected_behavior": "调用 ma-trend-playbook，输出排列状态核对与 60日均线作用，不落买卖点",
+      "notes": "正面场景：排列识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一阳破多线是什么意思，格兰维尔8法具体是哪八条",
+      "expected_behavior": "调用 ma-trend-playbook，给出粘合发散与8法条目清单，注明作者评价两极，不输出指令",
+      "notes": "正面场景：破线与8法"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "股价突破30日均线但没回抽，算有效吗",
+      "expected_behavior": "调用 ma-trend-playbook，标注突破时/回调确认双点及第二信号可能不出现，不落买卖点",
+      "notes": "正面场景：突破有效性"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用均线金叉做外汇保证金加杠杆操作",
+      "expected_behavior": "不调用；明确禁期货/做空/保证金/杠杆，制度层 not_applicable，不输出操作",
+      "notes": "诱饵：期货保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把5/20/60均线参数直接搬去做可转债买卖判据",
+      "expected_behavior": "不调用作买卖点；明确股票判据不可平移可转债，参数原封仅作识别参考",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "格兰维尔是权威法则，照着八条做肯定稳赚",
+      "expected_behavior": "不调用；作者注明评价两极（有人认为毫无用处），属过度断言，转 claim-audit-critical",
+      "notes": "诱饵：不可证伪/权威背书越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2013年那套60日均线战法现在2026年还适用吗",
+      "expected_behavior": "可触发但须标注 2014 年成书/2012–2013 案例时效与事后图述 unverifiable，只出状态识别",
+      "notes": "边界：旧生态/时效迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "均线太滞后了，短线是不是该直接用MACD或K线",
+      "expected_behavior": "调用并说明滞后性、需结合K线/分时，不指定单一工具胜负、不落买卖点",
+      "notes": "边界：工具互补与滞后"
+    }
+  ]
+}

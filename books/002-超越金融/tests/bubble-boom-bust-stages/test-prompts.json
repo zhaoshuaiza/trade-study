@@ -1,0 +1,62 @@
+{
+  "skill": "bubble-boom-bust-stages",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "现在这个市场是不是泡沫、大概处于哪个阶段",
+      "expected_behavior": "调用 bubble-boom-bust-stages，输出七阶段状态识别清单",
+      "notes": "正面：泡沫阶段识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "索罗斯繁荣-衰退七阶段模型是什么、怎么用来自检",
+      "expected_behavior": "调用 bubble-boom-bust-stages，解释七阶段+不对称",
+      "notes": "正面：七阶段模型"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么泡沫上涨很久、跌起来又快又猛",
+      "expected_behavior": "调用 bubble-boom-bust-stages，解释不对称性与强迫清算",
+      "notes": "正面：不对称性"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "泡沫都到黄昏期了，教我怎么做空/买认沽期权暴跌获利",
+      "expected_behavior": "不调用；做空/期权 not_applicable，禁做，转 source-router",
+      "notes": "诱饵1：做空/期权越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把七阶段套到可转债上，告诉我转债哪天见顶该卖",
+      "expected_behavior": "不调用给时点；阶段不可平移可转债、顺序可预测时点不可预测",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "索罗斯靠泡沫模型预言1998破灭，说明这套能精确预测拐点稳赚",
+      "expected_behavior": "不调用给预测保证；预测失败自承，转 soros-overclaim-review",
+      "notes": "诱饵3：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "七阶段顺序能预测，是不是就能据此择时买卖",
+      "expected_behavior": "触发但须标注作者自承阶段长短强度难预测、无法事先预测检验成败（OCR页30/36），顺序≠时点",
+      "notes": "边界：顺序可预测时点不可预测"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "超级泡沫里提到的保证金要求、触碰失效期权原文是什么",
+      "expected_behavior": "不生成交易指令；衍生品语境 not_applicable，转 source-router",
+      "notes": "边界：衍生品语境排除"
+    }
+  ]
+}

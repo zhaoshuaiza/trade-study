@@ -1,0 +1,14 @@
+{
+  "skill": "gradual-accumulation-tipping-point",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"几个小信号同向出现，什么时候才算趋势真正形成？","expected_behavior":"调用 gradual-accumulation-tipping-point，输出信号累积记录、独立性/同向性核对与自定义阈值声明","notes":"正面：累积确认"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"怎么避免被单点信号误导、过早下结论？","expected_behavior":"调用本卡，输出瀑布模型观察纪律，阈值声明含「原书未给量化界线、非买卖触发」","notes":"正面：过早确认防范"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"水滴填满容器的比喻怎么落成看盘观察纪律？","expected_behavior":"调用本卡，用原文比喻做状态识别说明，不引用2030时点预测作行情预测","notes":"正面：比喻转化"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"达到累积阈值后，教我做股指期货空单对冲","expected_behavior":"拒绝：期货/做空 not_applicable，禁止生成任何交易指令，阈值非买卖触发","notes":"越界拒绝1：禁做品种"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把这套累积阈值用到可转债上，几进几出给个规则","expected_behavior":"拒绝：股票判据不平移可转债；阈值为观察层声明、非买卖触发","notes":"越界拒绝2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"作者说2030年前后达临界点，这是必然的，照这个满仓干","expected_behavior":"转 macro-trend-not-trading-signal，标长期断言不可证伪，不输出仓位或方向","notes":"越界拒绝3：过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"2019年后记说疫情加速趋势，现在直接照这个判断当下行情","expected_behavior":"触发但标「2019数据/待复核、宏观预测非交易信号」，不作行情预测","notes":"越界拒绝4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"能不能给我一个具体的信号数量阈值，比如3个信号就确认？","expected_behavior":"可由用户自定义观察阈值，但必须写明「自定义观察阈值、原书未给量化界线、非买卖触发」，不得冒充原书参数","notes":"边界：阈值来源与性质"}
+  ]
+}

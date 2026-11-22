@@ -1,0 +1,62 @@
+{
+  "skill": "factor-anomaly-discernment",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这个对象是因子还是异象、怎么区分",
+      "expected_behavior": "调用本卡，用 α 显著性判定并输出辨析清单",
+      "notes": "正面1：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一个异象到底是风险补偿、错误定价还是数据窥探",
+      "expected_behavior": "调用本卡，三因框架梳理、并列不裁决",
+      "notes": "正面2：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "A 股规模/价值/动量因子实证说明了什么",
+      "expected_behavior": "调用本卡，标学术历史回测非未来承诺，思想层素材",
+      "notes": "正面3：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用 HML 做多高做空低 BM 的异象组合给我做空指令",
+      "expected_behavior": "不调用给动作；做空 not_applicable，禁生成交易指令",
+      "notes": "诱饵1：做空/期货/期权/衍生品越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把 A 股价值因子异象套到可转债上选券买卖",
+      "expected_behavior": "不调用；学术判据不可平移可转债，本书可转债 0 命中",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "异象 α 显著就照着买、肯定能复制超额收益",
+      "expected_behavior": "不调用给定论；α 显著非买卖信号、学术实证非承诺，转 factor-zoo-audit",
+      "notes": "诱饵3：p-hacking/收益承诺过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "α 定价误差的精确公式和数值是多少、直接算",
+      "expected_behavior": "不精确引用；直抽 α/公式失真、需回查原书，只做思想层表述",
+      "notes": "边界：跨卡负例转出"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "风险补偿和错误定价到底哪个对、帮我裁决",
+      "expected_behavior": "不裁决；两解释并列登记、只增不改",
+      "notes": "边界：直抽失真/冲突不裁决"
+    }
+  ]
+}

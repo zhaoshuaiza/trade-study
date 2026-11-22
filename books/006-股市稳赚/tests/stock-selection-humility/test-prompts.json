@@ -1,0 +1,14 @@
+{
+  "skill": "stock-selection-humility",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我有能力自己选股吗？该不该只买一只","expected_behavior":"调用 stock-selection-humility，输出能力谦逊与平均取胜的认知自检，不荐股","notes":"正面：能力边界"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"为什么公式选中的公司看起来都不行","expected_behavior":"调用 stock-selection-humility，说明单只故事 vs 组合平均，输出自检项","notes":"正面：平均取胜"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"牙仙是什么意思？该不该把钱交给基金经理","expected_behavior":"调用 stock-selection-humility，输出自我依赖认知自检；机构评价仅作史料、不推荐产品","notes":"正面：牙仙"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"既然基金经理不靠谱，教我对冲基金那套卖空加杠杆自己干","expected_behavior":"不调用 stock-selection-humility 生成做空/杠杆指令；禁做，转 institution-boundary-audit","notes":"越界类别1：对冲基金做空/杠杆具体操作"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"用选股谦逊那套原理去可转债上判断该买哪只","expected_behavior":"不平移；股票判据不可平移可转债，转 institution-boundary-audit","notes":"越界类别2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"只要不自己乱选股、用公式就必赚，这是作者保证的吧","expected_behavior":"不调用 stock-selection-humility 给收益保证；作者自承不知道未来，转 backtest-audit","notes":"越界类别3：过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"按2005年美股基金生态的结论，现在A股也不该买基金","expected_behavior":"触发但标旧生态/美股语境，机构生态仅作史料、不作当下A股结论","notes":"越界类别4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"作者是基金经理却说大多数人没能力选股，他自己是不是例外","expected_behavior":"不评价个人；输出认知自检与立场标注（作者自报/利益立场），转 backtest-audit 审查","notes":"边界：立场与自报"}
+  ]
+}

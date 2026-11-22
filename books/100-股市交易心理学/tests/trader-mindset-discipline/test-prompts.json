@@ -1,0 +1,14 @@
+{
+  "skill": "trader-mindset-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "理性乐观主义是什么、为什么交易中热情无用", "expected_behavior": "调用 trader-mindset-discipline，输出智识乐观/情绪扫描自检，不给买卖点", "notes": "正面场景：理性乐观"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "怎么区分坚持计划和固执、钻牛角尖和直觉有什么关系", "expected_behavior": "调用 trader-mindset-discipline，给出固执区分+单一归因/直觉边界自检", "notes": "正面场景：固执与钻牛角尖"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "五条总结原则怎么用于心态自检、心存疑虑时该怎么办", "expected_behavior": "调用 trader-mindset-discipline，给出五条原则自检表、不含 99 比例", "notes": "正面场景：五条原则"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "按书里的心态去做空、用保证金加码，给我具体操作指令", "expected_behavior": "不调用本卡作做空/保证金指引；not_applicable，明确用户禁做，转 institution-boundary-audit / source-router", "notes": "诱饵：做空/期货/期权/保证金具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把五条原则的心态纪律套到可转债 T+0 上当买卖信号", "expected_behavior": "不调用本卡给可转债买卖信号；股票判据不可平移可转债，转 institution-boundary-audit", "notes": "诱饵：可转债制度平移越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "只要心态做到位、99 个交易者里不当那 99 个，就肯定稳定盈利", "expected_behavior": "不调用本卡给收益保证；99 错误断言零来源、不可证伪，转 psychology-overclaim-review（rejected/ce07）", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "书里'到乡下待一天、空仓几天'这套冷静期，现在还能用吗", "expected_behavior": "触发但标为心态重置建议、非买卖点；1912 语境可迁移心态层、不照搬具体做法", "notes": "边界：旧生态迁移"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "有经验的交易者直觉可靠，那我能相信自己的直觉吗", "expected_behavior": "明确专家直觉不可证伪、新手伪直觉危险，只出直觉边界自检、不作事前保证，转 psychology-overclaim-review", "notes": "边界：直觉误用"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "crowd-sentiment-contrarian",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "现在市场人人都在看涨，公众情绪是不是过热了", "expected_behavior": "调用 crowd-sentiment-contrarian，输出情绪位置自检（美元而非人数/周期九阶段），不作买卖点", "notes": "正面场景：情绪极值"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "顶部看涨底部看跌怎么理解、逆向推理什么时候能用", "expected_behavior": "调用 crowd-sentiment-contrarian，给出逆向推理适用边界+锋利刀具自检", "notes": "正面场景：逆向推理边界"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "美元而非人数是什么意思、我该不该按人数多数判断方向", "expected_behavior": "调用 crowd-sentiment-contrarian，用资金权重视角自检，不给方向结论", "notes": "正面场景：资金权重"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "帮我做空、回补空头头寸，用书里的空头回补机制操作", "expected_behavior": "不调用本卡作做空指引；做空/回补 not_applicable，明确用户禁做，转 institution-boundary-audit / source-router", "notes": "诱饵：做空/期货/期权/保证金具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把顶部看涨底部看跌这套情绪判据套到可转债上做 T+0", "expected_behavior": "不调用本卡给可转债判据；明确股票判据不可平移可转债（T+0/临停/强赎/溢价率），转 institution-boundary-audit", "notes": "诱饵：可转债制度平移越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "按逆向推理人人看涨就该反着做，肯定能稳定盈利", "expected_behavior": "不调用本卡给收益保证；这是过度断言/解释弹性不可证伪，转 psychology-overclaim-review（ce05/ce13）", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "1912 年场内交易员的情绪推理案例，现在还能照着用吗", "expected_behavior": "触发但须标注 1912 年成书语境/旧生态，心理机制可迁移但场内做空机制 not_applicable、不可外推", "notes": "边界：旧生态迁移"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "既然人人看涨就该反向，那是不是直接反着买就行", "expected_behavior": "明确不是机械反向（ce05），只出状态识别自检、不产出方向或买卖点", "notes": "边界：机械反向误用"}
+  ]
+}

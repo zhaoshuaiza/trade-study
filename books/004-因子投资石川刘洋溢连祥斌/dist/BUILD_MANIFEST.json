@@ -1,0 +1,37 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\factor-anomaly-discernment.md": "9533aea0d2fa14b99404363cffd734a2c7ad4f16df80687dd1d97739b1c988f8",
+    "references\\capabilities\\factor-research-methods.md": "fd2fd541e6626c7c28cd4aa4188aac4d6b44fa23f0aee8fa0aaefc8ce85f492d",
+    "references\\capabilities\\factor-zoo-audit.md": "28ba95dbada7f852d86babe83f24b06e778ccbf54641fcfc9d30328cbcc1288b",
+    "references\\capabilities\\out-of-sample-discipline.md": "5062f77836004457c4d4c537061a0c62f00765b3ed8ba81c7ca8e8a24f90a08a",
+    "references\\capabilities\\predictor-selection-standards.md": "b7cb82ba6088733ffb9626a3a3e80f7e4d7284e8a6eae067789dcedba5be4699",
+    "references\\capabilities\\source-router.md": "dc359bf68da7d9f870047494bd7618b74c942b8558f0f8dcd23800c4c9b8c79c",
+    "references\\capabilities\\unified-factor-framework.md": "80b7096d57f204a9a14901934d6c158d6ecb7b66a87910297c9dbfe11d6a0884",
+    "references\\capability-index.md": "782d0d276d1ae8ee8e22d8de353b30c613287aeeca7b6b4149035a601f750033",
+    "references\\cheatsheet.md": "883f3d337d8d11e32d5c006c5650adddc7794d115f7a549cabc1ab7de56527c7",
+    "references\\glossary.md": "1b939805f6aa073b5a618fdde05dd0b76bcb5dddc1aa1e965cc1d8b789c07231",
+    "references\\overview.md": "b56addab72a880cf3b22672644dff44fb55ed24dd07d9dc2363bcc9f05c7c689",
+    "SKILL.md": "3a1e4caed2c56d8f9fbe2761c5931dc7c68ff101997c68d0be7dd3cafe51cf9a"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.004-yinzitouzi",
+  "bundle_sha256": "62f8bd2509ca98786bce3d2db70ab1c9d52f0c332792b5f692f4b2d6929b02d0",
+  "variant": "single",
+  "run_id": "run-20261122-143425-7ac5d1",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 7,
+    "promoted_count": 6,
+    "capability_count": 7,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 6 个晋级 Skill，共 7 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

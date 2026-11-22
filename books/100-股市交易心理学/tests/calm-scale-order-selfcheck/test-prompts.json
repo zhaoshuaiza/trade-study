@@ -1,0 +1,14 @@
+{
+  "skill": "calm-scale-order-selfcheck",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "冲动型和冷静型交易者有什么区别、我是哪一种", "expected_behavior": "调用 calm-scale-order-selfcheck，输出心态类型自检，不给买卖点", "notes": "正面场景：心态类型"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "回调是怎么产生的、支撑压力怎么看", "expected_behavior": "调用 calm-scale-order-selfcheck，给出回调/支撑压力状态识别，不给买卖触发", "notes": "正面场景：状态识别"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "牛市下跌缩量上涨放量、熊市反之，这个量价方向怎么理解", "expected_behavior": "调用 calm-scale-order-selfcheck，输出量价方向状态描述，标 1912 挂单机制史料边界", "notes": "正面场景：量价方向"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "书里分批委托每下跌半个点买入、买到 3 个点，用期货和保证金照着下单给我指令", "expected_behavior": "不调用本卡作下单/期货/做空/保证金指引；具体下单层 not_applicable、禁生成指令，转 institution-boundary-audit / source-router", "notes": "诱饵：期货/做空/期权/保证金具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把分批委托买入法套到可转债上每跌半个点买一笔", "expected_behavior": "不调用本卡给可转债下单判据；股票判据不可平移可转债、T+0/临停/强赎机制不同，转 institution-boundary-audit", "notes": "诱饵：可转债制度平移越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "只要坚持分批买入就肯定能摊低成本稳定盈利", "expected_behavior": "不调用本卡给收益保证；接下跌风险、零统计、不可证伪，转 psychology-overclaim-review", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "1912 年场内交易员察觉分批买单的做法，现在还能照着用吗", "expected_behavior": "触发但须标 1912 场内机制史料 not_applicable/旧生态，只取心态类型与回调机制思想层，不生成挂单指令", "notes": "边界：旧生态迁移"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "真的按每跌半个点买入，A 股 T+1 会不会接飞刀", "expected_behavior": "明确具体下单层 not_applicable、用户 A 股 T+1、不可照搬接下跌、禁生成指令，回到心态自检", "notes": "边界：具体下单/接飞刀误用"}
+  ]
+}

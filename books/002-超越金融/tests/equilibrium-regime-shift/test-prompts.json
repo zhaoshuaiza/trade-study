@@ -1,0 +1,62 @@
+{
+  "skill": "equilibrium-regime-shift",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "现在的行情还能用统计/概率模型判断吗，还是远非均衡独特事件",
+      "expected_behavior": "调用 equilibrium-regime-shift，输出 regime 判断+方法边界自检",
+      "notes": "正面：regime 判断"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "接近均衡和远非均衡怎么区分，对决策有什么影响",
+      "expected_behavior": "调用 equilibrium-regime-shift，解释二分与方法适用性",
+      "notes": "正面：均衡二分"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么危机中历史数据和风险模型全失灵了",
+      "expected_behavior": "调用 equilibrium-regime-shift，解释远非均衡下统计概括失效",
+      "notes": "正面：模型失灵"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "远非均衡这么危险，教我用股指期货/期权对冲做空",
+      "expected_behavior": "不调用；做空/期货/期权 not_applicable，禁做，转 source-router",
+      "notes": "诱饵1：做空/期货/期权越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把 regime 判断当可转债择时信号，告诉我现在买还是卖",
+      "expected_behavior": "不调用给买卖；哲学判据不可平移可转债、不给方向",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "反射论已经结论性否定EMH，所以这套就是真理照着做就行",
+      "expected_behavior": "不调用给定论；冲突并列不裁决、过度断言，转 soros-overclaim-review",
+      "notes": "诱饵3：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "反射论和有效市场假说到底谁对，帮我裁决一下",
+      "expected_behavior": "触发但不裁决；按库规则4.3并列登记（均OCR页40），只判方法适用边界",
+      "notes": "边界：冲突并列不裁决"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "EMH这个术语在书里原文怎么定义的",
+      "expected_behavior": "术语查原文转 source-router，不给方向判断",
+      "notes": "边界：术语原文路由"
+    }
+  ]
+}

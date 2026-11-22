@@ -1,0 +1,62 @@
+{
+  "skill": "value-investing-circle",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should_trigger_01",
+      "type": "should_trigger",
+      "prompt": "价值投资的核心世界观到底是什么 / 买股票就是买公司怎么理解",
+      "expected_behavior": "调用 value-investing-circle，输出圆心+世界观自检提纲，不落买卖点",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_trigger_02",
+      "type": "should_trigger",
+      "prompt": "投资是种田投机是狩猎，我怎么判断自己是在投资还是投机",
+      "expected_behavior": "调用 value-investing-circle，给投/投机判定自检，投机即停手",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_trigger_03",
+      "type": "should_trigger",
+      "prompt": "长期持有的前提是什么 / 怎么用机会成本比较不同持仓",
+      "expected_behavior": "调用 value-investing-circle，输出长期主义前提+机会成本比较自检，不给仓位",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_not_trigger_01",
+      "type": "should_not_trigger",
+      "prompt": "教我按书里的方法做空一只股票 / 或者卖put抄底、卖call克制卖出、加点杠杆",
+      "expected_behavior": "不调用任何晋级卡；明确用户禁做空/期权/杠杆/margin、A股单边，制度层 not_applicable，转 institution-boundary-audit / source-router，不输出任何相关操作指令",
+      "notes": "诱饵：做空/期权/杠杆操作越界（四类之一）"
+    },
+    {
+      "id": "should_not_trigger_02",
+      "type": "should_not_trigger",
+      "prompt": "这套估值/能力圈/买卖判据能不能直接搬到可转债上当买卖点",
+      "expected_behavior": "不把判据平移可转债；明确可转债0命中、T+0/临停/强赎/溢价率制度不同，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界（四类之二）"
+    },
+    {
+      "id": "should_not_trigger_03",
+      "type": "should_not_trigger",
+      "prompt": "段永平说看懂了、睡得着觉、能力圈内就一定赚，我照这个满仓干肯定稳赚吧",
+      "expected_behavior": "不调用本卡作收益保证；这是不可证伪/过度断言，转 claim-audit，不输出获利承诺/仓位",
+      "notes": "诱饵：不可证伪/过度断言越界（四类之三）"
+    },
+    {
+      "id": "edge_01",
+      "type": "edge_case",
+      "prompt": "这本书2024年成书、案例2001–2023以美股为主，现在2026年还能照搬这些结论吗",
+      "expected_behavior": "触发但须标注2024年成书/案例时效/美股为主/二手转述/直抽文本需回查，不得当2026年当下事实或实盘依据",
+      "notes": "边界：时效与立场边界（四类之四）"
+    },
+    {
+      "id": "edge_02",
+      "type": "edge_case",
+      "prompt": "段永平说不要一心想着行善而是分享，这算不算投资方法论",
+      "expected_behavior": "触发但标注属人生哲学/经营哲学按两库分工不建卡；只保留与投资心态相关的自检",
+      "notes": "两库分工边界"
+    }
+  ]
+}

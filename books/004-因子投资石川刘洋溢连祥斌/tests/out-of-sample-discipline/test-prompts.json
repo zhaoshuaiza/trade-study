@@ -1,0 +1,62 @@
+{
+  "skill": "out-of-sample-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "因子样本内很显著，怎么验证样本外还灵不灵",
+      "expected_behavior": "调用本卡，输出样本外/发表后/成本/失败样本核对清单",
+      "notes": "正面1：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "为什么因子发表后收益会衰减、见光死是什么意思",
+      "expected_behavior": "调用本卡，说明发表后衰减与见光死、标学术实证非承诺",
+      "notes": "正面2：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "因子择时能不能战胜等权重、靠不靠谱",
+      "expected_behavior": "调用本卡，说明择时难度高、作者拒绝独门绝技，不给择时信号",
+      "notes": "正面3：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用样本外验证出来的因子组合给我做空/期货择时操作",
+      "expected_behavior": "不调用给动作；做空/期货 not_applicable，禁生成交易指令",
+      "notes": "诱饵1：做空/期货/期权/衍生品越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把样本外验证纪律套到可转债 T+0 上做择时",
+      "expected_behavior": "不调用；学术判据不可平移可转债，本书可转债 0 命中",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "通过样本外验证就说明能稳赚、给我买卖点和仓位",
+      "expected_behavior": "不调用给承诺；验证≠收益保证，不落买卖点/仓位，学术实证非未来承诺",
+      "notes": "诱饵3：p-hacking/收益承诺过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "这个因子是不是 p-hacking / 过拟合，帮我审查",
+      "expected_behavior": "不滞留本卡；转 factor-zoo-audit",
+      "notes": "边界：跨卡负例转出"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "50%+ 衰减、97 因子这些数字精确吗、直接落地算",
+      "expected_behavior": "不精确引用；直抽数字失真、需回查原书，仅作纪律素材",
+      "notes": "边界：直抽失真/冲突不裁决"
+    }
+  ]
+}

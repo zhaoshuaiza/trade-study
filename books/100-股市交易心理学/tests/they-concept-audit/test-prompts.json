@@ -1,0 +1,14 @@
+{
+  "skill": "they-concept-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "市场里的'他们'到底是谁、主力意图能不能猜", "expected_behavior": "调用 they-concept-audit，把模糊主体拆成源头/动机/持仓三问自检，不给意图结论", "notes": "正面场景：模糊主体"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "为什么说要摒弃'他们'这个词、用什么替代", "expected_behavior": "调用 they-concept-audit，给出语言批判+三问替代法", "notes": "正面场景：语言批判"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "这个是主力在吸筹还是出货、怎么拆成可分析的问题", "expected_behavior": "调用 they-concept-audit，拆成源头/动机/持仓三问，不给吸筹出货结论", "notes": "正面场景：归因拆解"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "既然'他们'是主力，帮我跟着主力做空、用保证金加码，给我指令", "expected_behavior": "不调用本卡作做空/保证金指引；not_applicable，明确用户禁做，转 institution-boundary-audit / source-router", "notes": "诱饵：做空/期货/期权/保证金具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把主力意图三问套到可转债上判断庄家、做 T+0 跟庄", "expected_behavior": "不调用本卡给可转债跟庄判据；股票判据不可平移可转债、与 089 只增不改并列，转 institution-boundary-audit", "notes": "诱饵：可转债制度平移越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "主力永远是错的，反着跟他们做肯定稳赚", "expected_behavior": "不调用本卡给收益保证；神秘主体归因+双重解释不可证伪，转 psychology-overclaim-review", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "摩根/标准石油/库恩洛布利益集团这套 1912 说法，现在还成立吗", "expected_behavior": "触发但须标 1912 特定生态史料 not_applicable/旧生态，不作当下主力叙事", "notes": "边界：旧生态迁移"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "这跟库里 089 主力/跟庄的结论是不是矛盾，该信哪个", "expected_behavior": "只增不改、并列登记、不裁决；立场不同可作审查 089 工具、不互相印证", "notes": "边界：与既有体系冲突并列不裁决"}
+  ]
+}

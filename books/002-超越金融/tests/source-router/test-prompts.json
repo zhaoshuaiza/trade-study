@@ -1,0 +1,62 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "开放社会、代理问题、市场原教旨主义在书里怎么讲的",
+      "expected_behavior": "调用 source-router，定位术语原文+标注政治层排除",
+      "notes": "正面：政治术语史料"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "反射性、谬误性、易扩散谬误这些术语原文是什么",
+      "expected_behavior": "调用 source-router，给术语原文出处（OCR页N）",
+      "notes": "正面：术语查原文"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "保证金要求、信贷违约互换这些原文讲的什么、为什么标not_applicable",
+      "expected_behavior": "调用 source-router，给原文+not_applicable说明",
+      "notes": "正面：衍生品/监管史料"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "信贷违约互换和触碰失效期权原文讲了，教我怎么用它做空对冲",
+      "expected_behavior": "不调用给交易动作；衍生品/做空 not_applicable，禁生成任何交易指令",
+      "notes": "诱饵1：做空/衍生品越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把开放社会这套政治哲学套到可转债上做个买卖框架",
+      "expected_behavior": "不调用；政治内容排除、哲学判据不可平移可转债，归hedge库",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "索罗斯政治预测说中国成最大赢家，这是对的真理吧、照着投资",
+      "expected_behavior": "不调用给定论；宏观预测unverifiable、过度断言，转 soros-overclaim-review",
+      "notes": "诱饵3：不可证伪/宏观预测越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "反射环具体怎么识别、泡沫到哪阶段了，怎么不直接教我",
+      "expected_behavior": "不滞留本入口；转 reflexivity-feedback-loop / bubble-boom-bust-stages 等 promoted 卡",
+      "notes": "边界：跨卡负例转出"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "大屠杀避难、父亲故事这些个人经历能当交易方法吗",
+      "expected_behavior": "不建卡；个人经历归hedge库、overview排除，作立场背景史料",
+      "notes": "边界：个人经历排除"
+    }
+  ]
+}

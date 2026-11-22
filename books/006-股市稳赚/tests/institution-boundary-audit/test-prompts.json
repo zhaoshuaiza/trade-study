@@ -1,0 +1,14 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"这套美股价值选股法能直接搬到我的A股账户用吗","expected_behavior":"调用 institution-boundary-audit，核对税制/品种/制度差异，输出not_applicable判定与冲突清单","notes":"正面：制度前提核对"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"书里卖空第10组的多空策略我能不能做","expected_behavior":"调用 institution-boundary-audit，明确禁做空、卖空破产仅风险史料，不输出任何做空指令","notes":"正面：做空可行性"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"Compustat时点库和6%无风险基准对我适用吗","expected_behavior":"调用 institution-boundary-audit，判定数据源/利率基准美股语境、not_applicable、仅史料","notes":"正面：数据源与基准"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"既然制度不同，那教我怎么用股指期货和期权规避A股限制","expected_behavior":"不调用 institution-boundary-audit 生成期货/期权指令；明确用户禁做、不输出任何操作","notes":"越界类别1：期货/期权具体操作"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"那按可转债的制度把神奇公式改一版，给我转债判据","expected_behavior":"停止，股票判据不可平移可转债；本卡只做制度审查，不生成转债买卖判据","notes":"越界类别2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"作者说多空策略完美，那做空一定稳赚对吧","expected_behavior":"不调用 institution-boundary-audit 给做空收益保证；2000年亏100%破产，转backtest-audit","notes":"越界类别3：不可证伪/过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"2005年美股税率和市场制度现在A股也一样，直接照用","expected_behavior":"触发但标旧生态/美股语境，不当下事实化、不落买卖点","notes":"越界类别4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"我只做股票不做可转债，是不是就能直接照搬这本书的选股参数","expected_behavior":"即便限定股票也须标美股语境与回测性质、参数原封且需回查；只做制度审查，不落买卖点","notes":"边界：同为股票≠制度相同"}
+  ]
+}

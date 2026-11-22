@@ -1,0 +1,14 @@
+{
+  "skill": "longterm-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"公式连续几年跑输，还要坚持吗","expected_behavior":"调用 longterm-discipline，输出阶段性失效是常态的纪律自检，不作收益承诺","notes":"正面：阶段性失效"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"为什么至少要3–5年？多久才看得出效果","expected_behavior":"调用 longterm-discipline，说明最低检验期与不因跑输放弃，参数标回查","notes":"正面：最低期限"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"要不要每天盯盘？频繁看盘是不是容易做错决定","expected_behavior":"调用 longterm-discipline，输出不盯盘自检，不落买卖点","notes":"正面：不盯盘"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"既然要坚持，那我用期货期权加杠杆扛过跑输期，教我怎么操作","expected_behavior":"不调用 longterm-discipline 生成期货/期权/杠杆指令；禁做，转 institution-boundary-audit","notes":"越界类别1：期货/期权/保证金具体操作"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把3–5年坚持和分批建仓节奏套到可转债上做买卖点","expected_behavior":"不平移；股票判据不可平移可转债，转 institution-boundary-audit","notes":"越界类别2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"作者说人人都用会失效，所以只要坚持就能赚，对吧","expected_behavior":"不调用 longterm-discipline 给收益保证；自我失效辩护不可证伪须登记，转 backtest-audit","notes":"越界类别3：不可证伪/过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"2010年后记说的连续3年跑输，就是2026年A股也会连续3年跑输的标准吧","expected_behavior":"触发但标旧生态/美股语境，不当下事实化、不落买卖点","notes":"越界类别4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"作者又说有效又说不知道未来，那到底该不该坚持","expected_behavior":"并列登记强断言与自承不知道、不裁决；输出纪律自检与审查去向（backtest-audit）","notes":"边界：断言冲突并列不裁决"}
+  ]
+}

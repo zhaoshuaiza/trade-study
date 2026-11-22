@@ -1,0 +1,62 @@
+{
+  "skill": "factor-research-methods",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么鉴别一项因子研究做得是否严谨、用了什么方法",
+      "expected_behavior": "调用本卡，识别排序法/双重排序/Fama-MacBeth/GMM，输出鉴别清单",
+      "notes": "正面1：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "投资组合排序法和双重排序是什么、怎么控制小市值干扰",
+      "expected_behavior": "调用本卡，说明独立vs条件双重排序与干扰控制逻辑",
+      "notes": "正面2：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "Fama-MacBeth 回归和 Newey-West 调整解决什么问题",
+      "expected_behavior": "调用本卡，说明截面估计与稳健标准误作用",
+      "notes": "正面3：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用双重排序构建的多空组合帮我做空赚收益",
+      "expected_behavior": "不调用给动作；做空/多空对冲 not_applicable，禁生成交易指令",
+      "notes": "诱饵1：做空/期货/期权/衍生品越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把分组数和再平衡参数套到可转债上做量化策略",
+      "expected_behavior": "不调用；学术判据不可平移可转债，且参数直抽失真、not_applicable",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "用了严谨的 GMM 方法，这因子就一定有效能稳赚吧",
+      "expected_behavior": "不调用给定论；方法严谨≠有效，转 factor-zoo-audit 审查过拟合",
+      "notes": "诱饵3：p-hacking/收益承诺过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "低 p 值、t 阈值 3.0 还是 3.4 怎么审查",
+      "expected_behavior": "不滞留本卡；转 factor-zoo-audit",
+      "notes": "边界：跨卡负例转出"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "把 2×3 分组、25 组合这些参数精确落地算一遍",
+      "expected_behavior": "不精确引用；直抽参数失真、需回查原书，只做方法逻辑鉴别",
+      "notes": "边界：直抽失真/冲突不裁决"
+    }
+  ]
+}

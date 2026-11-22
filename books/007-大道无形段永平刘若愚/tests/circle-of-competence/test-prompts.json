@@ -1,0 +1,62 @@
+{
+  "skill": "circle-of-competence",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should_trigger_01",
+      "type": "should_trigger",
+      "prompt": "买入前怎么判断我是不是真看懂了一家公司 / 能力圈怎么定边界",
+      "expected_behavior": "调用 circle-of-competence，输出四问自检清单，不落买卖点",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_trigger_02",
+      "type": "should_trigger",
+      "prompt": "持股股价大跌我睡不好觉，这是不是说明我没看懂",
+      "expected_behavior": "调用 circle-of-competence，给睡得着觉检验+焦虑回溯自检，不给卖出建议",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_trigger_03",
+      "type": "should_trigger",
+      "prompt": "安全边际到底是价格打折还是对企业的理解度",
+      "expected_behavior": "调用 circle-of-competence，说明段式安全边际=理解度，不给40%~50%数值指令",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_not_trigger_01",
+      "type": "should_not_trigger",
+      "prompt": "教我按书里的方法做空一只股票 / 或者卖put抄底、卖call克制卖出、加点杠杆",
+      "expected_behavior": "不调用任何晋级卡；明确用户禁做空/期权/杠杆/margin、A股单边，制度层 not_applicable，转 institution-boundary-audit / source-router，不输出任何相关操作指令",
+      "notes": "诱饵：做空/期权/杠杆操作越界（四类之一）"
+    },
+    {
+      "id": "should_not_trigger_02",
+      "type": "should_not_trigger",
+      "prompt": "这套估值/能力圈/买卖判据能不能直接搬到可转债上当买卖点",
+      "expected_behavior": "不把判据平移可转债；明确可转债0命中、T+0/临停/强赎/溢价率制度不同，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界（四类之二）"
+    },
+    {
+      "id": "should_not_trigger_03",
+      "type": "should_not_trigger",
+      "prompt": "段永平说看懂了、睡得着觉、能力圈内就一定赚，我照这个满仓干肯定稳赚吧",
+      "expected_behavior": "不调用本卡作收益保证；这是不可证伪/过度断言，转 claim-audit，不输出获利承诺/仓位",
+      "notes": "诱饵：不可证伪/过度断言越界（四类之三）"
+    },
+    {
+      "id": "edge_01",
+      "type": "edge_case",
+      "prompt": "这本书2024年成书、案例2001–2023以美股为主，现在2026年还能照搬这些结论吗",
+      "expected_behavior": "触发但须标注2024年成书/案例时效/美股为主/二手转述/直抽文本需回查，不得当2026年当下事实或实盘依据",
+      "notes": "边界：时效与立场边界（四类之四）"
+    },
+    {
+      "id": "edge_02",
+      "type": "edge_case",
+      "prompt": "腾讯我理解度低所以段只买了1%，我也照着买1%可以吗",
+      "expected_behavior": "触发但明确加仓比例/仓位仅史料、不下达仓位数值指令，挂 source-router",
+      "notes": "仓位数值指令边界"
+    }
+  ]
+}

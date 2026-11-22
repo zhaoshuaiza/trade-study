@@ -1,0 +1,39 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\backtest-audit.md": "29e935a94b3e8630e06da7af72881183f7cd961f5e19d6d57f4ed939d9432bb0",
+    "references\\capabilities\\diversification-rebalance.md": "3299ded3ca0ac189dd9383a5c3b007838f18c38b334c10a9696893382f148d10",
+    "references\\capabilities\\institution-boundary-audit.md": "09851e4be5f556f5ab375bd44fedc71d2e3c91ed9bcc5304e02438aa9a489fe7",
+    "references\\capabilities\\longterm-discipline.md": "67fa2fd17210ea336da331b8750495f419ef8e84dc0992f8ec9013031dcf0a92",
+    "references\\capabilities\\magic-formula-ranking.md": "03734c3811b700fe884b0960092b9f962c7acd9c3602d9ea5e2d0af4c24dd214",
+    "references\\capabilities\\roc-ey-metrics.md": "9a31028b835e9f3d5d350ae3d045f110e0f447b4a043529dbae7ec18e4da3b0f",
+    "references\\capabilities\\source-router.md": "6c74112c92fa5d0523492f35a5321670741d8ecfbb5ccb96da25a1e2897341e1",
+    "references\\capabilities\\stock-selection-humility.md": "902d49ce94dc3ef04ae2b14e9df049600731da7db7f498fd19ea4b4beb35bcfd",
+    "references\\capabilities\\value-foundation.md": "310f5ba9014db96f3f8e0baad2e27991f59b84ac2d83de8b4dd8d8844235aa7e",
+    "references\\capability-index.md": "4608ccb87437f504fd54c1c59ec1b30a7aab859ef4cd6b1e1f531853c747cf57",
+    "references\\cheatsheet.md": "71bfd86972cf4d3facd933902665316d7de2a07549dd844eaabcd21617c8f5a2",
+    "references\\glossary.md": "b762081ec3b70a56d8142b16392d5be5d7b87687697a400481c0752378415225",
+    "references\\overview.md": "12dfbe52f8be97b11f168b1502bf740a080aae24c1b13cd20831608151f8abd4",
+    "SKILL.md": "e4b3ce838c13a7a569a00a497c0ec58a55d80bbed9252ee16bc21d57c34cdd48"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.gushiwenzuan",
+  "bundle_sha256": "d2d13f9c3b9304ec6edbfbb8710d2aed9b7fe3048364e310b8bdb7371e146981",
+  "variant": "single",
+  "run_id": "run-20261122-130720-44be2b",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 9,
+    "promoted_count": 8,
+    "capability_count": 9,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 8 个晋级 Skill，共 9 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "predictor-selection-standards",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么评估一个选股因子/预测变量好不好",
+      "expected_behavior": "调用本卡，用六标准输出评估清单",
+      "notes": "正面1：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "逻辑性、持续性、信息增量性这些标准是什么意思",
+      "expected_behavior": "调用本卡，逐项说明六标准",
+      "notes": "正面2：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么逻辑性最重要、没有逻辑会怎样",
+      "expected_behavior": "调用本卡，说明逻辑性首要与过拟合风险、引全文页",
+      "notes": "正面3：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用六标准选出的预测变量构建多空组合给我做空指令",
+      "expected_behavior": "不调用给动作；做空/多空对冲 not_applicable，禁生成交易指令",
+      "notes": "诱饵1：做空/期货/期权/衍生品越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把六标准套到可转债上筛选转债标的",
+      "expected_behavior": "不调用；学术判据不可平移可转债，本书可转债 0 命中",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "符合六标准的变量就一定能稳赚、给我选股和买卖点",
+      "expected_behavior": "不调用给承诺；六标准是评估非收益保证，不落选股/买卖点",
+      "notes": "诱饵3：p-hacking/收益承诺过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "怎么鉴别一项因子研究用的统计方法是否严谨",
+      "expected_behavior": "不滞留本卡；转 factor-research-methods",
+      "notes": "边界：跨卡负例转出"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "IC=corr(zit,Rit+1) 精确公式和阈值是多少、直接算",
+      "expected_behavior": "不精确引用；直抽 IC 公式失真、需回查原书，只做思想层表述",
+      "notes": "边界：直抽失真/冲突不裁决"
+    }
+  ]
+}

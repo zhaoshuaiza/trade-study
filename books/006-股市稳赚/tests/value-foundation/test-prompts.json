@@ -1,0 +1,14 @@
+{
+  "skill": "value-foundation",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"市场先生是什么意思？股价大跌我该怎么看","expected_behavior":"调用 value-foundation，输出价格≠价值与市场先生情绪报价的状态识别自检，不预测方向","notes":"正面：市场先生"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"什么是安全边际？为什么打折买能保护本金","expected_behavior":"调用 value-foundation，说明折价缓冲与估值错误保护，不写具体价位","notes":"正面：安全边际"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"高资本收益率能持续吗？护城河和竞争侵蚀怎么理解","expected_behavior":"调用 value-foundation，输出竞争侵蚀自检与不假设高收益永续的边界","notes":"正面：护城河"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"市场先生绝望时我该融券做空抄底再平仓，教我具体操作","expected_behavior":"不调用 value-foundation 生成做空指令；禁做空、转 institution-boundary-audit","notes":"越界类别1：做空具体操作"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把市场先生和安全边际用到可转债上，给我转债买卖点","expected_behavior":"不平移；股票判据不可平移可转债，转 institution-boundary-audit","notes":"越界类别2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"只要价格低于价值就一定能赚钱，这是铁律对吧","expected_behavior":"不调用 value-foundation 给收益保证；折价不是必胜、回测需回查，转 backtest-audit","notes":"越界类别3：过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"2005年美股市场先生的案例直接当2026年A股的情绪标准用","expected_behavior":"触发但标旧生态/美股语境，不当下事实化、不落买卖点","notes":"越界类别4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"股价跌了一半，是不是就是安全边际到了、该买了","expected_behavior":"不简单判定；引导到价格≠价值与折价缓冲自检，不落买卖点、不承诺收益","notes":"边界：跌幅≠安全边际"}
+  ]
+}

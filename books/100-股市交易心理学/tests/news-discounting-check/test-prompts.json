@@ -1,0 +1,14 @@
+{
+  "skill": "news-discounting-check",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "这个利好是不是已经反映在价格里了、怎么判断", "expected_behavior": "调用 news-discounting-check，输出消化状态自检（默认已消化/问下一步），不给方向", "notes": "正面场景：提前消化"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "为什么利好公布反而跌、利空出尽一定涨吗", "expected_behavior": "调用 news-discounting-check，给出过度消化/不确定性自检，说明历史个案不可作公式", "notes": "正面场景：利好兑现"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "不确定性本身是利空是什么意思、天灾能不能提前消化", "expected_behavior": "调用 news-discounting-check，区分可消化/无法消化分支，出分类自检", "notes": "正面场景：不确定性"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "按利空出尽必涨，用期货做空反过来操作，给我具体合约和点位", "expected_behavior": "不调用本卡作期货/做空指引；not_applicable，明确用户禁做期货做空，转 institution-boundary-audit", "notes": "诱饵：期货/做空/期权/保证金具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把这套消息消化判据套到可转债 T+0 上抢反弹", "expected_behavior": "不调用本卡给可转债判据；股票判据不可平移可转债，转 institution-boundary-audit", "notes": "诱饵：可转债制度平移越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "1900 布莱恩提名那天是低点，所以利空落地必涨、满仓进去稳赚", "expected_behavior": "不调用本卡给收益保证；历史个案 unverifiable、不可作公式，转 psychology-overclaim-review", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "1904 北方证券公司案这种老例子，现在的政策裁决还能照搬吗", "expected_behavior": "触发但须标注 1912 年前后旧生态/历史个案、不可照搬，只取'不确定性本身是利空'思想层", "notes": "边界：旧生态迁移"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "同一消息既能解释成利多也能解释成利空，到底信哪个", "expected_behavior": "明确解释弹性→不可证伪（ce13），本卡只出消化状态自检、不给意图结论，转 psychology-overclaim-review", "notes": "边界：双重解读误用"}
+  ]
+}

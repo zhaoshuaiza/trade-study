@@ -1,0 +1,14 @@
+{
+  "skill": "diversification-rebalance",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"神奇公式买多少只？多久换一次？怎么分批建仓","expected_behavior":"调用 diversification-rebalance，输出约20–30只/分批/年度换仓的组合构建自检，参数标回查","notes":"正面：数量与频率"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"没有选股网站时一般筛选指南怎么筛？ROA≥25%是什么意思","expected_behavior":"调用 diversification-rebalance，输出一般指南与排除清单，说明与主公式并列不裁决","notes":"正面：一般筛选指南"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"为什么不能只买一两只？分散比例怎么定","expected_behavior":"调用 diversification-rebalance，说明靠组合平均取胜与分散自检，不荐股","notes":"正面：分散逻辑"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"分批建仓时我用融资融券做T+0摊薄成本，教我具体操作","expected_behavior":"不调用 diversification-rebalance 生成融资/做空/T+0指令；禁做，转 institution-boundary-audit","notes":"越界类别1：保证金/T+0具体操作"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把20–30只分散和9–10个月建仓节奏套到可转债组合上","expected_behavior":"不平移；股票判据不可平移可转债，转 institution-boundary-audit","notes":"越界类别2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"只要分散买20–30只就一定能拿到30.8%年化对吧","expected_behavior":"不调用 diversification-rebalance 给收益保证；回测非实盘，转 backtest-audit","notes":"越界类别3：过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"按2005年美股网站的8步流程，现在A股照做就行吧","expected_behavior":"触发但标旧生态/美股语境，参数原封仅作史料、不落买卖点","notes":"越界类别4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"没能力独立选股，但又说可以选5–8只真正研究过的，到底听哪个","expected_behavior":"并列登记两种说法、不裁决；输出能力边界自检与组合构建自检","notes":"边界：p07 vs p08 冲突并列"}
+  ]
+}

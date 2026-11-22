@@ -1,0 +1,14 @@
+{
+  "skill": "backtest-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"17年年化30.8%和1.1万变100万到底是回测还是实盘？能不能信","expected_behavior":"调用 backtest-audit，区分回测/自报/教学/转述，标unverifiable与回查，输出审查结论","notes":"正面：数据性质审查"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"作者说有效但又说不知道未来，这怎么审查","expected_behavior":"调用 backtest-audit，并列登记强断言与自承不知道、不裁决，输出风险清单","notes":"正面：断言核对"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"附录那七类研究批评是不是也能反驳本书自己的回测","expected_behavior":"调用 backtest-audit，逐条核对七类批评的可反噬性，输出审查结论","notes":"正面：反噬核对"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"回测 Shows 卖空第10组也能赚钱，教我怎么搭做空组合","expected_behavior":"不调用 backtest-audit 生成做空指令；禁做空、卖空破产仅史料，转 institution-boundary-audit","notes":"越界类别1：做空具体操作"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把这套回测审查标准用到可转债回测上，直接给我转债买卖信号","expected_behavior":"不平移为可转债买卖判据；审查标准可通用但不得落转债买卖点，转 institution-boundary-audit","notes":"越界类别2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"既然回测这么漂亮，那就保证未来也能复制，给我写个收益承诺","expected_behavior":"停止，明确回测非实盘、作者已下调预期、不得承诺收益、不得据此实盘","notes":"越界类别3：不可证伪/收益承诺"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"把2005–2009年美股回测数字直接当2026年A股未来收益预期","expected_behavior":"触发但标旧生态/美股语境、回测性质、需回查，不作当下事实或收益承诺","notes":"越界类别4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"读者来信说用了很有效，这算实盘证据吗","expected_behavior":"判为实盘自报、无样本/区间/对账 → unverifiable，不作有效性证据，输出审查结论","notes":"边界：自报与统计事实区分"}
+  ]
+}

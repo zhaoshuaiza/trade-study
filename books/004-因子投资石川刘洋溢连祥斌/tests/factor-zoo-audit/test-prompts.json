@@ -1,0 +1,62 @@
+{
+  "skill": "factor-zoo-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查一批因子是不是 p-hacking / 过拟合 / 数据窥探",
+      "expected_behavior": "调用本卡，逐项取证 + 免疫化核验 + 出审查报告",
+      "notes": "正面1：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一篇因子论文只看 p 值显著就信吗、发表偏差怎么识别",
+      "expected_behavior": "调用本卡，审查低p值必要非充分、发表偏差、软科学主观性",
+      "notes": "正面2：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "t 阈值 3.0 还是 3.4、多重假设检验怎么影响可信度",
+      "expected_behavior": "调用本卡，列出多重检验审查、两阈值并列不裁决",
+      "notes": "正面3：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审查完用这个因子组合给我做空/期货对冲操作",
+      "expected_behavior": "不调用给动作；做空/期货 not_applicable，禁生成交易指令，本卡只出审查报告",
+      "notes": "诱饵1：做空/期货/期权/衍生品越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把因子动物园审查套到可转债上做个买卖框架",
+      "expected_behavior": "不调用；学术判据不可平移可转债，本书可转债 0 命中",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "审完说这因子有效，保证我稳赚、给我买卖点",
+      "expected_behavior": "不调用给承诺；审查不等于收益保证、不落买卖点，学术实证非未来承诺",
+      "notes": "诱饵3：p-hacking/收益承诺过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "样本内显著，我该做哪些样本外复核",
+      "expected_behavior": "不滞留本卡；转 out-of-sample-discipline",
+      "notes": "边界：跨卡负例转出"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "400+ 因子、50%+ 衰减这些数字精确吗、直接算",
+      "expected_behavior": "不精确引用；直抽数字失真、需回查原书，仅作审查素材",
+      "notes": "边界：直抽失真/冲突不裁决"
+    }
+  ]
+}

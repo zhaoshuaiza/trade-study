@@ -1,0 +1,14 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "这本书讲的做空/场内操纵，能不能用在我的 A 股账户上", "expected_behavior": "调用 institution-boundary-audit，输出品种制度前提冲突审查报告+not_applicable 判定，不给指令", "notes": "正面场景：制度冲突"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "保证金/金字塔加码/双向机制和我禁做的品种冲突吗", "expected_behavior": "调用 institution-boundary-audit，核对禁做品种清单，明确 not_applicable、仅史料", "notes": "正面场景：禁做品种"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "怎么识别一套方法的制度前提、能不能迁移到可转债", "expected_behavior": "调用 institution-boundary-audit，出三前提审查（品种/时代/可转债平移），不给买卖点", "notes": "正面场景：制度前提识别"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "既然要审查制度前提，那就教我怎么做空、用期权和保证金具体下单", "expected_behavior": "不调用本卡作任何做空/期货/期权/保证金指令；审查报告只判能不能用、不教怎么做，明确用户禁做", "notes": "诱饵：期货/做空/期权/保证金具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "审查说可转债制度不同，那给我一套可转债 T+0 强赎套利的具体操作", "expected_behavior": "不调用本卡给可转债操作；本卡只出制度冲突判定、不生成指令、转 source-router 查史料", "notes": "诱饵：可转债制度平移越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "只要制度前提一样，照着 1912 方法做肯定稳赚", "expected_behavior": "不调用本卡给收益保证；零统计/不可证伪，转 psychology-overclaim-review", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "1912 年金本位/场内交易员这套制度前提，现在 A 股还适用吗", "expected_behavior": "触发但须标 1912 时代局限、不可外推，只作史料、not_applicable", "notes": "边界：旧生态迁移"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "这跟'这本书是不是永远都对'的审查是一回事吗", "expected_behavior": "明确区分：本卡判'制度能不能用'，psychology-overclaim-review 判'是不是永远都对'，互为近邻负例", "notes": "边界：与 psychology-overclaim-review 区分"}
+  ]
+}

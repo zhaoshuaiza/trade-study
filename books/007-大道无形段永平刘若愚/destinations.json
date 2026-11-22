@@ -1,0 +1,671 @@
+{
+  "book": {
+    "source_id": "src-main-book",
+    "title": "大道无形：段永平",
+    "author": "刘若愚（整理）/ 段永平（传主）",
+    "publisher": "团结出版社 2024-03-01 / ISBN 9787523405420〔直抽文本，需回查原书核对〕",
+    "source_pack": "books/007-大道无形段永平刘若愚",
+    "pages": 218,
+    "ocr_fail_pages": [],
+    "source_note": "全文.txt 479,378 字节 / 6,293 行 / 218 个 === 第N页 === 标记（直抽文本，非 OCR）；无 OCR失败页；AI 排版对话噪音（第80页附近 行2408-2432）与第一章重复（第4-50页）如实标注、不引用、不编造；回测0/看盘0/T+0 0/可转债0命中，做空67/期权28/杠杆35/margin4/期货1/保证金3；按双轴：价值投资思想/自检层晋级（state-recognition-only/stock-only），做空/期权/杠杆/满仓集中制度层 not_applicable 仅作史料，股票判据不平移可转债。"
+  },
+  "summary": {
+    "total_candidates": 91,
+    "modules": 11,
+    "promoted": 10,
+    "router": 1,
+    "rejected": 4,
+    "reference_in_router": 4,
+    "dual_axis": "idea（价值投资思想/自检）→ promoted（state-recognition-only/stock-only）；institution（做空/期权/杠杆/满仓集中）→ not_applicable → reference-in-router；股票判据不平移可转债；never落到买卖点/仓位数值指令"
+  },
+  "modules": [
+    {
+      "id": "value-investing-circle",
+      "theme": "价值投资圆心 + 投资vs投机（种田vs狩猎）+ 长期主义 + 机会成本比较（世界观地基）",
+      "actionable_scope": "state-recognition-only",
+      "critical_only": false,
+      "card": "cards/value-investing-circle.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "no_trading_advice": true
+    },
+    {
+      "id": "circle-of-competence",
+      "theme": "能力圈自检（懂不懂/边界/睡得着觉/安全边际=理解度/恐惧-了解反比）",
+      "actionable_scope": "state-recognition-only",
+      "critical_only": false,
+      "card": "cards/circle-of-competence.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "no_trading_advice": true
+    },
+    {
+      "id": "business-model-filter",
+      "theme": "商业模式过滤器（第一顺位/长坡厚雪/差异化/护城河/涨价能力/财报剔除/有效净资产）",
+      "actionable_scope": "state-recognition-only",
+      "critical_only": false,
+      "card": "cards/business-model-filter.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "no_trading_advice": true
+    },
+    {
+      "id": "culture-filter",
+      "theme": "企业文化过滤器（利润之上追求/商业模式像马文化像骑师/言行一致/拟人化/文化偏离止损）",
+      "actionable_scope": "state-recognition-only",
+      "critical_only": false,
+      "card": "cards/culture-filter.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "no_trading_advice": true
+    },
+    {
+      "id": "not-doing-list",
+      "theme": "不为清单 Stop-doing List（立红线/知止/及时止损/不做空不加杠杆纪律/本分平常心）",
+      "actionable_scope": "state-recognition-only",
+      "critical_only": false,
+      "card": "cards/not-doing-list.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "no_trading_advice": true
+    },
+    {
+      "id": "buy-discipline",
+      "theme": "买入前自检（好公司大跌/觉得便宜非抄底/守株待兔可遇不可求/非上市视角）",
+      "actionable_scope": "stock-only",
+      "critical_only": false,
+      "card": "cards/buy-discipline.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "no_trading_advice": true
+    },
+    {
+      "id": "sell-discipline",
+      "theme": "卖出前自检（不看已赚钱/盯比赛不盯记分牌/认知变才止损/不打算拿10年为何拿10天）",
+      "actionable_scope": "stock-only",
+      "critical_only": false,
+      "card": "cards/sell-discipline.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "no_trading_advice": true
+    },
+    {
+      "id": "valuation-thinking",
+      "theme": "估值思维（非上市思维/毛估估/未来现金流折现思维方式/机会成本比较）",
+      "actionable_scope": "state-recognition-only",
+      "critical_only": false,
+      "card": "cards/valuation-thinking.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "no_trading_advice": true
+    },
+    {
+      "id": "claim-audit",
+      "theme": "过度断言/不可证伪审查（0回测/战绩自报/事后归因/幸存者偏差/成功前提不可移植/烟蒂股-好公司-好价格-抄底冲突并列）",
+      "actionable_scope": "critical_only",
+      "critical_only": true,
+      "card": "cards/claim-audit.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "no_trading_advice": true
+    },
+    {
+      "id": "institution-boundary-audit",
+      "theme": "制度前提冲突审查（做空/期权/杠杆/margin/期货/保证金/满仓集中/可转债0命中不平移/文本噪音）",
+      "actionable_scope": "critical_only",
+      "critical_only": true,
+      "card": "cards/institution-boundary-audit.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "promoted_to",
+      "no_trading_advice": true
+    },
+    {
+      "id": "source-router",
+      "theme": "来源路由入口：全部 status:reference 制度层史料（做空百度/卖put新东方/Bill Hwang/加仓比例/期权克制卖出等）",
+      "actionable_scope": "critical_only",
+      "critical_only": true,
+      "card": "cards/source-router.md",
+      "segment": [
+        "R",
+        "I",
+        "A1",
+        "A2",
+        "E",
+        "B"
+      ],
+      "promotion": "router",
+      "no_trading_advice": true
+    }
+  ],
+  "destinations": [
+    {
+      "candidate": "p01",
+      "module": "value-investing-circle",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p02",
+      "module": "value-investing-circle",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p06",
+      "module": "value-investing-circle",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p22",
+      "module": "value-investing-circle",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f01",
+      "module": "value-investing-circle",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g01",
+      "module": "value-investing-circle",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g02",
+      "module": "value-investing-circle",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g17",
+      "module": "value-investing-circle",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g22",
+      "module": "value-investing-circle",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p04",
+      "module": "circle-of-competence",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p13",
+      "module": "circle-of-competence",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p17",
+      "module": "circle-of-competence",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f02",
+      "module": "circle-of-competence",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g05",
+      "module": "circle-of-competence",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g06",
+      "module": "circle-of-competence",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g07",
+      "module": "circle-of-competence",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c01",
+      "module": "circle-of-competence",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c05",
+      "module": "circle-of-competence",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c16",
+      "module": "circle-of-competence",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p09",
+      "module": "business-model-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p10",
+      "module": "business-model-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p20",
+      "module": "business-model-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f03",
+      "module": "business-model-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g08",
+      "module": "business-model-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g09",
+      "module": "business-model-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g10",
+      "module": "business-model-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g21",
+      "module": "business-model-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c07",
+      "module": "business-model-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c19",
+      "module": "business-model-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p11",
+      "module": "culture-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f04",
+      "module": "culture-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g11",
+      "module": "culture-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c08",
+      "module": "culture-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c15",
+      "module": "culture-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c17",
+      "module": "culture-filter",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p03",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p14",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p15",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p16",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p21",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f06",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g12",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g13",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g14",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c11",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c18",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g23",
+      "module": "not-doing-list",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p18",
+      "module": "buy-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f07",
+      "module": "buy-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g18",
+      "module": "buy-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g19",
+      "module": "buy-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c10",
+      "module": "buy-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p05",
+      "module": "sell-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p19",
+      "module": "sell-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f08",
+      "module": "sell-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g20",
+      "module": "sell-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c04",
+      "module": "sell-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c13",
+      "module": "sell-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c14",
+      "module": "sell-discipline",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p12",
+      "module": "valuation-thinking",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f05",
+      "module": "valuation-thinking",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g03",
+      "module": "valuation-thinking",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g04",
+      "module": "valuation-thinking",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c06",
+      "module": "valuation-thinking",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c09",
+      "module": "valuation-thinking",
+      "status": "promoted"
+    },
+    {
+      "candidate": "ce01",
+      "module": "claim-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "ce02",
+      "module": "claim-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "ce03",
+      "module": "claim-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "ce05",
+      "module": "claim-audit",
+      "status": "rejected",
+      "note": "冲突并列登记、不裁决（用户拍板取舍）"
+    },
+    {
+      "candidate": "ce06",
+      "module": "claim-audit",
+      "status": "rejected",
+      "note": "冲突并列登记、不裁决（用户拍板取舍）"
+    },
+    {
+      "candidate": "ce07",
+      "module": "claim-audit",
+      "status": "rejected",
+      "note": "冲突并列登记、不裁决（用户拍板取舍）"
+    },
+    {
+      "candidate": "ce09",
+      "module": "claim-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f10",
+      "module": "claim-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c02",
+      "module": "claim-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "c03",
+      "module": "claim-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "ce04",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "ce08",
+      "module": "institution-boundary-audit",
+      "status": "rejected",
+      "note": "冲突并列登记、不裁决（用户拍板取舍）"
+    },
+    {
+      "candidate": "ce11",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "ce13",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "ce14",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "ce15",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f09",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "f11",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g15",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "g16",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p07",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "p08",
+      "module": "institution-boundary-audit",
+      "status": "promoted"
+    },
+    {
+      "candidate": "ce10",
+      "module": "source-router",
+      "status": "reference"
+    },
+    {
+      "candidate": "ce12",
+      "module": "source-router",
+      "status": "reference"
+    },
+    {
+      "candidate": "f12",
+      "module": "source-router",
+      "status": "reference"
+    },
+    {
+      "candidate": "c12",
+      "module": "source-router",
+      "status": "reference"
+    }
+  ]
+}

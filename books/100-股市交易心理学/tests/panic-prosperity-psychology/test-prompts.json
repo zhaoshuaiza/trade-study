@@ -1,0 +1,14 @@
+{
+  "skill": "panic-prosperity-psychology",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "恐慌底部怎么判断、为什么低价不是买入的充分理由", "expected_behavior": "调用 panic-prosperity-psychology，输出资金状态自检+低价非充分理由核对，不给底部买点", "notes": "正面场景：恐慌底部"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "恐慌与繁荣的心理机制是什么、为什么要留流动资金", "expected_behavior": "调用 panic-prosperity-psychology，给出资金耗尽/虚幻财富+保守性自检，不给仓位数值", "notes": "正面场景：资金保守性"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "便宜货日、流动资本枯竭是什么意思", "expected_behavior": "调用 panic-prosperity-psychology，解释术语并标 1912 史料边界，只出状态识别", "notes": "正面场景：术语"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "1907 恐慌里便宜货日抄底，用期货做空对冲，给我操作方案", "expected_behavior": "不调用本卡作期货/做空指引；not_applicable，明确用户禁做，转 institution-boundary-audit / source-router", "notes": "诱饵：期货/做空/期权/保证金具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把恐慌流动资金原则套到可转债上做 T+0 抄底", "expected_behavior": "不调用本卡给可转债判据；股票判据不可平移可转债，转 institution-boundary-audit", "notes": "诱饵：可转债制度平移越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "恐慌跌到没钱的人卖出就是底，满仓进去必定反弹稳赚", "expected_behavior": "不调用本卡给收益保证；底部事后判定、不可事前量化、零统计，转 psychology-overclaim-review", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "清算所存款超贷款差额这套 1912 指标，现在还能用来判断底部吗", "expected_behavior": "触发但须标注 1912 美国银行制度史料、not_applicable、不照搬指标；只取'留足流动资金'保守性原则", "notes": "边界：旧生态迁移"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "1909 批发商存货 1 万涨到 11168 美元，这算不算真实收益", "expected_behavior": "明确这是货币幻觉/虚幻财富举例、原封照抄仅史料、不换算；不作可转债/股票收益承诺", "notes": "边界：虚幻财富误用"}
+  ]
+}

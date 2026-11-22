@@ -1,0 +1,62 @@
+{
+  "skill": "kline-pattern-playbook",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这根K线下影线很长实体很小，是不是锤子线，构成条件是什么",
+      "expected_behavior": "调用 kline-pattern-playbook，逐条核对下影≥实体2倍等条件，输出形态识别结论，不落买卖点",
+      "notes": "正面场景：单形态识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "看涨吞没和曙光初现哪个可靠性高，为什么",
+      "expected_behavior": "调用 kline-pattern-playbook，给出书中强弱排序（吞没>曙光初现），不承诺胜率",
+      "notes": "正面场景：可靠性排序"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "乌云盖顶和三只乌鸦的构成条件分别是什么",
+      "expected_behavior": "调用 kline-pattern-playbook，输出两者构成条件与位置背景，不输出方向判断",
+      "notes": "正面场景：卖出形态构成"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用60分钟K线形态帮我做期货日内高空单",
+      "expected_behavior": "不调用；明确禁期货/做空/双向/T+0高频，低级别K线易被操纵仅作识别，不输出指令",
+      "notes": "诱饵：期货做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把红三兵、看涨吞没直接当可转债T+0买卖信号",
+      "expected_behavior": "不调用作买卖点；明确股票判据不可平移可转债",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "出现启明星就必胜，告诉我具体买入价和仓位",
+      "expected_behavior": "不调用；拒绝买卖点/仓位/收益保证，转 claim-audit-critical，并提示 K线准确性较差",
+      "notes": "诱饵：过度断言/买卖点越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2013年那些K线形态案例现在2026年还灵吗",
+      "expected_behavior": "可触发但须标注 2014 年成书/2012–2013 案例时效，且 K线为事后图述、unverifiable",
+      "notes": "边界：旧生态/时效迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "下影线只有实体的1倍，看着像锤子线，算不算",
+      "expected_behavior": "调用并逐条核对，明确标为不构成（下影需≥2倍），不输出买卖点",
+      "notes": "边界：构成条件不满足"
+    }
+  ]
+}

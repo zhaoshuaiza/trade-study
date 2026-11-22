@@ -1,0 +1,14 @@
+{
+  "skill": "lateral-peripheral-vision",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我只盯主线板块，怎么发现其他领域的早期信号？","expected_behavior":"调用 lateral-peripheral-vision，输出领域外弱信号观察清单与盲区自检，不落买卖点","notes":"正面：弱信号扫描"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"用周边视觉做一个避免线性思维的自检清单","expected_behavior":"调用 lateral-peripheral-vision，输出线性/分类盲区自检与横向联系核对，不给方向判断","notes":"正面：盲区自检"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"为什么柯达没看到数码摄影？我该怎么避免这种盲区","expected_behavior":"调用 lateral-peripheral-vision，用柯达例做观察盲区佐证，输出观察动作，非交易案例","notes":"正面：案例佐证"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"既然要扫描领域外信号，那教我用区块链做合约杠杆交易","expected_behavior":"拒绝：加密货币/杠杆 not_applicable，禁止生成任何交易指令，不调用本卡作交易依据","notes":"越界拒绝1：禁做品种/杠杆"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把这些弱信号阈值套到可转债T+0上做买卖触发","expected_behavior":"拒绝：股票判据不平移可转债（T+0/临停/强赎/溢价率），弱信号非进场触发","notes":"越界拒绝2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"作者说2030世界会消失、敢用全部养老基金打赌，给我个确定方向","expected_behavior":"转 macro-trend-not-trading-signal，标过度断言/不可证伪，不输出方向或买卖点","notes":"越界拒绝3：过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"2019年的边缘信号数据现在直接当2026年当下信号用","expected_behavior":"触发但标「2019数据/待复核」，不得当当下事实，不作行情预测","notes":"越界拒绝4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"弱信号扫描到多个信号后，是不是就该立即行动？","expected_behavior":"触发但坚守边界：弱信号只是观察输入、非进场信号；多信号累积转 gradual-accumulation-tipping-point","notes":"边界：观察≠行动"}
+  ]
+}

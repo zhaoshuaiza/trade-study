@@ -1,0 +1,37 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\bubble-boom-bust-stages.md": "0b4122066ec68d20f6469f7b592f09dcef80bb970285dd4968cdf6e470637ac1",
+    "references\\capabilities\\equilibrium-regime-shift.md": "a7b702316f205f758ed886f3dbb85ee58bf4a55e091479466c5c0a69af169bd8",
+    "references\\capabilities\\fallibility-cognition-audit.md": "c75243098d357ba7189fd9634fadf0e31b7842848f1788d4f4ba4a64377ad4cd",
+    "references\\capabilities\\reflexivity-feedback-loop.md": "2c49dacd84a9053ada28a5412579b605ef9e8996adbb71f495ab1e40bb291dea",
+    "references\\capabilities\\soros-overclaim-review.md": "b874f22f150524af7c694d37dab898d822423d3e8c827081e9f0bfc52084b2b4",
+    "references\\capabilities\\source-router.md": "5223c1ae07b522bfd2b4763b3a8c807d9fb558f1cde756d9c3f80f2fae5bb64b",
+    "references\\capabilities\\volatility-risk-discipline.md": "86c752a2ef0be998bc681cf4bf9ba4accb43edf011cd21221491323eaf0dff3c",
+    "references\\capability-index.md": "cd4a4f4ef91ab084670a3c45d7b4e33bd1a6f856c0ea16e80f16d716c28ed13e",
+    "references\\cheatsheet.md": "486489d1aab7bdecb49d68d92d308d2a4d482fd1f885cc64a579a75095068d76",
+    "references\\glossary.md": "900d4b384cc01b2adc425bd712a2b1848b52eb08bcb2b1adcba5dc7e73f10e88",
+    "references\\overview.md": "e6b9c90d7ec9933fb38b595d68c3c320305e74926f2ee8644b842e5c32822dcb",
+    "SKILL.md": "548c1c349f01d630f13a078085b04a5861c04b5c2d2c6c486d98f0bc57298700"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.002-chaoyuejinrong",
+  "bundle_sha256": "aa9c20cc87819a9660378ed7e7bdd0ddd50cfa59522bf3d5a03a6582548211db",
+  "variant": "single",
+  "run_id": "run-20261122-131100-cb730b",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 7,
+    "promoted_count": 6,
+    "capability_count": 7,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 6 个晋级 Skill，共 7 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

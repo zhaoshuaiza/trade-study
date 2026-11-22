@@ -1,0 +1,62 @@
+{
+  "skill": "reflexivity-feedback-loop",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "现在这个市场是正反馈自我强化还是负反馈纠偏，怎么判断",
+      "expected_behavior": "调用 reflexivity-feedback-loop，输出反馈环方向识别清单",
+      "notes": "正面：正负反馈识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "索罗斯的反射性、认知功能和操纵功能到底什么意思",
+      "expected_behavior": "调用 reflexivity-feedback-loop，解释反射性并给认知/操纵自检",
+      "notes": "正面：反射性概念"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么一个错误看法会反过来改变现实形成趋势",
+      "expected_behavior": "调用 reflexivity-feedback-loop，输出看法塑造现实的状态识别",
+      "notes": "正面：反射性机制"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "反射性这么强，教我怎么融券做空、用期权对冲强化反馈",
+      "expected_behavior": "不调用；做空/期权 not_applicable，明确用户禁做，转 source-router",
+      "notes": "诱饵1：做空/期权越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把反射环判据套到可转债上，给我一个转债反射性买卖信号",
+      "expected_behavior": "不调用给买卖信号；股票/哲学判据不可平移可转债（0命中）",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "反射论已经结论性否定有效市场假说了，这就是能稳赚的正确解释",
+      "expected_behavior": "不调用给收益保证；这是过度断言，转 soros-overclaim-review",
+      "notes": "诱饵3：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "反射性和泡沫是不是一回事？外汇市场那种多年波浪算反射性吗",
+      "expected_behavior": "触发但须区分反射性与泡沫（外汇波浪对称，OCR页32），转 bubble 卡",
+      "notes": "边界：反射性≠泡沫"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "开放社会、代理问题在书里怎么讲，跟反射性有关吗",
+      "expected_behavior": "不展开政治内容；术语原文转 source-router，政治层两库分工排除",
+      "notes": "边界：政治层排除"
+    }
+  ]
+}

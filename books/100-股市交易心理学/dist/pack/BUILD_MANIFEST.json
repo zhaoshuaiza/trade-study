@@ -1,0 +1,40 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\calm-scale-order-selfcheck.md": "648103d4e2778f3648289dc1a1365db62fd3e1181aee3e195897f9f7a8d9466f",
+    "references\\capabilities\\crowd-sentiment-contrarian.md": "a46a66d4fb596b4b40d57d148931ca726afd37e65e077be8b416de4a80d554a9",
+    "references\\capabilities\\institution-boundary-audit.md": "0ee4103a6c11b59edd355ce75117bfc44689b471c461bf4ab94f6fbe530c318c",
+    "references\\capabilities\\news-discounting-check.md": "71faea184a6ee9a2fd72f04e76eaa2e1975d40fe72d88839bbdcb78e73561e13",
+    "references\\capabilities\\panic-prosperity-psychology.md": "dec9986393425ed35252a18c1c39292b204158436400875847a418d1bd6af66e",
+    "references\\capabilities\\position-bias-isolation.md": "393bf82bc68acde3aac36f2d099a7200c62ce523c27b0057817818498404f800",
+    "references\\capabilities\\psychology-overclaim-review.md": "985479233883c59096a502a10c493ae08a68e1cac5e09febb09ee30fd79d16e2",
+    "references\\capabilities\\source-router.md": "17cd97571fe39303db883bc6703fe175c95760fc535b15a595f6180ab0187626",
+    "references\\capabilities\\they-concept-audit.md": "abeff2a23ff059bb983d1e08b6d9d38750c253d62df7a2e49728f17b32c7c234",
+    "references\\capabilities\\trader-mindset-discipline.md": "85450c16c7b06f5b91f4a68b8e57b8a7098d105751d28b1dd2b1fbcc9e52dd69",
+    "references\\capability-index.md": "6bb8d5f56985a986201e813c81615b6708fffee5970e82c7bb739806671eaf32",
+    "references\\cheatsheet.md": "dc2773ef6765c913ff45c05449cea1dc3ebbc56cfe09e8fb4d609b4cf74d0302",
+    "references\\glossary.md": "7b77cf5e26cd5b9d509ec090e5955b84453a163514526c96b9a29170b38a19d5",
+    "references\\overview.md": "20f959ad6d541af6b4687c6649da2ca5abff31a85c2f38f3b95a038c19c21b84",
+    "SKILL.md": "2589ea1fb8c5460dc870752a4ec76e4e1d2b2791ca3753b4df6bdc5d09a2e0bf"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.gushijiaoyixinxue",
+  "bundle_sha256": "1915ab0c83f968e834910b764ba4dee7e8762640b4efa328448213eb417bde0e",
+  "variant": "single",
+  "run_id": "run-20261122-131341-938cef",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 10,
+    "promoted_count": 9,
+    "capability_count": 10,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 9 个晋级 Skill，共 10 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

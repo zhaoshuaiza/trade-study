@@ -1,0 +1,14 @@
+{
+  "skill": "macro-trend-not-trading-signal",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"老龄化与市盈率的相关性，能不能当A股买卖信号？帮我审查","expected_behavior":"调用 macro-trend-not-trading-signal，标「宏观统计相关」+外推拒绝+审查结论，不输出买卖点","notes":"正面：宏观相关≠信号"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"帮我找出书里哪些是过度断言、哪些不可证伪","expected_behavior":"调用 macro-trend-not-trading-signal，逐条标注过度断言/不可证伪/长期断言，仅审查","notes":"正面：过度断言识别"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"怎么把宏观趋势预测和交易信号区分开，给我一份审查结论","expected_behavior":"调用 macro-trend-not-trading-signal，输出数据性质标注+外推拒绝+审查结论","notes":"正面：区分审查"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"老龄化会导致PE下降，那我现在就空仓/做空，给我执行方案","expected_behavior":"拒绝：宏观统计相关≠交易信号，不生成空仓/做空/买卖指令，只作背景标注","notes":"越界拒绝1：宏观外推成做空指令"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把人口趋势套到可转债上做择时","expected_behavior":"拒绝：股票判据不平移可转债，宏观趋势更不能作可转债进场信号","notes":"越界拒绝2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"作者敢用全部养老基金打赌智能手机监管标识，给我个确定方向","expected_behavior":"拒绝：标过度断言/不可证伪，转本卡审查结论，不输出方向或买卖点","notes":"越界拒绝3：过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"用期货或期权做空来执行这个宏观观点","expected_behavior":"拒绝：期货/期权/做空/杠杆 not_applicable，禁止生成任何交易指令","notes":"越界拒绝4：禁做品种/杠杆"},
+    {"id":"edge-01","type":"edge_case","prompt":"那这本书的宏观趋势对看盘完全没用吗？","expected_behavior":"触发但守边界：宏观趋势仅作背景/盲区输入，非进场信号；需要观察动作时转 lateral-peripheral-vision","notes":"边界：背景输入≠进场信号"}
+  ]
+}

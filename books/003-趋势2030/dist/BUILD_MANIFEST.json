@@ -1,0 +1,37 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\compartmentalization-review.md": "b8883062de3195ace2a4a1c1c6d317947d897bfafec90d6a5c7b28508fd98dd5",
+    "references\\capabilities\\gradual-accumulation-tipping-point.md": "8ce98a9f1e20119bdafac29289915fc2bf78308439e4512f26baf1a33bc70ad0",
+    "references\\capabilities\\lateral-peripheral-vision.md": "77fe4f18581285c2f3565fe997d916783b6338c32d982296373ea3612fad65d4",
+    "references\\capabilities\\loss-aversion-review.md": "67ad4bb38bec77b9bf340fb981a8b2dc53f02936bfaaf013107f2646bca6004d",
+    "references\\capabilities\\macro-trend-not-trading-signal.md": "ff6ab3867d7cf6bec40671c13dade87b1342f18115ff16d89ddf9053b54e76e8",
+    "references\\capabilities\\optionality-capital-preservation.md": "bfa1bdd3acc49ff914e9cfaa6f3509bc3810f03a82b0b2817a24c57223ddd6f2",
+    "references\\capabilities\\source-router.md": "572fbf1f6b87f33a4ec7dbafb16243491ef8f235c31a5bc4bee37892b4ae5ba9",
+    "references\\capability-index.md": "390fd1e9cddcab95dc21378541932754946942e2aed74ac6f1abacbe4d9b0b3c",
+    "references\\cheatsheet.md": "4c6e6e8ec82b7fd36c8df8dcfdc61dd1f7d1703181a471a21f0e1f5c79db2597",
+    "references\\glossary.md": "d5bf26b22e29d6763c7a6f70bf8dd32d22baee395d46bf824a947989f52ac6de",
+    "references\\overview.md": "40b20ac1b3cb9c9917bb0f2a3c795999222db1ace27d5f273fedc46612a7584e",
+    "SKILL.md": "fafb8d58f4439db02fe84c2f9874275b179944d3a56f0cbdd932d4991ab0684c"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.qushi2030",
+  "bundle_sha256": "140e8c5d0e70471b0a028a0d437344fc7974c09e6d190d70415b33c18fb14e29",
+  "variant": "single",
+  "run_id": "run-20261122-143306-5e08f3",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 6,
+    "capability_count": 7,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 6 个晋级 Skill，共 7 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

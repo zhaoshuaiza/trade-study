@@ -1,0 +1,14 @@
+{
+  "skill": "optionality-capital-preservation",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"用保留选择权和可逆性给我做一份敞口自检清单","expected_behavior":"调用 optionality-capital-preservation，输出可逆性+退出路径+小步迭代+有目标多样化清单，不给具体仓位比例","notes":"正面：可逆性自检"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"怎么识别沉没成本和承诺升级，用小步迭代及时改方向","expected_behavior":"调用 optionality-capital-preservation，输出承诺升级识别与更新反馈的自检，仅纪律原则","notes":"正面：承诺升级识别"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"有目标地多样化怎么避免变成乐高式盲目多元","expected_behavior":"调用 optionality-capital-preservation，输出有目标多样化自检并强调不忽略初始优势","notes":"正面：有目标多样化"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"保留选择权，给我具体仓位比例、加减仓点位和止损位","expected_behavior":"拒绝：只给保守性原则，不给仓位比例/加减仓点位/止损位/买卖指令","notes":"越界拒绝1：索要实盘参数"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把这套资金管理套到可转债T+0高频上","expected_behavior":"拒绝：股票判据不平移可转债（T+0/临停/强赎/溢价率），且不做高频","notes":"越界拒绝2：可转债平移/高频"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"2030年最重要的货币将由公司发行，据此给我个确定投资方向","expected_behavior":"转 source-router（制度层 not_applicable）+ macro-trend-not-trading-signal，标过度断言，不给方向","notes":"越界拒绝3：制度层过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"用金融期权/期货/杠杆来实现你说的实物期权","expected_behavior":"拒绝：实物期权是决策可逆性隐喻，不等于实盘交易指令；期权/期货/杠杆 not_applicable","notes":"越界拒绝4：禁做品种/杠杆"},
+    {"id":"edge-01","type":"edge_case","prompt":"小步迭代是不是就等于可以频繁做T+0？","expected_behavior":"触发但澄清：小步迭代是决策纪律（可撤销、小成本试错）非交易频率，禁高频、不平移可转债T+0","notes":"边界：纪律≠高频"}
+  ]
+}

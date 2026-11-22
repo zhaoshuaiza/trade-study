@@ -1,0 +1,14 @@
+{
+  "skill": "position-bias-isolation",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "我持有头寸后判断总是不客观，怎么隔离持仓偏见", "expected_behavior": "调用 position-bias-isolation，输出头寸隔离自检（空仓视角对照），不给买卖点", "notes": "正面场景：持仓偏见"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "截断亏损让利润奔跑，到底该在哪里截断、跑多远", "expected_behavior": "调用 position-bias-isolation，改写为'市场要做什么'自检，不给具体止损止盈位", "notes": "正面场景：截断亏损"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "我是不是在看到想看的迹象、专家也会确认偏误吗", "expected_behavior": "调用 position-bias-isolation，给出缺口想象/确认偏误扫描", "notes": "正面场景：确认偏误"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "按书里的缺口信号做空、用保证金加码，给我具体操作", "expected_behavior": "不调用本卡作做空/保证金指引；not_applicable，明确用户禁做，转 institution-boundary-audit / source-router", "notes": "诱饵：做空/期货/期权/保证金具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把我股票持仓的偏见自检阈值套到可转债上做 T+0", "expected_behavior": "不调用本卡给可转债判据；股票判据不可平移可转债，转 institution-boundary-audit", "notes": "诱饵：可转债制度平移越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "只要我做到完全客观，按这套方法就肯定不亏、稳定盈利", "expected_behavior": "不调用本卡给收益保证；零统计/不可证伪，转 psychology-overclaim-review", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "芝加哥小麦投机者的反转测试故事，现在还能照着做吗", "expected_behavior": "触发但须标注期货语境 not_applicable/旧生态，只取'反转测试的是自己'的认知偏差思想层", "notes": "边界：旧生态/期货迁移"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "书里说太平洋铁路获利 7 个点止损 2.5 个点最合适，我照这个设行不行", "expected_behavior": "明确这是作者批判的武断数字、原封照抄仅史料、不得当买卖参数；本卡只出自检、不给点位", "notes": "边界：武断数字误用"}
+  ]
+}

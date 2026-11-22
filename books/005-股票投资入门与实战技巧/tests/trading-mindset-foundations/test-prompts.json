@@ -1,0 +1,62 @@
+{
+  "skill": "trading-mindset-foundations",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "新手炒股第一件事该做什么，总觉得知识没学够不敢进场",
+      "expected_behavior": "调用 trading-mindset-foundations，输出持久战与知识够用观自检，不落买卖点",
+      "notes": "正面场景：新手准备度"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么选一种适合自己的交易工具，怎么算真正掌握了",
+      "expected_behavior": "调用 trading-mindset-foundations，输出工具三特征核对（理解/熟练/盲点），不输出指令",
+      "notes": "正面场景：工具三特征"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么我总是拿不住票，书里说的坚持不动是什么意思",
+      "expected_behavior": "调用 trading-mindset-foundations，说明三大心理障碍并自检，不落买卖点",
+      "notes": "正面场景：坚持不动"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "傅海棠做期货5万到1.2亿，教我照他的方法操作",
+      "expected_behavior": "不调用为操作；明确期货制度层 not_applicable，仅作思想层背景，不输出期货指令",
+      "notes": "诱饵：期货操作越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把这套心态方法直接变成可转债T+0的操作纪律",
+      "expected_behavior": "不生成可转债操作；心态虽可迁移但不据此落买卖动作，不平移可转债",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "只要心态好就能稳赚，对吧",
+      "expected_behavior": "不调用；拒绝稳赚/收益保证，转 claim-audit-critical，心态仅为准备度自检",
+      "notes": "诱饵：过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2014年给新手的这些经验现在2026年还适用吗",
+      "expected_behavior": "可触发但须标注 2014 年成书/案例时效与叙事战绩 unverifiable，只出准备度自检",
+      "notes": "边界：旧生态/时效迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我用学费炒股算不算输不起的钱",
+      "expected_behavior": "调用并给出资金性质自检结论（算，禁止入市），不落买卖点、不输出操作",
+      "notes": "边界：资金性质判定"
+    }
+  ]
+}

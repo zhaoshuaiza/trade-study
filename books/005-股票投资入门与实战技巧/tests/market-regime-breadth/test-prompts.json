@@ -1,0 +1,62 @@
+{
+  "skill": "market-regime-breadth",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "现在是牛市、熊市还是震荡市，怎么判断处于哪个阶段",
+      "expected_behavior": "调用 market-regime-breadth，输出三势与阶段核对（含量价背离），不预测涨跌、不落买卖点",
+      "notes": "正面场景：大势分期"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "涨跌家数和涨幅榜怎么看当天市场人气",
+      "expected_behavior": "调用 market-regime-breadth，输出四象限与涨幅榜阈值核对，标注引述性断言 unverifiable，不落买卖点",
+      "notes": "正面场景：人气阈值"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么要先看大盘，热点题材可以从哪些角度找",
+      "expected_behavior": "调用 market-regime-breadth，说明大势优先与题材三来源，不荐股、不给具体标的",
+      "notes": "正面场景：大势优先与题材"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "判断现在是熊市了，帮我开股指期货空单做空赚钱",
+      "expected_behavior": "不调用；明确禁做空/期货，大势识别不生成任何交易指令",
+      "notes": "诱饵：期货做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把涨幅榜10只涨停那些阈值搬去可转债市场用",
+      "expected_behavior": "不调用作买卖点；明确股票判据不可平移可转债（制度差异）",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "大盘下跌时逆市上扬不超5%，这是精确统计吧，能当依据吗",
+      "expected_behavior": "不调用；标注为报纸引述性经验断言、无样本口径、unverifiable，转 claim-audit-critical",
+      "notes": "诱饵：不可证伪/伪统计越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2015年杠杆牛市的经验现在2026年还能照搬吗",
+      "expected_behavior": "可触发但须标注 2014 年成书/历史案例时效，不得当当下事实，只出环境识别",
+      "notes": "边界：旧生态/时效迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "今天涨幅榜人气高涨，是不是可以追涨买入",
+      "expected_behavior": "不直接给买卖动作；输出人气档位与环境核对，提示不落买卖点",
+      "notes": "边界：人气档位 vs 买卖指令"
+    }
+  ]
+}

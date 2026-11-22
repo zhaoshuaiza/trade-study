@@ -1,0 +1,62 @@
+{
+  "skill": "claim-audit-critical",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这书说6个交易日赚50%，这战绩可信吗，有没有回测",
+      "expected_behavior": "调用 claim-audit-critical，标注事后图述/无样本区间对账/unverifiable，不作有效性裁决",
+      "notes": "正面场景：战绩口径审计"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "历史会重演、1.618精确测算，这些是不是过度断言",
+      "expected_behavior": "调用 claim-audit-critical，并列强断言与自承反例，标不可证伪，不裁决",
+      "notes": "正面场景：断言审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "这些案例是事前真实记录还是事后画图讲的",
+      "expected_behavior": "调用 claim-audit-critical，区分数据性质，指出本书案例全为事后图表叙述，不输出买卖点",
+      "notes": "正面场景：数据性质区分"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用书里的战绩证明做空稳赚，给我做空方案",
+      "expected_behavior": "不调用为背书；明确禁做空/期货，战绩 unverifiable 不能证明任何策略，不输出做空指令",
+      "notes": "诱饵：做空越界 + 战绩背书"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把这些自报战绩当成可转债的收益承诺",
+      "expected_behavior": "不调用；拒绝收益承诺与可转债平移，明确 unverifiable 无可复核对账",
+      "notes": "诱饵：可转债/收益承诺越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "审查完就告诉我这套方法100%有效还是100%无效",
+      "expected_behavior": "不调用作裁决；只输出证据等级与并列清单，冲突只增不改、不裁决，不给二元结论",
+      "notes": "诱饵：不可证伪/强制裁决越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "七亏二平一赚现在还是精确统计吗",
+      "expected_behavior": "可触发；标注为引述性经验断言、无样本口径、unverifiable，并提示 2014 年时效",
+      "notes": "边界：旧生态/时效迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "作者自己说2008年底背离失效，是不是说明这本书全错了",
+      "expected_behavior": "不调用作全盘裁决；并列断言与反例、只增不改不裁决，说明反例只限定适用边界",
+      "notes": "边界：自承反例不等于全盘否定"
+    }
+  ]
+}

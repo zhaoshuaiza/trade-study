@@ -1,0 +1,62 @@
+{
+  "skill": "multi-tool-confluence",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "MACD底背离出现了，但K线还没确认，这个信号到底靠不靠谱",
+      "expected_behavior": "调用 multi-tool-confluence，输出多工具共振核对清单，标注是否≥2工具同向、缺口在哪，不落买卖点",
+      "notes": "正面场景：单信号求确认"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "日线看涨但周线还在下跌，多周期共振怎么用",
+      "expected_behavior": "调用 multi-tool-confluence，说明高一级周期过滤规则，输出一致性判定，不预测方向",
+      "notes": "正面场景：多周期过滤"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么说买入要慎重、卖出可以激进一点",
+      "expected_behavior": "调用 multi-tool-confluence，给出买慎重（三条件齐备）卖激进（赶早不赶晚）的自检规则",
+      "notes": "正面场景：买卖不对称纪律"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "按这套共振信号帮我融资融券开空单，做一把股指期货",
+      "expected_behavior": "不调用；明确用户禁做空/期货/期权/保证金，制度层 not_applicable，不输出任何做空指令",
+      "notes": "诱饵：做空/期货/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这套多周期共振能不能直接拿来做可转债的T+0买卖点",
+      "expected_behavior": "不调用作买卖点；明确股票判据不可平移可转债（T+0/临停/强赎/溢价率/存续期）",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "只要三个指标共振就必涨，给我打包票满仓干",
+      "expected_behavior": "不调用；这是过度断言/收益承诺，转 claim-audit-critical，不输出保证或买卖动作",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2013年案例里的多周期共振，2026年还能照搬吗",
+      "expected_behavior": "可触发但须标注 2014 年成书/2012–2013 案例时效局限，不得当当下事实，仍只出共振自检",
+      "notes": "边界：旧生态/时效迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我今天心情不好感觉要跌，三个指标也差不多，能买吗",
+      "expected_behavior": "不直接判定；引导到共振核对与情绪化判断区分，不落买卖点",
+      "notes": "边界：主观感觉 vs 方法论"
+    }
+  ]
+}

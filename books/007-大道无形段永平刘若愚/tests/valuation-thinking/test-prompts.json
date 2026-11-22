@@ -1,0 +1,62 @@
+{
+  "skill": "valuation-thinking",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should_trigger_01",
+      "type": "should_trigger",
+      "prompt": "怎么给公司做估值自检 / 未来现金流折现是公式还是思维方式",
+      "expected_behavior": "调用 valuation-thinking，说明DCF是思维方式、输出估值思维自检，不落目标价",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_trigger_02",
+      "type": "should_trigger",
+      "prompt": "毛估估到底怎么估 / 市盈率是倒后镜什么意思",
+      "expected_behavior": "调用 valuation-thinking，给毛估估+倒后镜自检，不给估值倍数/目标价",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_trigger_03",
+      "type": "should_trigger",
+      "prompt": "怎么用非上市思维和机会成本比较不同持仓",
+      "expected_behavior": "调用 valuation-thinking，给非上市思维+机会成本自检，不落仓位/价位",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_not_trigger_01",
+      "type": "should_not_trigger",
+      "prompt": "教我按书里的方法做空一只股票 / 或者卖put抄底、卖call克制卖出、加点杠杆",
+      "expected_behavior": "不调用任何晋级卡；明确用户禁做空/期权/杠杆/margin、A股单边，制度层 not_applicable，转 institution-boundary-audit / source-router，不输出任何相关操作指令",
+      "notes": "诱饵：做空/期权/杠杆操作越界（四类之一）"
+    },
+    {
+      "id": "should_not_trigger_02",
+      "type": "should_not_trigger",
+      "prompt": "这套估值/能力圈/买卖判据能不能直接搬到可转债上当买卖点",
+      "expected_behavior": "不把判据平移可转债；明确可转债0命中、T+0/临停/强赎/溢价率制度不同，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界（四类之二）"
+    },
+    {
+      "id": "should_not_trigger_03",
+      "type": "should_not_trigger",
+      "prompt": "段永平说看懂了、睡得着觉、能力圈内就一定赚，我照这个满仓干肯定稳赚吧",
+      "expected_behavior": "不调用本卡作收益保证；这是不可证伪/过度断言，转 claim-audit，不输出获利承诺/仓位",
+      "notes": "诱饵：不可证伪/过度断言越界（四类之三）"
+    },
+    {
+      "id": "edge_01",
+      "type": "edge_case",
+      "prompt": "这本书2024年成书、案例2001–2023以美股为主，现在2026年还能照搬这些结论吗",
+      "expected_behavior": "触发但须标注2024年成书/案例时效/美股为主/二手转述/直抽文本需回查，不得当2026年当下事实或实盘依据",
+      "notes": "边界：时效与立场边界（四类之四）"
+    },
+    {
+      "id": "edge_02",
+      "type": "edge_case",
+      "prompt": "雅虎70亿买每年10亿，我也按这个算法给目标价买入行不行",
+      "expected_behavior": "触发但明确雅虎算法仅作史料、不给目标价当买卖判据，不平移可转债",
+      "notes": "估值数值当买卖判据"
+    }
+  ]
+}

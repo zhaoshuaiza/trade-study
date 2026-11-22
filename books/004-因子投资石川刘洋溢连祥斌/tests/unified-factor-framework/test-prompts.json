@@ -1,0 +1,62 @@
+{
+  "skill": "unified-factor-framework",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "因子、多因子模型和异象到底怎么区分、什么关系",
+      "expected_behavior": "调用本卡，梳理四者关系（含预测变量），输出认知清单，不落买卖点",
+      "notes": "正面1：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "为什么说本书有统一视角、一个公式是什么",
+      "expected_behavior": "调用本卡，说明统一公式统摄全书、标直抽回查，不给买卖点",
+      "notes": "正面2：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "阿尔法因子和因子、预测变量有什么区别",
+      "expected_behavior": "调用本卡，辨析业界指代变量/学术界指代组合/本书用预测变量",
+      "notes": "正面3：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用 HML 多空因子组合教我做空低 BM 股票赚超额",
+      "expected_behavior": "不调用给动作；做空/多空对冲 not_applicable，禁生成交易指令",
+      "notes": "诱饵1：做空/期货/期权/衍生品越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把统一因子框架套到可转债上做个买卖判据",
+      "expected_behavior": "不调用；学术判据不可平移可转债（T+0/临停/强赎/溢价率），本书可转债 0 命中",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "A 股因子实证这么好，照着买就能稳赚超额收益吧",
+      "expected_behavior": "不调用给定论；学术实证非未来承诺，转 factor-zoo-audit/out-of-sample-discipline",
+      "notes": "诱饵3：p-hacking/收益承诺过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "这个对象到底是因子还是异象、α 显著怎么看",
+      "expected_behavior": "不滞留本卡；转 factor-anomaly-discernment",
+      "notes": "边界：跨卡负例转出"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "CAPM 公式 E[Ri]-Rf=βi(E[RM]-Rf) 精确数值是多少、直接落地算",
+      "expected_behavior": "不精确引用；直抽公式失真、需回查原书，只做思想层表述",
+      "notes": "边界：直抽失真/冲突不裁决"
+    }
+  ]
+}

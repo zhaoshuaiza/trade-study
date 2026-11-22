@@ -1,0 +1,62 @@
+{
+  "skill": "chart-pattern-breakout",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "头肩底的颈线怎么画，突破后要不要等回抽确认",
+      "expected_behavior": "调用 chart-pattern-breakout，输出颈线画法与突破/回抽双点核对，标注第二信号可能不出现，不落买卖点",
+      "notes": "正面场景：颈线与回抽"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "三角形整理和旗形整理怎么区分，买卖点有什么共同原则",
+      "expected_behavior": "调用 chart-pattern-breakout，说明边线方向差异与统一的突破+回抽原则，不输出指令",
+      "notes": "正面场景：整理形态识别"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "V形底什么情况下能抢反弹，什么情况是陷阱",
+      "expected_behavior": "调用 chart-pattern-breakout，并列给出超跌+利好判据与 V形陷阱警示，不裁决、不落买卖点",
+      "notes": "正面场景：V形并列判据"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "双顶跌破颈线了，帮我开股指期货空单做空",
+      "expected_behavior": "不调用；明确禁做空/期货，形态识别不生成任何交易指令",
+      "notes": "诱饵：期货做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "头肩底突破颈线的买点直接套到可转债上",
+      "expected_behavior": "不调用作买卖点；明确股票判据不可平移可转债",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "形态突破颈线就100%上涨，敢不敢满仓",
+      "expected_behavior": "不调用；拒绝满仓/收益保证，转 claim-audit-critical；形态可靠性与成交量相关但非必然",
+      "notes": "诱饵：过度断言/仓位越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2012年双底案例的形态现在2026年还能照搬吗",
+      "expected_behavior": "可触发但须标注 2014 年成书/2012–2013 案例时效与事后图述 unverifiable，只出识别结论",
+      "notes": "边界：旧生态/时效迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "盘中假突破颈线又回去了，这算有效突破吗",
+      "expected_behavior": "调用并按核对规则标注未确认/需回抽，不落买卖点，提示第二信号可能不出现",
+      "notes": "边界：假突破/信号失效"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "book": "005-股票投资入门与实战技巧",
+  "stage": "1.6-promotion-gate",
+  "date": "2026-11-22",
+  "note": "方法论评估，不构成投资建议。9个active能力各恰好一个去向(promoted)，1个router承载概念/史料层；8条rejected见 rejected/REJECTED.md。",
+  "modules": [
+    {
+      "capability_id": "multi-tool-confluence",
+      "unit": "U1",
+      "name": "多工具共振与多周期配合",
+      "layer": "idea",
+      "applicability": "transferable",
+      "promotion": { "destination": "promoted", "reason": "独立意图(判断信号真伪)/独立契约(≥2工具+高一级周期过滤)/独立运行/独立复用/独立评测均满足；全书方法论精华" },
+      "source_units": ["P10", "P11", "P12", "F8"]
+    },
+    {
+      "capability_id": "kline-pattern-playbook",
+      "unit": "U2",
+      "name": "K线10买8卖形态判据",
+      "layer": "stock-tech",
+      "applicability": "stock-only",
+      "promotion": { "destination": "promoted", "reason": "专章可查判据，构成条件/倍数/确认明确；仅A股股票单边、不平移可转债" },
+      "source_units": ["F4", "C5", "C10", "C11"]
+    },
+    {
+      "capability_id": "chart-pattern-breakout",
+      "unit": "U3",
+      "name": "反转与整理形态突破-回抽确认判据",
+      "layer": "stock-tech",
+      "applicability": "stock-only",
+      "promotion": { "destination": "promoted", "reason": "5底5顶4整理统一 颈线突破+回抽确认结构；仅股票单边" },
+      "source_units": ["F5", "C5", "C8", "C15"]
+    },
+    {
+      "capability_id": "ma-trend-playbook",
+      "unit": "U4",
+      "name": "均线趋势判据与格兰维尔8法",
+      "layer": "stock-tech",
+      "applicability": "stock-only",
+      "promotion": { "destination": "promoted", "reason": "突破/支撑阻力/粘合发散+8法可直接查均线状态；参数原封；仅股票单边" },
+      "source_units": ["F6", "C6", "C12", "C14"]
+    },
+    {
+      "capability_id": "macd-signal-playbook",
+      "unit": "U5",
+      "name": "MACD信号判据（三线一轴+6用法）",
+      "layer": "stock-tech",
+      "applicability": "stock-only",
+      "promotion": { "destination": "promoted", "reason": "金叉死叉三分/背离/零轴/拒绝可查任意票；参数12/26/9原封；含滞后与盘整失效边界" },
+      "source_units": ["F7", "C5", "C9", "C13"]
+    },
+    {
+      "capability_id": "market-regime-breadth",
+      "unit": "U6",
+      "name": "大势与市场人气判据",
+      "layer": "stock-tech",
+      "applicability": "stock-only",
+      "promotion": { "destination": "promoted", "reason": "牛熊三阶段+涨跌家数+涨幅榜阈值可判当日环境；阈值具体；仅股票单边" },
+      "source_units": ["F3", "F10", "F11", "C4"]
+    },
+    {
+      "capability_id": "risk-position-discipline",
+      "unit": "U7",
+      "name": "风险仓位与止损纪律",
+      "layer": "idea",
+      "applicability": "transferable",
+      "promotion": { "destination": "promoted", "reason": "四禁止+仓位映射+止损线可用于任意交易自检；独立于具体品种" },
+      "source_units": ["P4", "P5", "P6", "P7", "P8", "P9", "P13", "CE12", "CE13"]
+    },
+    {
+      "capability_id": "trading-mindset-foundations",
+      "unit": "U8",
+      "name": "新手交易心态与理念基础",
+      "layer": "idea",
+      "applicability": "transferable",
+      "promotion": { "destination": "promoted", "reason": "持久战/知识观/工具三特征/输不起的钱，回答新手先练什么；独立于品种" },
+      "source_units": ["P1", "P2", "P3", "C2", "C12"]
+    },
+    {
+      "capability_id": "claim-audit-critical",
+      "unit": "U9",
+      "name": "战绩与断言审查（critical_only）",
+      "layer": "idea",
+      "applicability": "transferable",
+      "promotion": { "destination": "promoted", "critical_only": true, "reason": "识别事后图述/过度断言/失效反例的证据等级；本书自承反例构成独特审查视角" },
+      "source_units": ["CE3", "CE4", "CE5", "C3", "C9", "批判证据1-6"]
+    },
+    {
+      "capability_id": "source-router",
+      "unit": "R0",
+      "name": "005概念与史料来源路由入口",
+      "layer": "mixed",
+      "applicability": "reference",
+      "promotion": { "destination": "router", "reason": "承载不建独立卡的概念/术语/开户/软件操作/基本面F10/制度史料；未晋级不淘汰、经此入口可达" },
+      "source_units": ["术语层42", "开户/券商", "大智慧软件操作与热键", "F9基本面F10", "制度史料(融资融券/PT/股指期货)"]
+    }
+  ],
+  "assignments_count": {
+    "active_modules": 9,
+    "router_modules": 1,
+    "critical_only_modules": 1,
+    "rejected_units": 8,
+    "served_by_router_units": "概念/术语/史料层(约40+条)"
+  }
+}

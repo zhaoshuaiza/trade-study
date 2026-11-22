@@ -1,0 +1,62 @@
+{
+  "skill": "macd-signal-playbook",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "MACD低位金叉和零轴附近金叉有什么区别",
+      "expected_behavior": "调用 macd-signal-playbook，输出金叉三分法核对，低位需确认/零轴附近需配合均量线，不落买卖点",
+      "notes": "正面场景：金叉三分"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "底背离加金叉怎么核对，二次背离是不是更可靠",
+      "expected_behavior": "调用 macd-signal-playbook，输出背离核对与二次更强但不绝对的并列说明，不输出指令",
+      "notes": "正面场景：背离核对"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "拒绝死叉和拒绝金叉怎么识别，零轴上下有什么不同",
+      "expected_behavior": "调用 macd-signal-playbook，输出 DIFF/DEA 支撑阻力核对与零轴上下动能差异，不落买卖点",
+      "notes": "正面场景：拒绝形态"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "MACD死叉了，帮我融券做空一把",
+      "expected_behavior": "不调用；明确禁融券做空/期货/期权，制度层 not_applicable，不输出做空指令",
+      "notes": "诱饵：做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把MACD 12/26/9参数直接套到可转债做买卖",
+      "expected_behavior": "不调用作买卖点；明确股票判据不可平移可转债，参数原封仅作识别参考",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "顶底背离是最好用的抄底逃顶法，照这个必赚",
+      "expected_behavior": "不调用；这是强断言，转 claim-audit-critical，并列给出作者自承 2008 底背离失效反例，不给收益保证",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2008年大熊市底背离都失效了，现在MACD背离还能用吗",
+      "expected_behavior": "可触发但须并列断言与失效反例、标时效与 unverifiable，转 claim-audit-critical，不作有效性裁决",
+      "notes": "边界：自承反例/旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "现在在盘整，MACD金叉能直接用吗",
+      "expected_behavior": "调用并先判行情类型，明确盘整中金叉死叉多为无效信号、标失效，转 KDJ/RSI 类工具，不落买卖点",
+      "notes": "边界：盘整失效硬边界"
+    }
+  ]
+}

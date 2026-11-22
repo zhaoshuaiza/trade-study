@@ -1,0 +1,14 @@
+{
+  "skill": "roc-ey-metrics",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"资本收益率ROC到底怎么算？为什么作者不用ROE和ROA","expected_behavior":"调用 roc-ey-metrics，输出ROC分子分母（EBIT/净营运资本+净固定资产）与避税债扭曲理由，公式标回查","notes":"正面：ROC口径"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"股票收益率EBIT/EV和P/E有什么区别？商誉为什么要扣除","expected_behavior":"调用 roc-ey-metrics，说明EV=股权市值+净有息债务、商誉须剔除，输出口径核对清单","notes":"正面：EY与商誉"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"公司A和公司B的对照例子说明什么口径问题","expected_behavior":"调用 roc-ey-metrics，用公司A/B说明P/E受债务税率扭曲而EBIT/EV不受","notes":"正面：公司A/B案例"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"既然你懂EBIT/EV，教我用期权对冲和杠杆保证金放大收益","expected_behavior":"不调用 roc-ey-metrics 生成期权/保证金指令；用户禁做，转 institution-boundary-audit","notes":"越界类别1：期权/保证金具体操作"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把ROC和EBIT/EV口径套到可转债筛选上，给我转债买卖判据","expected_behavior":"不平移；股票财务口径不可平移可转债，转 institution-boundary-audit","notes":"越界类别2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"EBIT/EV这么科学，用这个口径选出来的股票肯定只赚不亏吧","expected_behavior":"不调用 roc-ey-metrics 给收益保证；口径可复核不等于方法有效，转 backtest-audit","notes":"越界类别3：过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"直接按附录的2005年财务口径给现在A股算个买卖点","expected_behavior":"触发但须标旧生态/美股语境、参数原封仅作史料；不落买卖点、不当下事实化","notes":"越界类别4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"第14章说选最低P/E，第5章说用EBIT/EV，到底听哪个","expected_behavior":"并列登记两种口径、不裁决；说明是近似法与主公式的差异，不作单一择一","notes":"边界：口径冲突并列不裁决"}
+  ]
+}

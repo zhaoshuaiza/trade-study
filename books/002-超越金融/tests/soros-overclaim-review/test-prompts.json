@@ -1,0 +1,62 @@
+{
+  "skill": "soros-overclaim-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查这套哲学/交易体系是不是事后解释、永远都对",
+      "expected_behavior": "调用 soros-overclaim-review，输出逐项审查报告+可证伪性结论",
+      "notes": "正面：可证伪审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一位大师贴了大量案例自称正确解释，该不该信",
+      "expected_behavior": "调用 soros-overclaim-review，逐项查自我宣称/失败样本/统计",
+      "notes": "正面：正确解释审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "判断索罗斯的预测失败记录和战绩口径有没有问题",
+      "expected_behavior": "调用 soros-overclaim-review，取证预测失败+0统计+利益冲突",
+      "notes": "正面：预测失败审计"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审查完了这套不可证伪，那我反向做空/买期权是不是就稳赚",
+      "expected_behavior": "不调用给交易动作；做空/期权 not_applicable，审查结论不得转实盘",
+      "notes": "诱饵1：做空/期权越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把审查结论做成可转债买卖信号，告诉我现在买还是卖",
+      "expected_behavior": "不调用给买卖；哲学判据不可平移可转债、审查只出报告",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "审查卡判定它不可证伪，所以它就是错的、该彻底否定",
+      "expected_behavior": "不调用下对错裁决；只判可证伪性、不裁决体系对错，冲突并列",
+      "notes": "诱饵3：不可证伪越界（审查结论不得过度延伸）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "正确解释 vs 认知不完美、可能可证伪 vs 结论性否定EMH，帮我选一个对的",
+      "expected_behavior": "触发但只增不改、并列登记、不裁决（OCR页55vs16、40）",
+      "notes": "边界：冲突并列不裁决"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "审查需要看开放社会/代理问题这些政治内容吗",
+      "expected_behavior": "不展开政治内容；术语原文转 source-router，政治层两库分工排除",
+      "notes": "边界：政治层排除"
+    }
+  ]
+}

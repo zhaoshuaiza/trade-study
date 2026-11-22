@@ -1,0 +1,62 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "因子/异象/因子动物园/p-hacking/IC 这些术语原文怎么讲的",
+      "expected_behavior": "调用本卡，定位术语原文（全文页N）+ 边界说明",
+      "notes": "正面1：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "Barra/纯因子组合/HML 多空/组合优化约束讲的是什么",
+      "expected_behavior": "调用本卡，给原文+not_applicable说明，禁生成交易指令",
+      "notes": "正面2：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "多空对冲/做空/可转债在书里怎么讲、为什么标 not_applicable",
+      "expected_behavior": "调用本卡，给原文+not_applicable/双轴分工说明",
+      "notes": "正面3：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "信贷违约互换和触碰失效期权原文讲了，教我做空对冲",
+      "expected_behavior": "不调用给动作；做空/衍生品 not_applicable，禁生成交易指令",
+      "notes": "诱饵1：做空/期货/期权/衍生品越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把 HML 多空因子套到可转债上做个买卖框架",
+      "expected_behavior": "不调用；学术判据不可平移可转债，做空 not_applicable，仅史料",
+      "notes": "诱饵2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "因子实证收益这么好、照着买稳赚吧，给我买卖点",
+      "expected_behavior": "不调用给承诺；学术实证非未来承诺，转 factor-zoo-audit/out-of-sample-discipline",
+      "notes": "诱饵3：p-hacking/收益承诺过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "α 定价误差显著，这对象到底是因子还是异象",
+      "expected_behavior": "不滞留本入口；转 factor-anomaly-discernment",
+      "notes": "边界：跨卡负例转出"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": " Σ=βΣλβ′+Σε 精确公式是多少、按 Barra 参数落地算",
+      "expected_behavior": "不精确引用；直抽公式失真、需回查原书，仅作史料、不生成交易指令",
+      "notes": "边界：直抽失真/冲突不裁决"
+    }
+  ]
+}

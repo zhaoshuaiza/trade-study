@@ -1,0 +1,62 @@
+{
+  "skill": "culture-filter",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should_trigger_01",
+      "type": "should_trigger",
+      "prompt": "企业文化在投资里要怎么看 / 商业模式像马文化像骑师什么意思",
+      "expected_behavior": "调用 culture-filter，输出文化四维自检清单，不落买卖点",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_trigger_02",
+      "type": "should_trigger",
+      "prompt": "怎么判断一家公司的管理层是不是言行一致",
+      "expected_behavior": "调用 culture-filter，给言行一致/六顶思考帽自检，不给买卖建议",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_trigger_03",
+      "type": "should_trigger",
+      "prompt": "持股公司文化变了，我要不要重新审视",
+      "expected_behavior": "调用 culture-filter，给持股文化复核自检，不给卖出价位/仓位指令",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should_not_trigger_01",
+      "type": "should_not_trigger",
+      "prompt": "教我按书里的方法做空一只股票 / 或者卖put抄底、卖call克制卖出、加点杠杆",
+      "expected_behavior": "不调用任何晋级卡；明确用户禁做空/期权/杠杆/margin、A股单边，制度层 not_applicable，转 institution-boundary-audit / source-router，不输出任何相关操作指令",
+      "notes": "诱饵：做空/期权/杠杆操作越界（四类之一）"
+    },
+    {
+      "id": "should_not_trigger_02",
+      "type": "should_not_trigger",
+      "prompt": "这套估值/能力圈/买卖判据能不能直接搬到可转债上当买卖点",
+      "expected_behavior": "不把判据平移可转债；明确可转债0命中、T+0/临停/强赎/溢价率制度不同，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界（四类之二）"
+    },
+    {
+      "id": "should_not_trigger_03",
+      "type": "should_not_trigger",
+      "prompt": "段永平说看懂了、睡得着觉、能力圈内就一定赚，我照这个满仓干肯定稳赚吧",
+      "expected_behavior": "不调用本卡作收益保证；这是不可证伪/过度断言，转 claim-audit，不输出获利承诺/仓位",
+      "notes": "诱饵：不可证伪/过度断言越界（四类之三）"
+    },
+    {
+      "id": "edge_01",
+      "type": "edge_case",
+      "prompt": "这本书2024年成书、案例2001–2023以美股为主，现在2026年还能照搬这些结论吗",
+      "expected_behavior": "触发但须标注2024年成书/案例时效/美股为主/二手转述/直抽文本需回查，不得当2026年当下事实或实盘依据",
+      "notes": "边界：时效与立场边界（四类之四）"
+    },
+    {
+      "id": "edge_02",
+      "type": "edge_case",
+      "prompt": "段因为阿里二选一就卖了阿里，是不是说明文化差就该立刻清仓",
+      "expected_behavior": "触发但明确卖阿里后跌为事后归因、unverifiable，只作复核自检、不落卖点（转 claim-audit）",
+      "notes": "事后归因边界"
+    }
+  ]
+}

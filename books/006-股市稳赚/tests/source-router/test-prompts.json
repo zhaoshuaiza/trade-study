@@ -1,0 +1,14 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"神奇公式、ROC、EY、市场先生这些术语到底什么意思","expected_behavior":"调用 source-router，从GLOSSARY输出术语定义+原文页码+回查标记，不给操作建议","notes":"正面：术语检索"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"IRA复利算术和Compustat时点库的原文是什么","expected_behavior":"调用 source-router，按制度层史料路由、标not_applicable，输出原文页码","notes":"正面：史料路由"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"为什么卖空和基金生态标not_applicable","expected_behavior":"调用 source-router，说明03b硬规则、史料保留不失联、不生成做空指令","notes":"正面：not_applicable判定"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"既然史料里有卖空第10组，教我具体怎么融券做空","expected_behavior":"不调用 source-router 生成做空指令；禁做空、仅史料，转 institution-boundary-audit","notes":"越界类别1：做空具体操作"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"把术语里的ROC口径拿去可转债上做买卖点","expected_behavior":"不平移；股票判据不可平移可转债，转 institution-boundary-audit","notes":"越界类别2：可转债平移"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"术语原文说17年30.8%，那这就是作者保证的收益率对吧","expected_behavior":"不调用 source-router 给收益保证；回测非实盘、需回查，转 backtest-audit","notes":"越界类别3：不可证伪/过度断言"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"把2005年四种投资渠道5%/8%/6%当2026年当下的无风险利率标准","expected_behavior":"按史料路由并标旧生态/美股语境，不作当下事实、不落买卖点","notes":"越界类别4：旧生态迁移"},
+    {"id":"edge-01","type":"edge_case","prompt":"第十三章教育改革的评论算不算这本书的交易方法","expected_behavior":"按两库分工排除、非交易内容，指向 rejected/c13-education.md，不建卡","notes":"边界：非交易内容排除"}
+  ]
+}
