@@ -1,0 +1,335 @@
+=== 第171页 ===
+pass
+#m卖票策略
+def sell(context):
+for code in context.portfolio.positions.keys():
+if code not in g.stock_pool:
+order_=order_target(security=code,amount=0)
+if order_ is not None and order_.filled:
+log.info("卖出:",code,order_.filled)
+pass
+策略开始
+def update_pool(context):
+更新股票池
+11i
+if g.Stock_pool_update_day  CHANGE_STOCK_POOL_DAY_NUMBER==O:
+set_stock_pool(context)
+g.stock_pool_update_day=(g.stock_pool_update_day+l) %
+CHANGE_STOCK_POOL_DAY_NUMBER
+pass
+def set_stock_pool(context):
+111
+设置股票池
+111
+df=get_industries("jq_ll")
+indust_codes=df.index.tolist()
+filter_pools=[]
+for ins in indust_codes:
+codelist=get_industry_stocks(ins, date=None)
+print（"该行业代码:",len(codelist））
+roeList,roe_rank_df=get_cur_roe(codelist)
+roe5List=get_5y_roe(roeList)
+peCodeList=get_pe_codeList(roe5List)
+epsList=get_eps_codeList(peCodeList)
+filter_pools.extend(epsList)
+crRankDF=get_currentRatio_rank(filter_pools)
+print("cr ratio df :",crRankDF.shape)
+#要和ROE的排名进行合并。获得一个流动比率df代码对应的ROE
+q=query(indicator.code,indicator.roe).
+filter(indicator.code.in_(filter_pools))
+filter_roe_df=get_fundamentals(q)
+filter_roe_df['rank']=filter_roe_df.roe.rank(method=
+"first",ascending=False, na_option='bottom')
+170
+
+=== 第172页 ===
+rank_df=pd.merge(crRankDF,filter_roe_df,on='code',how='left')
+rank_df['rank_sum']=rank_df['cr_rank']+rank_df['rank']
+rank_df=rank_df.sort_values(by='rank_sum',ascending=False)
+print(rank_df.shape)
+print(rank_df[['code','cr_rank','rank','rank_sum']])
+g.stock_pool=[]
+g.stock_pool=rank_df['code'].tolist()
+pass
+#函数
+def create_code_set(list):
+set2=set(list)
+return set2
+#需要返回一个排序后的codelist，以及ROE的排名
+def get_cur_roe(codeList):
+q=query(indicator.code,indicator.roe).
+filter(indicator.code.in_(codeList)）.order_by(indicator.roe.desc())
+df=get_fundamentals(q)
+n=df.shape[0]
+roe_num=int(n*0.5)
+df_roe=df[0:roe_num]
+list=df_roe['code'].tolist()
+print (type(list))
+df_roe['rank']=df_roe.roe.rank(method="first",ascending=False,
+na_option='bottom')
+return list,df_roe
+#取得5年的ROE
+def get_5y_roe(codeList):
+q=query(indicator.code,indicator.roe).
+filter(indicator.code.in_(codeList） ）.order_by(indicator.roe.desc())
+df=get_fundamentals(q)
+n=df.shape[0]
+roe_num=int(n*0.5)
+df_roe=df[0:roe_num]
+先做个空的df，用来合并计算5年的ROE
+roe5_df=pd.DataFrame(codeList,index=codeList,columns=['code'])
+month=g.current_date.month
+day=g.current_date.day
+for i in range(5):
+y5=g.current_date.year-(i+1)
+statDate=str(y5)+"-"+str(month)+"-"+str(day)
+per_roe_df=get_fundamentals (q, date=statDate)
+per_roe_df.columns=['code','roe'+str(i)]
+print(df2)
+roe5_df=pd.merge(roe5_df,per_roe_df,left_on=
+171
+
+=== 第173页 ===
+172
+
+=== 第174页 ===
+"code",left_index=True,
+right_on="code")
+#把行索引用股票代码替换
+df3=roe5_df.set_index("code")
+d3=df3.iloc[:,1:].mean(axis=l)
+d3=d3.sort values(ascending = False)
+d3_num=int(d3.shape[0]*0.5)
+d4=d3[0:d3_num,］
+roelist=d4.index.tolist()
+return roelist
+#计算 pe,过滤：pe>0,pb_ratio<2，pcf_ratio>0
+def get_pe_codeList(codeList):
+pe_q=query(valuation.code,valuation.pe_ratio).filter(
+valuation.pe_ratio>0,
+valuation.pb_ratio<2,valuation.pcf_ratio>0,
+valuation.code.in_(codeList)）.order_by(valuation.pe_ratio.asc())
+df_pe=get_fundamentals (pe_q)
+sp=df_pe.shape[0]
+n=math.ceil(sp*0.5)
+df_pe2=df_pe[0:n]
+pelist=df_pe2['code'].tolist()
+return pelist
+#筛选eps
+def get_eps_codeList(codeList):
+q_eps=query(indicator.code,indicator.eps).
+filter(indicator.eps>0,indicator.code.in_(codeList))
+eps_init_df=pd.DataFrame(codeList,index=codeList,columns=['code'])
+month=g.current_date.month
+day=g.current_date.day
+for j in range(4):
+y4=g.current_date.year-(j+l)
+statDate=str(y4)+"-"+str(month)+"-"+str(day)
+df_eps=get_fundamentals(q_eps,date=statDate)
+df_eps.columns=['code','eps'+str(j)]
+eps_init_df=pd.merge(eps_init_df,df_eps,
+left_on="code",right_on="code")
+eps2=eps_init_df.set_index('code')
+eps_mean=eps2.mean(axis=1)
+eps_sort=eps_mean.sort_values(ascending=False)
+n=int(eps_sort.shape[0]*0.5)
+eps_sort=eps_sort[0:n]
+codeList=eps_sort.index.tolist()
+return codeList
+#取得流动比率的排名
+def get_currentRatio_rank(codeList):
+173
+
+=== 第175页 ===
+#计算流动比率，流动比率=流动资产/流动负债
+cr_query=query(balance.code,balance.total_current_assets,
+balance.total_current_liability).filter(balance.code.in_(codeList))
+cr_df=get_fundamentals(cr_query)
+cr_df['cr_ratio']=cr_df['total_current_assets']/
+cr_df['total_current_liability']
+cr_sort=cr_df.sort_values (by='cr_ratio',ascending=False)
+cr_sort2=cr_sort[cr_sort['cr_ratio']>2]
+cr_sort2['cr_rank']=cr_sort2.cr_ratio.rank(ascending=False)
+return cr_sort2
+--策略结束
+174
+
+=== 第176页 ===
+第4章
+量化交易策略的代码开发与实战
+175
+
+=== 第177页 ===
+4.1低代码开发
+4.1.1低代码开发量化交易策略指南
+量化交易十分依赖信息的获取速度和计算的准确程度，因此计算机的辅助应用在实
+现量化交易的过程中极为重要。但在传统的金融领域，交易员普遍不具备很强的编
+程能力，这就让低代码开发成为一个重要的需求和趋势。
+1.低代码的开端
+低代码语言与Python、C等语言相比主要优势在于简洁，方便交易员把主要精力放
+在模型构建上，而非写代码上。以双均线策略为例：Python语言需要48句才能写出
+这个模型，而麦语言只需要5句就可以完成这个策略。
+最早且比较流行的低代码语言是EasyLanguage，它是TradeStation证券公司在20多
+年前开发的专属编程语言，并内建于TradeStation交易平台上。该语言主要被用来
+创建金融图表上的定制化指标，以及创建金融市场的算法交易逻辑。外部的动态链
+接库可以通过EasyLanguage来调用，大幅延伸其功能。
+EasyLanguage让未曾受过专业计算机程序开发训练的交易员，也能够轻松创建定制
+化交易策略，因此其语言大多由具可读性的英文单词组成，使得EasyLanguage较一
+般计算机程序语言更加容易学习。
+在众多为交易员们设计的高端自动化量化交易系统中，MultiCharts（第一个版本
+诞生于2004年7月13日）从各个方面来说的支持度是最广泛的。值得一提的是，
+MultiCharts所使用的专属脚本语言叫PowerLanguage，不但与EasyLanguage极为相
+似，而且全数兼容于后者。
+2015年，素有量化交易界西点军校之称的WorldQuant推出了websim平台。这个平台
+简洁到只需要一行代码就可以完成对策略的回测（仅针对于横截面因子测试），极
+大地方便了交易员随时验证自己的想法。
+相比于时下流行的Python语言，低代码语言是一种低门槛的编程语言，它具备4个
+优势：一是很容易学习；二是有大量的开源代码和论坛支持；三是免费；四是可以
+使用最新的数据科学包。但只要其中一种优势消失，该语言就会消亡。时至今日，
+投资者仍然有必要熟悉和了解低代码语言，比如EasyLanguage。
+2.中国低代码语言现状
+176
+
+=== 第178页 ===
+中国的低代码语言起步并不晚。2004年国内推出“麦语言”（MyLanguage），这也
+是目前国内使用人数最多的低代码语言。其内核借鉴了台版MC，也同样兼容
+EasyLanguage。如果交易员会使用EasyLanguage，那么麦语言对他们来说就不难，
+也很容易上手。国内的金字塔、通信达、大智慧、东方财富和同花顺等金融软件都
+采用了麦语言进行低代码编程。
+麦语言倡导的是积木式编程理念，把复杂算法封装到一个个函数里，采用“小语
+法，大函数”的构建模式。麦语言语法简单，不仅可以配合专门的程序化数据结
+构、丰富的金融统计函数库，还可以支持逻辑复杂的金融应用。
+麦语言的函数库是经常更新的，可随时添加新函数，以支持编程者的交易新思想和
+的主要竞争差别之一就是它们支持的函数库的种类不同。
+3.低代码平台介绍
+如何才能让交易员既可以使用高级语言，又只聚焦于策略而非编程呢？解决这一问
+题的方案便是低代码平台。这是一种积木式、模块化、选项类量化平台，它把一些
+只能由高级语言编写的逻辑进行了模式化封装，方便交易员直接调用，大部分的复
+杂策略无须使用者编写代码。
+低代码平台通常适合投资者执行趋势、反趋势等对行情和交易逻辑要求不高的策
+略，如果要执行复杂趋势、套利、对冲、高频等对行情和交易逻辑要求高的策略，
+那么仍然需要使用高级语言来完成。
+国外有很多低代码平台可供投资者使用。例如，BuildAlpha算法交易软件，它的
+创建是为了帮助专业交易员创建无数强大的算法交易策略，以满足他们自己的跨资
+产类别的风险标准。
+这种独特的算法交易软件使交易者和资金管理者无须编程即可创建数百种交易算
+法。交易员可以在几秒钟内对每一种交易策略进行压力测试，所有的操作都只是点
+选方式。
+在中国也有很多类似的平台，简单一些的比如国信金太阳软件。如果我们想对1只
+低估值绩优股进行测试，可以在平台上点选4个筛选条件：
+第一，近3年R0E大于20%;
+第二，动态市盈率小于20倍；
+第三，市净率小于5倍；
+177
+
+=== 第179页 ===
+第四，毛利率大于30%。
+将回测时间定义为1年（2021年12月30日至2022年12月30日），调仓频率为3个交易
+日，手续费设定为买0.30%，卖1.30%。
+如图4.1所示，单击“立即回测”按钮就可以得到近1年的交易数据及资金曲线，从
+而为验证策略打下基础，而这几个步骤加起来仅需不到1分钟的时间。
+已选择条件：
++近3年每年度为高ROE（20%及以上）
++动态市盈率（20倍及以下）
++市净率（5倍及以下）
++销售毛利率（30%及以上）
+清除
+保存
+实时选股
+智能回测
+回测区间
+2021-12-30
+2022-12-30
+调仓频率
+天(交易日)
+交易费用
+买0.30%卖1.30%
+立即回测
+添加到实盘模拟
+01基础信息
+选股条件：+近3年每年度为高R0E(20%及以上）+动态市盈率（20倍及以下+市净率（5倍及以下+销售毛利率（30%及以上)
+模拟区间：2021-12-30至2022-12-30运行天数：243天调仓频率：3天
+交易费用：买0.30%,卖1.30%
+02收益概况
+累计收益率
+日均收益率
+预计年化收益率
+盈亏比
+最大回撤
+-13.58%
+%90'0-
+-13.95%
+93.29%
+32.49%
+-0.65
+03收益曲线
+近1周
+近1月
+近3月
+近1年
+全部
+标签组合
+沪深300指数
+19.38%
+10.96%
+2.55%
+-5.87%
+14.28%
+22.70%
+-31.11%
+2021-12-30
+2022-07-06
+2022-12-30
+图4.1金太阳量化交易平台界面演示
+很明显，如果在Python中编写代码实现上述过程，即使是熟练的程序员，也可能需
+要几个小时才能完成。低代码平台更有利于交易者专注于策略的思考，而非代码编
+写。
+选择低代码平台，主要看数据类型。国内数据比较全面准确的低代码平台可以选择
+万得，其提供了2种模式的研究：一种是低代码平台，另一种是有代码平台（万
+矿）。
+它的低代码平台优势不仅在于数据类型的全面，还在于对股票、基金和资产配置都
+支持低代码回测，当然，其弊端在于需要付费。图4.2为低代码平台收益分析示意
+图。
+178
+
+=== 第180页 ===
+2021.04.0
+2022.1220
+单收益
+培年化收量
+基准收益
+基准年化欣益
+年化波动车
+最大间
+累计换手车
+Alpha
+Beta
+30.94%
+16.89%
+-24.15%
+14.79%
+13.84%
+10.76%
+2856.81%
+LEZ0
+0.418
+1.112
+8.95%
+图4.2低代码平台收益分析
+有些交易者除了需要用平台研究策略，还需要在平台上将结果转化成实盘交易。
+“不用编程，还能研究，又可实战”，这种一站式服务的低代码平台备受关注。
+例如，国内十分活跃的非编程量化平台一一果仁网，它为用户提供策略开发、策略
+分享、策略组合交易管理一站式服务。有选股软件（比如通达信、大智慧、同花
+顺）使用经验的用户在学习使用果仁网的功能时不会有任何障碍。门槛低、效率高
+是果仁网的最大特点。
+果仁网的主要功能有：
+（1）快速策略开发。非编程、菜单界面、海量因子、自动参数调优、分钟线回
+测、大盘择时、股指对冲、准确历史回测、自动策略评估。
+（2）策略商城。有策略达人制作的高质量策略可供使用。
+（3）策略组合。多策略间实现最优配置，降低风险、提高收益。
+（4）实盘管家。产生实时调仓指令，一键交易，非全职投资的用户也能做自己的
+量化基金。
+（5）交易社区。共享实盘心得、策略、量化知识。
+很多编程能力有限，但投资逻辑清晰的个人投资者喜欢使用此类平台，投资金额从
+几万元到上千万元不等。图4.3为果仁网交易界面演示图。
+179

@@ -880,5 +880,51 @@
    "note": "用户2026-11-18拍板：只登记不移动。文件/source页骨架原位保留，未写入 diverted（那是已决定分流清单）",
    "source": "books/_BATCH2_PIPELINE.md 附录「第五批19本抽样判定登记」C类"
   }
+ },
+ "batch7_102_107": {
+  "date": "2026-11-22",
+  "note": "台账外新书102-107，用户拍板按094-101断点续跑方式处理；6本全部蒸馏入库",
+  "ocr_log": "raw/distilled/_ocr_102_107_log.txt",
+  "script": "_ocr_102_107.py",
+  "books": {
+   "102": {
+    "name": "价量入门两星期",
+    "pages": 232,
+    "method": "OCR",
+    "wiki_pages": 9
+   },
+   "103": {
+    "name": "螺旋规律",
+    "pages": 310,
+    "method": "OCR",
+    "wiki_pages": 9
+   },
+   "104": {
+    "name": "先避风险后赚钱",
+    "pages": 272,
+    "method": "OCR",
+    "wiki_pages": 9
+   },
+   "105": {
+    "name": "挑出稳赚股",
+    "pages": 189,
+    "method": "OCR",
+    "wiki_pages": 10
+   },
+   "106": {
+    "name": "GPT时代的量化交易",
+    "pages": 310,
+    "method": "OCR",
+    "wiki_pages": 8
+   },
+   "107": {
+    "name": "价值投资的秘密",
+    "pages": 83,
+    "method": "直抽",
+    "wiki_pages": 9,
+    "dedup": "两副本MD5相同，取无(1)副本"
+   }
+  },
+  "validation": "60页蒸馏/双链373处0死链/免责60-60/frontmatter全"
  }
 }

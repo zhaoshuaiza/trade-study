@@ -1,0 +1,226 @@
+=== 第91页 ===
+90
+
+=== 第92页 ===
+#为防止发生 start_date 遭遇建仓时间，这里需要进行判断
+#当前时间和建仓时间在同一天时，start_date设置为建仓时间
+if context.current_dt.strftime("%Y-%m-%d"）<=
+position.init_time.strftime("%Y-%m-%d"):
+start_date = position.init_time
+high_price = get_price(security=code, start_date=start_date,
+end_date=context.current_dt， frequency='1m'， fields=['high'],
+skip_paused=True， fq='pre'， count=None）['high'].max()
+#每日9:30时，get_price获取00:00到09:30之间的最高价时，数据返回的为
+NaN，需要特殊处理。这里采用当前价格和缓存的最高价进行比较
+if not np.isnan(high_price):
+high_price = max(high_price,g.cache_data[code]['high_price'])
+else:
+high_price =
+max(current_price,g.cache_data[code]['high_price'])
+g.cache_data[code]['high_price'] = high_price
+atr = g.cache_data[code]['atr']
+avg_cost = position.avg_cost
+if current_price <= high_price - atr * TRAILING_STOP_LOSS_ATR:
+#当前价格小于等于最高价回撤TRAILING_STOP_LOSS_ATR倍ATR，进行止损
+卖出
+order_ = order_target(security=code， amount=0)
+if order_is not None and order_.filled > 0:
+flag = "WIN*" if current_price > avg_cost else "FAIL"
+log.info（"交易卖出跟踪止损"，
+code,
+"卖出数量",order_.filled,
+"当前价格",current_price,
+"持仓成本"，avg_cost，
+"最高价",high_price，
+"ATR",(atr * TRAILING_STOP_LOSS_ATR),
+"价差", (high_price － current_price)
+pass
+def stock_pool(context):
+current_dt=context.current_dt.strftime("%Y-%m-%d")
+codeList=load fundamentals_data(context)
+current_datas=get_current_data()
+log.info（"----股票池更新------")
+i=0
+for code in codeList:
+91
+
+=== 第93页 ===
+92
+
+=== 第94页 ===
+codeStart=code[0:3]
+current_data=current_datas[code]
+交易日期
+111
+trade_days=get_trade_days("2014-01-01",current_dt)
+yesterDay=trade_days[-2]
+if current_data.is_st:
+continue
+if current_data.paused:
+continue
+name=current data.name
+if'ST'innameor
+*！in name or'退'in name:
+continue
+if (codeStart=="300" or codeStart=="301" or codeStart =="688"）:
+continue
+#if
+(capFilter(code） is False):
+continue
+#log.info（"昨日换手率：%s"%zrtr)
+if not (tr(code,context)):
+continue
+进行各种选股条件的判断
+price=get_price(code,count=30,end_date=current_dt,panel=
+False,fields=['close','open','high','low'，'volume'，'paused'])
+111
+XG：（进2强势OR每日强势）AND超预期AND清洗AND高开;
+11
+if((j2qs(price) or mrqs(price)） and cyq(price,code,current_dt)
+and gaokai(price) ）:
+# if(qs(price)):
+log.info（"日期"，current_dt，"选出股:"，code)
+g.stock_pool.append(code)
+if(len(g.stock_pool)==0):
+log.info（"没有选到股票")
+else:
+log.info（"选出股票个数：",len（g.stock_pool）)
+93
+
+=== 第95页 ===
+94
+
+=== 第96页 ===
+pass
+def tr(code,context）:
+current_dt=context.currentdt.strftime("%Y-%m-%d")
+tr=get_valuation(code,fields=["turnover_ratio"],
+end_date=current_dt,count=4)
+# print(tr)
+#昨日换手率
+if(len(tr)>2):
+zrtr=tr.iloc[-2]['turnover_ratio']
+# print(zrtr)
+if （(not zrtr is None） and zrtr>3):
+return True
+else:
+return False
+else:
+return False
+def gaokai(priceList）:
+currOpen=priceList.iloc[-l,1]
+preClose=priceList.iloc[-2,0]
+if(currOpen>=preClose*1.002 and currOpen<preClose * 1.092):
+return True
+else:
+return False
+#定义黄金线
+def hjx(code,current_dt,price):
+df2=price.iloc[-32:-2]
+gl=df2['high'].mean()
+return gl*(1+13/100)
+#定义超预期#超预期：=REF（C，1）>黄金线*1.03；
+def cyq(priceList,name,current_dt):
+gl=hjx(name,current_dt,priceList)
+if(priceList.iloc[-2,0] >gl*1.03):
+return True
+else:
+return False
+#只要中小市值的股票
+def capFilter(code）:
+q = query(
+valuation.code,
+valuation.market_cap
+95
+
+=== 第97页 ===
+96
+
+=== 第98页 ===
+）.filter(valuation.code==code)
+df = get_fundamentals(q)
+cap=df.iloc[0]['market_cap']
+if(cap>10 and cap<35):
+return True
+else:
+return False
+def aal(price,i):
+b=False
+c=price.iloc[i,0] #收盘
+h=price.iloc[i,2] #high
+r=price.iloc[i,0]/price.iloc[i-l,0]
+#涨停返回 True
+if(r>1.094 and c==h):
+return True
+else:
+return False
+def vv(price,dp,i):
+b=False
+s=price.iloc[dp,4]/price.iloc[dp-i,4]
+if(s>1.2):
+#log.info(i,":",s)
+return True
+else:
+return False
+#定义前日未涨停
+def qrwzt(priceList):
+if aal(priceList,-3):
+return True
+else:
+return False
+#定义进二强势
+def j2qs(price):
+zrzt=aal(price,-2)
+if(qrwzt(price) is False and zrzt and zrln):
+return True
+else:
+return False
+#定义每日强势
+def mrqs(price):
+qrzt=aal(price,-3)
+zrzt=aal(price,-2)
+97
+
+=== 第99页 ===
+98
+
+=== 第100页 ===
+zrln=(vv(price,-2,1） or vv(price,-2,2))
+if(qrzt and zrzt and zrln):
+return True
+else:
+return False
+--卖出所需要的工具函数--
+def calc_history_atr(code,end_time,timeperiod=14,unit='1d'):
+计算标的的ATR值
+Args:
+code 标的的编码
+end_time计算ATR的时间点
+timeperiod 计算ATR 的窗口
+unit计算ATR的bar的单位
+Returns:
+计算的标的在end_time的ATR值
+security_data = get_price(security=code, end_date=end_time,
+frequency=unit, fields=['close','high','low']， skip_paused=True,
+fq='pre'， count=timeperiod+l)
+nan_count = list(np.isnan(security_data['close'])）.count(True)
+if nan_count == len(security_data['close']):
+log.info（"股票%s输入数据全是NaN，该股票可能已退市或刚上市，返回NaN 值
+数据。"%stock)
+return np.nan
+else:
+return tl.ATR(np.array(security_data['high']),
+np.array(security_data['low'])， np.array(security_data['close']),
+timeperiod)[-1]
+pass
+def calc_position(context,code):
+计算建仓头寸依据：资金池每份现金*风险因子/波动率
+Args:
+context 上下文
+code要计算的标的的代码
+Returns:
+计算得到的头寸，单位为股数
+#计算risk_adjust_factor用到的 sigma的窗口大小
+RISK WINDOW = 60
+#计算risk_adjust_factor用到的两个sigma间隔大小
+99

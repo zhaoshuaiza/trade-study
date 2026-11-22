@@ -1,0 +1,279 @@
+=== 第81页 ===
+能成交和挂多靠后足够安全。
+打板量化交易策略很多时候都是在“吃”反应比较慢的散户们卖盘或者打板的单，
+属于典型的增加市场波动性的策略，因此，使用打板量化交易策略的交易者需要密
+切关注股票在市场中的波动性。贝塔值在股票市场中一般可被用来衡量单只股相对
+性风险的风险指数。
+一般情况下，我们将市场风险默认为贝塔值=1，那么应当如何通过股票的贝塔值来
+预测其波动情况呢？当贝塔值>1时，说明这只股票的波动性比市场的波动性高；
+当贝塔值=1时，说明这只股票的波动性与市场的波动性一致；当贝塔值<1时，说
+明这只股票的波动性比市场的波动性低。
+贝塔值可通过模型计算得到，也可以在公开、专业的服务机构查询、购买。
+3.打板量化交易策略的交易规则
+在A股市场中，打板量化交易策略的交易原则是按照高价优先、成交等待时间短优
+先的顺序。通常来说，股票达到涨停板和跌停板时均仍可以交易。当达到涨停板的
+时候，股票的价格到达最高点，买入需要排队按时间顺序成交，而此时卖出一般可
+以立刻成交。达到跌停板时则是反过来，卖出时需要等待，买入则可以随时进行。
+每个交易者的打板逻辑都不同，买进涨停板股票的方式有很多种。值得注意的是，
+在达到涨停板时买进需要承担的风险非常大，但如果买到连续涨停的股票，那么获
+得的投资盈利也十分可观。“打板战法”具有高风险、高收益的特性，通常比较适
+合经验丰富的老股民。对新股民来说，在缺乏实战经验的状态下打板会面临更多的
+风险。
+4.常见的打板量化交易策略
+（1）打首板
+首板就是指第一个涨停板，打首板就是指交易者提前买入即将涨停的股票，等到该
+股票第一次达到涨停板的时候，就将股票卖出，以赚取其中的差价。打首板非常考
+验交易者对基本面、信息面的判定等综合能力。只有预判到股票的上涨，才能够提
+前购买股票并成功将其售出。
+交易者采用的打首板方法通常为：抓热点+找龙头+判形态。具体如下：
+第一，抓热点。重点关注近期热点题材、概念的相关股票。在A股市场中，题材和
+概念股最容易被主力资金炒作，尤其是新颖的话题、全新的概念，它们对股价有明
+80
+
+=== 第82页 ===
+显的刺激作用。
+第二，找龙头。题材和概念出现后，就要找准龙头股去抓首板。龙头股一般具备基
+本面良好、流通盘适中、历史股性好的特性，在题材和概念出现后通常最先涨停，
+并且封单最多。
+第三，判形态。若买不进龙头股，则可以选择买进“龙二”或“龙三”，方法同样
+是选择基本面好、没有破位、有技术支撑的股票。
+与打首板概念相似的是打二板、打三板。打二板就是投资者在该股票的上涨幅度第
+二次达到涨停板时将其出售。
+打首板的优势是：
+第一，成本低。因为是第一个涨停，所以买入成本相对于连板要低很多，收获的利
+润更多，同时也拥有了心理成本优势。
+第二，抗回撤。同样也是因为成本低、位置低，短期回撤时的幅度相对于连板会小
+很多，且大多在主力成本区域内，容易打到支撑区域，相对于连板失败的回撤幅度
+有较大的优势。
+打首板的劣势是：
+首板难被捕捉。首板很多都股性较差，每日股市上冲板回落纷繁、形态各异，给人
+思考的时间较短，选择难度大，需要交易者具备较强的综合能力，能够在相同走势
+个股中瞬间判断熟优敦劣。
+（2）连板
+连板打法是在市场已经涨停的股票中筛选出第二天可低吸或者涨停的标的，经过综
+合决策来打板。通常可以分为启动连板、连板加速、连板走坏3个阶段。
+阶段一，启动连板：
+第一，首板。最好较前一日有放量，一板量在前一日一倍以内的放量最健康；
+第二，二板。二板也最好较一板有一倍以内的放量，微微放量最好；
+第三，三板。三板较二板也是一倍以内的放量，最好使一板、二板、三板形成均匀
+的阶梯状。
+阶段二，连板加速：
+81
+
+=== 第83页 ===
+连板加速阶段的标志就是开始缩量，强势个股甚至一字量很少。
+阶段三，连板走坏：
+连板走坏阶段只需要一天，标志是当天放量收盘跌成阴线，实际放的量和连板的高
+度有关系，二板走坏放量的概率为20%，三板走坏放量的概率为30%，四板走坏放量
+的概率为40%，以此类推，七板走坏放量的概率为70%到100%。
+连板的优势是：
+第一，复盘工作量小。常规的复盘需要研究大盘、板块、个股，工作量很大，而
+连板只需要研究当天的涨停板个股，跌停板个股用于辅助情绪判断即可，工作量小
+很多。
+第二，高效高利。打板后的第二天基本都是高溢价，甚至经常能提前介入龙头，
+获取数板的收益，因此，资金利用率和赚钱效率都非常高。
+交易者采用的连板要点通常和首板类似，也是“抓热点+找龙头+判形态”。区别在
+于，连板打法对涨停时间的要求并没有那么高。实际市场中，前排的股票往往会因
+为一致性预期太强而过早天折，后排的股票反而更容易变成“黑马”，成为真正的
+“换手龙”。
+（3）一字板
+一字板是指股票中的“一字板开板”，描述的是股市的一种现象，即新股或停牌重
+组的个股在经过若干天的一字涨停潮后，当天集合竞价所产生的开盘价小于股市规
+定的涨停价。
+一字板则指开盘后股价立马涨停，K线的开盘价、最高价、最低价、收盘价相同。
+其形成的主要原因是场外主力资金疯狂抢购，场内资金捂盘不卖，导致市场呈现出
+有价无市的状态。一字板一定是集合竞价时涨停的，正式交易时，开盘价就是涨停
+价。在牛市中，一字板出现的频率比较高。
+一字板的优势是：
+对于1只新股或利好股来说，一字板开板有惯性的上冲动能，一般溢价空间比较
+大，所以只要是一字板开板，就有大量资金疯狂抢进，且还有机会连创新高，在短
+短几天内连续涨停，获取超额利润。
+5.连板打板量化交易策略的思维导图
+82
+
+=== 第84页 ===
+图2.12为连板打板量化交易策略的思维导图。
+1进2
+昨天涨停股
+连板
+股票池
+数据清洗
+删除ST、科创板、高换手、一字板
+中小盘
+市值介于50亿元到150亿元之间
+涨停因子：昨日涨停、前日未涨停
+1进2条件
+量能因子：昨日量能是前日量能1.2倍到3倍、或昨日
+量能是前两日量能1.2倍以上
+涨停因子：近两日涨停
+筛选条件
+连板条件
+量能因子：昨日量能是前日量能1.2倍到3倍、且前日
+量能是前两日量能1.2倍
+连板打板量化交易策略思维导图
+策略因子
+换手因子：昨日换手率大于等于5%到10%
+共有因子
+年线因子
+昨日收盘价高于年线（可有可无）
+排序条件
+按照当日大额资金净流入倒序排列，取排名前3只股票
+买入条件
+次日高开1%~5%，在接近涨停前，以涨停价买入
+买入次日低开3%以上卖出
+或现价跌破5%以上卖出
+卖出条件
+或盈利超过5%卖出一半
+或盈利超过9%，且低于22%卖出
+图2.12连板打板量化交易策略的思维导图
+6.连板打板量化交易策略的实战代码示例
+参考代码如下所示:
+83
+
+=== 第85页 ===
+##连板打板量化交易策略代码实现
+##开盘前运行函数
+def before_market_open(context):
+#输出运行时间
+log.info（'函数运行时间（before_market_open）：
+'+str(context.current_dt.time()))
+#更新一下股票池
+stock_pool(context)
+#更新账户股票的atr
+for code in context.portfolio.positions.keys():
+position= context.portfolio.positions[code]
+high_price=get_price(code,start_date=position.init_time,
+end_date=context.current_dt,frequency="1m",fields=['high'],skip_paused
+=True,fq="pre",count=None) ['high'].max()
+if code not in g.cache_data.keys():
+84
+
+=== 第86页 ===
+g.cache_data[code]=dict()
+g.cache_data[code]['high_price'] = high_price
+atr = calc_history_atr(code=code,end_time=get_last_time
+(position.init_time）,timeperiod=ATR_WINDOW,unit=LONG_UNIT)
+if code not in g.cache_data.keys():
+g.cache_data[code] = dict()
+g.cache_data[code]['atr'] = atr
+##开盘时运行函数
+def market_open(context）:
+buy(context)
+sell(context)
+##收盘后运行函数
+def after_market_close(context):
+log.info（str（i函数运行时间
+(after_market_close):'+str(context.current_dt.time())))
+#得到当天所有成交记录
+trades = get_trades()
+log.info（"收盘时的账户记录:",str（context.portfolio.positions）)
+for _trade in trades.values():
+log.info（'成交记录：'+str（_trade）)
+# if g.stock_pool_update_day % CHANGE_STOCK_POOL_DAY_NUMBER == O:
+#更新股票池
+stock_pools = set()
+log.info（'一天结束'）
+lg+("＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃
+#＃＃＃＃＃*)
+def load_fundamentals_data(context):
+加载财务数据，选出市值大于10亿元到350亿元的个股
+# names=get_all_securities(types=['stock']， date=None)
+df=get_fundamentals(query(valuation).filter(valuation.market_
+cap>10).filter(valuation.market_cap<350))
+return df['code'].tolist()
+def buy(context):
+买入逻辑，开仓前买入
+85
+
+=== 第87页 ===
+86
+
+=== 第88页 ===
+for code in g.stock_pool:
+if code in context.portfolio.positions.keys():
+continue
+current_data=get_current_data() [code]
+if
+current_data==None:
+return
+if is_high_limit(code):
+continue
+position_amount=calc_position(context,code)
+log.info（"计算出来的仓位量：",position_amount）
+num=g.stockNum-len(context.portfolio.positions)
+if(num>0):
+order_=order_target(security=code,amount=position_amount)
+log.info（"成交记录2022:",str（order_）)
+log.info（"当前的账户记录：",str(context.portfolio.positions）)
+if((order_is not None） and (order_.filled>o)):
+log.info（"成交了吗？")
+log.info（"交易买入"，code，"成交均价"，order_·price，"买入的股数"，
+order_.filled)
+atr = calc_history_atr(code=code,end_time=get_last_time
+(context.current_dt）,timeperiod=ATR_WINDOW,unit=LONG_UNIT)
+if code not in g.cache_data.keys():
+g.cache_data[code] = dict()
+g.cache_data[code]['atr'] = atr
+g.cache_data[code] ['high_price'] =
+current_data.last_price
+g.bar_number=g.bar_number+1
+g.stock_pool=[]
+pass
+def is_high_limit(code):
+current_data=get_current_data()[code]
+if current_data.last_price>=current_data.high_limit:
+return True
+if current_data.paused:
+return True
+return False
+def is_low_limit(code):
+current_data=get_current_data()[code]
+87
+
+=== 第89页 ===
+88
+
+=== 第90页 ===
+if current_data.last_price<=current_data.low_limit:
+return True
+if current_data.paused:
+return True
+return False
+#m卖票策略
+def sell(context):
+sell_list=list(context.portfolio.positions.keys())
+if(len(sell_list)>0):
+for stock in sell_list:
+close_datal = get_bars(stock, count=l， unit='1m',
+fields=['close'])[0]['close']
+cost=context.portfolio.positions[stock].acc_avg_cost
+close_data=attribute_history(stock,5,'1d',['close'])
+current_price=get_price(stock, start_date=None,
+end_date=context.current_dt， frequency='lm'， fields=['close'],
+skip_paused=True， count=l）.iloc[0]['close']
+pre_close=close_data['close'][-1]
+if(current_price<cost*0.90):
+order_target(stock,0)
+log.info（"亏本卖出：%s"%（stock))
+elif current_price>=cost*1.20:
+if (is_high_limit(stock)):
+continue
+order_target(stock,0)
+log.info（"赚钱卖出：%s"%（stock））
+pass
+def stop_loss(context):
+111
+跟踪止损
+for code in context.portfolio.positions.keys():
+position = context.portfolio.positions[code]
+if position.closeable_amount <= 0:
+continue
+if is_low_limit(code):
+continue
+current_data= get_current_data()[code]
+if current_data == None:
+continue
+current_price = current_data.last_price
+#获取持仓期间最高价
+start_date = context.current_dt.strftime("%Y-%m-%d"）+ " 00:00:0o"
+89

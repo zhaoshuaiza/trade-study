@@ -1,0 +1,376 @@
+=== 第111页 ===
+投资组合
+年化收益
+夏普比率
+最大回撤率
+收益波动率
+信息比率
+Beta
+Alpha
+创建天数
+自创建日收益
+原策略
+1.07%
+-0.14
+51.07%
+21.10%
+0.08
+0.45
+-0.83%
+1227
+-22.22%
+沪深300
+-0.66%
+-0.23
+39.59%
+20.00%
+4.81%
+对冲后收益
+0.13%
+-0.21
+33.02%
+18.29%
+0.02
+-0.46
+-6.00%
+1227
+-26.01%
+收益曲线
+周收益
+收益分布
+最大回撤分布
+换手率分布
+年度收益统计
+月度收益统计
+收益周期统计
+收益○回撤
+口使用对数轴
+户深300
+原策略收益率
+对冲后收益率
+创建后收益
+100.00%
+80.00%
+60.00%
+40.00%
+20.00%
+0.00%
+-20.00%
+2018-08-16
+2019-02-12
+2019-07-30
+2020-01-16
+2020-0713
+020-12-29
+2021-06-23
+2021-12-10
+2022-06-07
+2022-11-23
+2023-05-17
+100.00%
+0.00%
+2018-08-16
+2019-02-12
+2019-07-30
+2020-01-16
+2020-07-13
+2020-12-29
+2021-06-23
+2021-12-10
+2022-06-07
+2022-11-23
+2023-05-17
+展示区间
+2018/03/01
+2023/07/26
+1个月3个月6个月1年2年全部实盘
+图2.19修正增强后的彼得·林奇多因子量化交易策略的收益统计图
+3.彼得·林奇多因子量化交易策略的实战代码示例
+参考代码如下所示：
+110
+
+=== 第112页 ===
+def handlebar(ContextInfo):
+rankl = {}
+rank2 = {}
+rank_total = {}
+tmp_stock = {}
+d = ContextInfo.barpos
+price = ContextInfo.get_history_data(1,'1d','open',3)
+ifd>5andd%5==0:
+#每5天一调仓
+nowDate =
+timetag_to_datetime(ContextInfo.get_bar_timetag(d),'%Y%m%d')
+print（'调仓日：'，nowDate)
+buys， sells = signal(ContextInfo)
+#计算调仓买，卖列表
+order = {}
+for k in sells:
+print('ready to sell')
+111
+
+=== 第113页 ===
+order_shares(k,-ContextInfo.holdings[k]*100,
+'fix',price[k][-l],ContextInfo,ContextInfo.accountID)
+ContextInfo.money += price[k][-l] * ContextInfo.holdings[k] *
+100 - 0.0003*ContextInfo.holdings[k]*100*price[k][-1]
+#手续费按万三设定
+ContextInfo.holdings[k] * 100 -
+0.0003*ContextInfo.holdings[k]*100*price[k][-1]
+#print price[k][-1]
+print(k)
+#print ContextInfo.money
+ContextInfo.holdings[k] = 0
+for k in buys:
+print('ready to buy')
+order[k] = int(ContextInfo.money_distribution[k]/
+(price[k][-1]))/100
+order_shares(k,order[k]*lo0,'fix',price[k][-l],
+ContextInfo,ContextInfo.accountID)
+ContextInfo.buypoint[k]= price[k][-l]
+ContextInfo.profit -= 0.0003*order[k]*100*price[k][-1]
+print(k)
+ContextInfo.holdings[k] = order[k]
+print(ContextInfo.money,ContextInfo.profit,ContextInfo.capital)
+profit = ContextInfo.profit/ContextInfo.capital
+if not ContextInfo.do_back_test:
+ContextInfo.paint('profit_ratio'， profit，-l，0)
+def signal(ContextInfo):
+buy = {i:0 for i in ContextInfo.s}
+sell = {i:0 for i in ContextInfo.s}
+filter(ContextInfo)
+sort_candidate_to_buy(ContextInfo)
+candidate_buy30 = ContextInfo.candidate_buy[:30]
+for k in candidate_buy30:
+hold = ContextInfo.holdings.get(k， 0)
+if hold == 0:
+buy[k]=1#如果在待买列表，且没有持有，则买入
+for k， hold in ContextInfo.holdings.items():
+if not (k in candidate_buy30):
+if hold == 1:
+sell[k]=1#如果不在待买列表，且持有，则卖出
+return buy, sell
+#买入卖出备选
+112
+
+=== 第114页 ===
+def filter(ContextInfo):
+1I 11 1I
+筛选因子：
+选取利润总额较大的股票，比如单季利润大于1000万元
+选取股票价格/每股自由现金流小于10的股票
+选取资产负债率低的股票，比如低于25%
+选取市盈率/净利率同比增长率小于1的股票
+11 11 1I
+ContextInfo.candidate = {}
+#选取利润总额较大的股票，比如单季利润大于1000万元
+filter_tot_profit(ContextInfo)
+#选取股票价格/每股自由现金流小于10的股票
+filter_price__CashEquivalentPs(ContextInfo)
+#选取资产负债率低的股票，比如低于25%
+filter_gear_ratio(ContextInfo)
+#选取市盈率/净利率同比增长率小于1的股票
+filter_PE__net_profit_incl_min_int_inc(ContextInfo)
+def filter_tot_profit(ContextInfo):
+index = ContextInfo.barpos
+for one in ContextInfo.s:
+market， code = one.split('.')
+V = ContextInfo.get_financial_data('ASHAREINCOME'， 'tot_profit',
+market， code，index);
+ifv>1000：#利润大于1000万元
+ContextInfo.candidate[one]= ContextInfo.candidate.get(one,1)
+and 1
+else:
+ContextInfo.candidate[one]=0
+def filter_price__CashEquivalentPs(ContextInfo):
+index = ContextInfo.barpos
+nowDate =
+timetag_to_datetime(ContextInfo.get_bar_timetag(ContextInfo.barpos),'%
+Y%m%d')
+hisdict = ContextInfo.get_history_data(l,'ld','close')
+for stockcode in ContextInfo.s:
+if not (stockcode in hisdict）:
+continue
+close = hisdict[stockcode][0]
+113
+
+=== 第115页 ===
+fieldList = ['Per_Share_Analysis.CashEquivalentPS']
+cash =
+ContextInfo.get_factor_data(fieldList,stockcode,nowDate,nowDate)
+if（close／cash）<10：#选取股票价格/每股自由现金流小于10的股票
+ContextInfo.candidate[one] = ContextInfo.candidate.get(one，1)
+and 1
+else:
+ContextInfo.candidate[one]=0
+def filter_gear_ratio(ContextInfo):
+index = ContextInfo.barpos
+for one in ContextInfo.s:
+market， code = one.split('.')
+v = ContextInfo.get_financial_data('PERSHAREINDEX'，'gear_ratio',
+market，code，index);
+ifv<0.25：#选取资产负债率低的股票，比如低于25%
+ContextInfo.candidate[one] = ContextInfo.candidate.get(one，1)
+and 1
+else:
+ContextInfo.candidate[one] = 0
+def filter_PE__net_profit_incl_min_int_inc(ContextInfo):
+index = ContextInfo.barpos
+for stockcode in ContextInfo.s:
+fieldList = ['Valuation_and_Market_Cap.PE']
+pe =
+ContextInfo.get_factor_data(fieldList,stockcode,nowDate,nowDate)
+market， code = one.split('.')
+du_profit_rate = ContextInfo.get_financial_data('PERSHAREINDEX',
+'du_profit_rate'， market, code, index);
+if (pe ／ du_profit_rate）< 1:
+#选取市盈率/净利率同比增长率小于1的股票
+ContextInfo.candidate[one] = ContextInfo.candidate.get(one，1)
+and 1
+else:
+ContextInfo.candidate[one] = 0
+def sort_candidate_buy(ContextInfo):
+data = []
+for stockcode, flag in ContextInfo.candidate.items():
+if not flag:
+continue
+fieldList = ['Operation.InventoryTRate']
+InventoryTRate =
+114
+
+=== 第116页 ===
+ContextInfo.get_factor_data(fieldList,stockcode,nowDate,nowDate)
+fieldList = ['Analyst_Estimation.SFYl2P']
+SFY12P=
+ContextInfo.get_factor_data(fieldList,stockcode,nowDate,nowDate)
+data.append（{'code'：stockcode，‘存货周转率'：InventoryTRate，'预期
+营收增长率'：SFY12P})
+df = pd.DataFrame(data)
+df=df.sort_values（by=［'存货周转率'，‘预期营收增长率']，ascending=[True，
+False])
+ContextInfo.candidate_buy= df['code'].tolist()
+115
+
+=== 第117页 ===
+2.5另类量化交易策略
+量化交易策略的基础是数据，但金融本身能产生的数据是有限的。因此，有很多量
+化交易者想到了利用另类数据生成量化交易策略。世界上已经有近50%的基金经理
+在使用另类数据，还有25%的基金经理计划在1年内引入另类数据。在这些另类数据
+中，利用爬虫从网页中爬取的数据占大多数，特别是舆情数据的使用频率比较高。
+在中国，大部分投资者对另类数据的使用还处于探索期。
+2.5.1另类量化交易策略的底层逻辑
+前面提过，另类量化交易策略的思路不但难以复制，实施起来也困难重重，因其本
+质都是利用信息差。使用另类量化交易策略的投资者认为，非金融类数据对人们的
+投资决策同样影响巨大，而普通金融类数据由于可以被大部分投资者轻易得到，所
+以反而会失去信息优势。
+另类量化交易策略的一些应用场景甚至被搬上了银幕，在美剧《亿万》
+（Billions）中，华尔街对冲基金就利用卫星数据分析经济和行情，以获取超额的
+阿尔法收益。全球最大的空头基金公司尼克斯联合基金公司的创始人及掌门人一一
+詹姆斯·查诺斯，以及数位华尔街金融大佬都曾在其中出镜。现在，这一幕已在中
+国成为现实。招商银行理财首席投资官曾经讲过：“招商银行已经用了170多颗卫
+星对标的进行监控，（招商银行金融应用卫星）总数据量已经超过了1000多TB。’
+另类量化交易策略与传统量化交易策略相比，具备5个优势：
+（1）可以更好地利用机器学习。由于数据不再依赖于金融本身，所以其密度和频
+次可以更高，从而更有利于用机器学习的方法进行策略的深度挖掘。
+（2）能发现未被挖掘的观点。与传统方法相比，另类数据挖掘由于维度不同，所
+产生的价值可能更为深刻。
+（3）具有更长的生存时间。传统量化交易策略很容易因为使用者的增加而失效，
+但另类量化交易策略对数据的获取天然带有“护城河”优势，从而让另类量化交易
+策略拥有更长的生命周期。
+（4）策略的生成更加泛化。另类量化交易策略可以利用一切可以想到的相关性信
+息与数据，从而不再仅仅依赖于金融数据本身，这让不同领域的人进行跨界量化交
+易成为可能。
+116
+
+=== 第118页 ===
+（5）更加高效。另类量化交易策略通常来讲都比较高效，这与其具有更广泛的覆
+盖度密切相关。
+另类量化交易策略通常会考虑利用15类数据：社交媒体数据、新闻评论、网页搜索
+数据、天气预报、卫星图像、穿戴设备数据、物联网数据、App数据、高频数据、
+专家及大V观点、ESG数据、员工数据、商场客流数据、个人消费数据、地理位置
+等。这些数据也可以按来源被归纳为由人产生、由商业活动产生和由传感器产生。
+当然，使用另类量化交易策略也有一些显而易见的弊端。比如收集数据的费用昂
+贵，很可能出现策略收益无法覆盖数据收集相关费用的情况；再比如，会涉及个人
+隐私和商业隐私，甚至会引发监管风险。
+2.5.2另类量化交易策略的代表人物及其投资逻辑
+1.另类量化交易策略的代表人物一一乔治·索罗斯
+（臭名昭著）的汇率投机者，他在1992年做空英榜、1997年做空泰铁的操作都已成
+为传奇。量子基金在自创建以来的40年时间里，总共为投资者产生了400亿美元的
+收益，是史上最成功的对冲基金之一。如果一位投资者在1969年买入1万美元的量
+子基金，那么到1996年他将得到3亿美元的收益，比本金增长了3万倍，平均年收益
+在30%以上。
+索罗斯之所以能成为另类量化交易策略的代表人物，是因为其提出的反身性理论
+（Theoryof Reflexivity）。虽然反身性理论一直不被主流经济学界重视和接
+纳，但是索罗斯以其实践结果证明反身性理论具有不容忽视的有效性与令人神往的
+独特魅力。
+索罗斯提出反身性理论的目的，不是技术性地预测证券市场的涨落，也不是专业性
+地分析金融问题，而是搁置主流经济学，创造出一套能够解决实际问题的新的理
+论。正如他自己所说：“我的幻想是用反身性理论，来解释20世纪80年代的大萧
+条，一如凯恩斯的《就业、利息和货币通论》解释了20世纪30年代大萧条。”索罗
+斯的反身性理论，在哲学逻辑上可以被解释为黑格尔辩证法和马克思辩证唯物主义
+的综合，接受信息不完全的现实假设，构建市场情况与市场主体之间的认识函数
+y=f（x）和参与函数x=Φ（y），实现“理解现实世界的要求将迫使人们的视线从
+臆测的最终结果（均衡）上移开，转向周围生动的、真实的经济变化”。
+由于量子基金并不是公开的基金，所以很难探究其交易逻辑。唯一可以接近其交易
+思想的，应当是索罗斯本人所著的《金融炼金术》。这本书并不是定位于金融投资
+方法，而是更接近于哲学著作。索罗斯自己也认为，《金融炼金术》是一本起始于
+117
+
+=== 第119页 ===
+哲学思考，落实于方法论探讨的书。索罗斯在书的结尾处写道：“应该强调的是，
+本书并非股市致富的实用指南。它几乎囊括了我的平生所学，至少在理论形态上是
+如此。我没有藏匿任何东西，但推理的链条却是反向的。本书不是讨论怎样用我的
+方法去赚钱；相反，它从我在金融市场的经验中发展出一种方法，用以研究一般性
+的历史过程，特别是当前的历史。如果不是出于这一目的，本书可能根本不会涉及
+我的投资活动。”
+如果索罗斯在书中透露的哲学思想是他在投资时的真实想法，那么可以用一句话来
+概括他的底层投资逻辑：根据反身性理论，金融市场中的投资者做多情绪会在上涨
+行情中得到不断的正向激励，进而致使连续暴涨的情况的出现；同样，做空情绪也
+会在下跌行情中得到不断的正向激励，进而致使连续暴跌的情况的出现。
+当然，索罗斯的投资行为也为很多经济学家所质疑和不齿。因为，后期的索罗斯已
+经从信息差的获取者，变身为信息差的制造者。在1997年的东南亚金融危机时，索
+2.国外新奇的另类量化交易策略
+核试验多空策略，策略来源：韩国基金经理。朝鲜核试验，始于2006年10月9日，
+至今已经至少进行了6次。策略专家发现，每次试验后国际黄金都会大涨，而韩国
+股票指数会短期下跌。这个策略已经盛行10多年了，以至于现在有些失效了。具体
+操作是在韩朝边境放震动探测仪，当探测到的振幅超过一定数量时，就启动策略
+一一做多黄金、做空股票指数。后来，使用这个策略的人越来越多，导致该策略对
+设备的敏感度要求越来越高，有些人甚至会用卫星提前观察朝方的部署，预测什么
+时候会进行核试验，从而达到提前布局的目的。
+看天气多空策略，策略来源：文艺复兴。桑德斯是最早研究天气和股市相关性的
+响了道指的日收益率，市场收益率在阴天时要显著低于晴天。另有两位学者
+Hirshleifer和Shumway将桑德斯的研究拓展到全球主要股市，发现全球26个股市中
+有25个的收益都与阳光/云层覆盖率显著相关，即交易所所在地越是阳光灿烂（云
+层覆盖率越低），股票指数当日收益就相对越高。据说，文艺复兴是较早应用这一
+策略的投资机构，其使用的方法即看纽约天气，艳阳天做多，阴雨天做空。
+推特多空策略，策略来源：美国宽客。通过对特朗普发的推特的数据复盘，有人
+发现在其使用推特账号的143个月中，一共有146次影响了金融市场的涨跌·····美银
+美林集团的分析师曾在一份报告中表示，自2016年以来，当特朗普日发推特量超过
+35条时，股市收益为-9个基点；而当其日发推量少于5条时，股市收益则达到5个基
+点。换言之，特朗普越少发推特，美国股市的表现就越好。撰写该报告的分析师还
+强调，这个结论是具有统计学意义的。美国的一帮宽客早就发现了这一规律，并用
+118
+
+=== 第120页 ===
+语义分析人工智能软件，每分每秒地盯着推特，随时根据特朗普所发推特的内容决
+定是否做多股市。
+国外还有很多另类量化交易策略，思路都很奇特。比如，在核电站周围布置红外监
+测设备，以检测发电情况，从而对电价进行预测。再比如，某期货交易员雇直升机
+在巴西铁道上巡逻观测矿产出货情况，以求在其到达港口之前判断产量，从而决定
+投资方向。
+3.中国市场中的另类量化交易策略基金
+中国市场上近几年也崛起了一批另类量化交易策略基金，2022年也引来了不少机构
+资金和FoF（FundofFunds，基金中的基金）的关注。下面给大家介绍2只国内的
+另类量化交易策略基金。
+（1）恒泰融安干睿量化1号
+策略收益：如图2.20所示，从2022年1月1日至2022年7月22日，恒泰融安干睿量化
+1号在这将近8个月的时间里，收益率为7.25%，最大回撤为-1.15%，超越沪深300指
+数22.84%，夏普比率为2.68（年化），而同类基金同期的夏普比率平均为负值。
+策略简介：基于量化技术和手段，利用动态数据（汇率、石油价格等）、风险因
+子（风险溢价、流动性暴露等）、基本面（A股利润构成、热点板块归因等）等量
+化情绪指标构建择时信号，确定中期最大仓位水平。在微观择股层面，通过量化热
+点板块归因及其与指数的共性，界定埋伏的板块，量化当前领涨类股票的个股和分
+支题材的联动效应，筛选股票池。对可理伏个股进行对标吻合程度、流通市值、筹
+码形态、启动时机的微观量化研究，确定触发交易条件与头寸比例。策略平均持仓
+周期在3天以内，年初以来仓位多在30%以内，持仓数量不到20只。
+119
