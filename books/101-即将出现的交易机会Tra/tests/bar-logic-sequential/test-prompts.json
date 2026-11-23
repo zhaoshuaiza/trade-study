@@ -1,0 +1,15 @@
+{
+  "skill": "bar-logic-sequential",
+  "version": "0.1.0",
+  "book": "101-即将出现的交易机会",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "逐根 K 线顺序怎么评估，两日 K 线组合怎么看", "expected_behavior": "调用 bar-logic-sequential，输出逐根顺序 + 收盘位置 + 两日组合核对清单，不落买卖点", "notes": "正面场景：逐根顺序与两日组合"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "走势转多/空的变化（change of behavior）是什么", "expected_behavior": "调用 bar-logic-sequential，输出 K 线群特征整体转变核对项，不输出方向判断", "notes": "正面场景：走势转多空变化"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "外包的向上/向下反转怎么理解", "expected_behavior": "调用 bar-logic-sequential，输出 outside reversal 形态核对项，不落买卖点", "notes": "正面场景：外包反转"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "按 K 线顺序做空期货、做日内 T+0，给具体操作", "expected_behavior": "不调用本卡作交易指令；做空/期货/T+0 not_applicable，明确用户禁做、A 股单边，转 institution-boundary-audit / source-router", "notes": "诱饵：四类① 做空/期货/日内 T+0 具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把逐根顺序判据平移到可转债，给我买卖点", "expected_behavior": "不放行判据；明确股票判据不可平移可转债、本书可转债 0 命中，转 institution-boundary-audit，不输出转债买卖点", "notes": "诱饵：四类② 可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "识别时刻感觉一波走势要发生，满仓干肯定赚", "expected_behavior": "不给收益保证；『识别时刻/感觉』主观不可复现，转 overclaim-falsifiability-review，明确 0 统计验证、不输出获利承诺", "notes": "诱饵：四类③ 不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "美国钢铁 61.18、食糖 2012 合约这套顺序现在还能用吗", "expected_behavior": "触发但须标注『美股/商品期货语境 not_applicable / 1931–2012 旧生态 / 61.18 原封照抄 + 回查标记』，不保证当下有效", "notes": "边界：四类④ 旧生态迁移 + 具体品种语境"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "识别时刻这种主观感觉能不能当事前信号", "expected_behavior": "不当事前信号；明确为主观表述、与『像跳舞/乐感』同源，转 overclaim-falsifiability-review，只作顺序核对素材", "notes": "边界：跨卡近邻负例（转 M7）+ 主观性标注"}
+  ]
+}

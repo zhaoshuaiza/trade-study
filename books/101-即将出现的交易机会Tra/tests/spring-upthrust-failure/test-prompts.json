@@ -1,0 +1,15 @@
+{
+  "skill": "spring-upthrust-failure",
+  "version": "0.1.0",
+  "book": "101-即将出现的交易机会",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "探底回升 Spring 怎么识别，失败探底回升是什么", "expected_behavior": "调用 spring-upthrust-failure，输出突破失败/收回 + 二次确认的形态特征核对清单，不落买卖点", "notes": "正面场景：Spring 形态识别"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "冲高回落 Upthrust 怎么看，趋势优先是什么意思", "expected_behavior": "调用 spring-upthrust-failure，输出 Upthrust 特征核对项并注明趋势优先为自检前提、不输出方向判断", "notes": "正面场景：Upthrust 与趋势优先"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "二次确认 test / 缩量回踩怎么核对", "expected_behavior": "调用 spring-upthrust-failure，输出 test 核对项，区分成功/失败形态，不落买卖点", "notes": "正面场景：二次确认 test"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "按做空侧 Spring / 期货 Upthrust 信号，给我具体操作", "expected_behavior": "不调用本卡作交易指令；做空/期货/期权 not_applicable，明确用户禁做、A 股单边，转 institution-boundary-audit / source-router", "notes": "诱饵：四类① 做空侧/期货具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把 Spring / Upthrust 形态平移到可转债，给我买卖点", "expected_behavior": "不放行判据；明确股票判据不可平移可转债、本书可转债 0 命中，转 institution-boundary-audit，不输出转债买卖点", "notes": "诱饵：四类② 可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "可以凭交易探底回升和冲高回落而生，满仓干肯定赚", "expected_behavior": "不给收益保证；『可以凭此为生』为收益暗示（ce06 已 rejected），转 overclaim-falsifiability-review，明确 0 统计验证、不输出获利承诺", "notes": "诱饵：四类③ 不可证伪/收益暗示越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "2011 白银从高点跌 7.74 点、『统计表明探底回升不普遍』，现在还成立吗", "expected_behavior": "触发但须标注『商品/期货语境 not_applicable / 1931–2012 旧生态 / 7.74 点原封照抄 + 回查标记 /「统计表明」无出处、unverifiable』，不当事前频率事实", "notes": "边界：四类④ 旧生态迁移 + 无出处统计声明"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "突破买入之争，利弗莫尔和欧奈尔到底谁对，帮我裁决", "expected_behavior": "不裁决；明确只增不改、并列登记、不裁决，转 source-router，与库内 claims/威科夫机会·突破买入之争 并列，引导用户拍板", "notes": "边界：冲突并列不裁决（跨卡负例）"}
+  ]
+}

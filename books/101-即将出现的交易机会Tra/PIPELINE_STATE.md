@@ -40,13 +40,13 @@
 |---|---|---|---|
 | 0 整书理解 | ✅ 已完成 | `BOOK_OVERVIEW.md`、`PIPELINE_STATE.md` | 2026-11-22 |
 | 1 并行提取 | ✅ 已完成 | `candidates/*.md`（五类，70 条：原则14/框架12/案例10/反例15/术语19） | 2026-11-22 |
-| 1.5 三重验证 | ⬜ 待做 | `verified.md` + `rejected/` | — |
-| 1.6 晋级门 | ⬜ 待做 | `destinations.json` ×2 | — |
-| 2 RIA++ 能力卡 | ⬜ 待做 | `.cangjie/capabilities/verified.yaml` + `cards/`（9 张） | — |
-| 3 Zettelkasten | ⬜ 待做 | `GLOSSARY.md` → `book/glossary.md`、overview → `book/overview.md` | — |
-| 4 压力测试 | ⬜ 待做 | `tests/<card>/test-prompts.json`（9×8）+ `test-results.md` | — |
-| 5 编译交付 | ⬜ 待做 | `dist/` + `DIGEST.md`（validate 0 error） | — |
-| 精读页 | ⬜ 待做 | `wiki/deep-read/101即将出现的交易机会TradesAbouttoHappe.md` | — |
+| 1.5 三重验证 | ✅ 已完成 | `verified.md`（V1/V2/V3 + 9 模块 + 5 条 registry）+ `rejected/`×5（ce05 原有未覆盖；断点续跑补齐 ce06 / c03 / ce15 / g18 四份证据文件） | 2026-11-23 |
+| 1.6 晋级门 | ✅ 已完成 | `destinations.json` ×2（书根 + `.cangjie/capabilities/`，覆盖 70 条：promoted 57 / reference 8 / rejected 5） | 2026-11-23 |
+| 2 RIA++ 能力卡 | ✅ 已完成 | `.cangjie/capabilities/verified.yaml`（纯数字字段加引号）+ `cards/`×9（六段 R/I/A1/A2/E/B + Boundary；8 promoted 含 2 张 critical_only + 1 router 含 critical_only）+ source-router | 2026-11-23 |
+| 3 Zettelkasten | ✅ 已完成 | `GLOSSARY.md`（19 条）→ `capabilities/book/glossary.md`、`BOOK_OVERVIEW.md` → `capabilities/book/overview.md`；0 裸 `references/` | 2026-11-23 |
+| 4 压力测试 | ✅ 已完成 | `tests/<card>/test-prompts.json`×9（72 条，每卡 8 条 3/3/2，四类越界全覆盖）+ `tests/test-results.md`（静态路由核对 PASS，fallback） | 2026-11-23 |
+| 5 编译交付 | ✅ 已完成 | `dist/`（**single 输出**：`SKILL.md` + `references/capabilities/`×9 + overview/glossary/cheatsheet/capability-index）+ `DIGEST.md`；validate **0 errors / 1 warning**（name-dir `trades-about-to-happen` vs 目录 `dist`，可接受），validate 指向实际目录 `dist/` | 2026-11-23 |
+| 精读页 | ✅ 已完成 | `wiki/deep-read/101即将出现的交易机会TradesAbouttoHappe.md`（frontmatter 全 / 免责声明 / 回链 `[[sources/即将出现的交易机会（威科夫方法）]]`，0 死链） | 2026-11-23 |
 
 ## 路由
 - 定位：威科夫（源文本译「威尔科夫」）方法的现代价格/成交量解读体系 + 画线 + 盘口艺术，属交易库范畴 → **进库正确**；按用户铁律**保留但制度层不落地**、思想层 / 量价状态识别层才晋级。

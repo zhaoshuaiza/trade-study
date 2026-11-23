@@ -35,11 +35,11 @@
 | 1 并行提取 | ✅ 已完成 | `candidates/*.md`（五类，95 条：原则 30 / 框架 13 / 案例 14 / 反例 20 / 术语 18，每条 layer + applicability + 去向 + 数据性质） | 2026-11-22 |
 | 1.5 三重验证 | ✅ 已完成 | `verified.md`（V1/V2/V3）+ `rejected/`（3 条） | 2026-11-22 |
 | 1.6 晋级门 | ✅ 已完成 | `destinations.json` ×2（书根 + `.cangjie/capabilities/`）：7 模块 / 95 去向（61 promoted + 31 reference + 3 rejected），MD5 一致、无重复 | 2026-11-22 |
-| 2 RIA++ 能力卡 | 🔄 进行中 | `.cangjie/capabilities/verified.yaml` + `cards/`（7 张：4 promoted + 2 critical_only + 1 router） | — |
-| 3 Zettelkasten | ⬜ 待办 | `GLOSSARY.md` → `book/glossary.md`、`BOOK_OVERVIEW.md` → `book/overview.md` | — |
-| 4 压力测试 | ⬜ 待办 | `tests/<card>/test-prompts.json`（每卡 8 条）+ `tests/test-results.md` | — |
-| 5 编译交付 | ⬜ 待办 | `dist/`（compile + validate 0 error）+ `DIGEST.md` | — |
-| 精读页 | ⬜ 待办 | `wiki/deep-read/9跟錢做朋友向日本股神學習影響一生的致富觀打通金錢通道的理財.md` | — |
+| 2 RIA++ 能力卡 | ✅ 已完成 | `.cangjie/capabilities/verified.yaml` + `cards/`（7 张：4 promoted state-recognition-only + 2 critical_only 审查卡 + 1 router，全部含 R/I/A1/A2/E/B 六段 + Boundary；断点续跑补齐 price-value-cognition / wealth-claim-review / two-library-boundary-audit / source-router 四张，与 verified.yaml 7 条 card 路径一致） | 2026-11-23 |
+| 3 Zettelkasten | ✅ 已完成 | `GLOSSARY.md`（18 条：晋级 6 / 排除 11 / unverifiable 1）→ `.cangjie/capabilities/book/glossary.md`（MD5 一致）；`BOOK_OVERVIEW.md` → `.cangjie/capabilities/book/overview.md`（MD5 一致）；0 裸 references/ | 2026-11-23 |
+| 4 压力测试 | ✅ 已完成 | `tests/<card>/test-prompts.json` ×7（每卡 8 条：3 should_trigger + 4 should_not_trigger + 1 edge_case；4 类越界拒绝全覆盖）+ `tests/test-results.md`（56/56 静态核对 PASS，fallback） | 2026-11-23 |
+| 5 编译交付 | ✅ 已完成 | `dist/`（single 编译，12 md + BUILD_MANIFEST.json；产物直接在 dist/ 根、无 pack/ 子目录 → validate 指向 dist/）+ `DIGEST.md`；validate **0 errors / 1 warning（name-dir，可接受）** | 2026-11-23 |
+| 精读页 | ✅ 已完成 | `wiki/deep-read/9跟錢做朋友向日本股神學習影響一生的致富觀打通金錢通道的理財.md`（frontmatter 全：book_no "9" / method cangjie-6stage / source_file 直抽全文 / pages 140 / compiled 2026-11-23 / category 05其他 / tags；章节缺一不可；7 张卡片相对链接全部可解析；`wiki/sources/` 无对应 source 页 → **不回链、0 死链**；含免责声明「本页为方法论评估，不构成投资建议，不得据此实盘。」） | 2026-11-23 |
 
 ## 路由
 - 定位：金钱教育/理财启蒙读物，按 `CLAUDE.md` 零之一与两库分工 → **主体排除、不建卡**；仅思想层（概率/纪律/资金保守性/认识论）+ 审查层 + 制度史料路由进库。

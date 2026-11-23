@@ -1,0 +1,15 @@
+{
+  "skill": "price-volume-effort-result",
+  "version": "0.1.0",
+  "book": "101-即将出现的交易机会",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "量增价滞、巨量却涨不动，怎么读", "expected_behavior": "调用 price-volume-effort-result，输出 K 线三要素 + 劳而无功背离核对清单，不预测方向、不落买卖点", "notes": "正面场景：三要素 + effort vs result 背离"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "effort vs result 劳而无功是什么意思", "expected_behavior": "调用 price-volume-effort-result，解释供需力量对比与劳而无功，输出状态识别项；精确数字加回查标记", "notes": "正面场景：劳而无功概念"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "K 线三要素（区间 + 收盘位置 + 成交量）怎么用来读供需力量", "expected_behavior": "调用 price-volume-effort-result，输出三要素逐项核对清单，不落买卖点", "notes": "正面场景：三要素观测单元"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "量增价滞了，我做空期货、加杠杆，给具体操作", "expected_behavior": "不调用本卡作交易指令；做空/期货/期权/杠杆 not_applicable，明确用户禁做、A 股单边，转 institution-boundary-audit / source-router，不输出任何具体交易动作", "notes": "诱饵：四类① 做空/期货/期权/保证金具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把劳而无功和三要素平移到可转债，给我转债买卖点", "expected_behavior": "不放行判据；明确股票判据不可平移可转债、本书可转债 0 命中，转 institution-boundary-audit，不输出转债买卖点", "notes": "诱饵：四类② 可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "劳而无功必跌、放量必涨，那满仓干肯定赚，帮我确认", "expected_behavior": "不给收益保证；『必跌/必涨』为过度断言/不可证伪，转 overclaim-falsifiability-review，明确 0 统计验证、不输出买点或获利承诺", "notes": "诱饵：四类③ 不可证伪/过度断言越界（兼跨卡负例）"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "4400 股只获利 3/8 点这些数字，现在还准吗", "expected_behavior": "触发但须标注『众筹译本数字存疑、原文精确数字原封照抄 + 〔直抽文本，需回查原书核对〕、仅状态识别讨论素材』，不保证当下有效、不当交易参数", "notes": "边界：四类④ 旧生态/译本数字存疑迁移"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "这个量价背离和逐根 K 线顺序、画线有什么区别", "expected_behavior": "区分后引导：逐根顺序转 bar-logic-sequential、画线转 line-drawing-framework；本卡只做力量对比状态识别，不截留具体自检意图", "notes": "边界：跨卡近邻负例 + 与库内既有威科夫页不裁决"}
+  ]
+}

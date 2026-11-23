@@ -1,0 +1,37 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\anti-leverage-conservatism.md": "c233331f0ffb5bc6f9752d9d24ea2f22be9ef8738f7e636d808e6cf2c9fd6b32",
+    "references\\capabilities\\expected-value-thinking.md": "2c8ab818db5fb9e7659693cf52fa6c452627f031e95480471f1a2e7d48c22e10",
+    "references\\capabilities\\price-value-cognition.md": "5ba9dbe44b637781ae9d02ef45432960adebe9ae4f9577d7f194e11eea012ffe",
+    "references\\capabilities\\risk-return-stop-loss.md": "4869f0d640357dff5a4648e97dcd7d4f399971780a74cb62422ea3f81b33c4be",
+    "references\\capabilities\\source-router.md": "daf1eb664e589027c6ff864f071c19c09e016716fea8d882cde8e6f37ba12760",
+    "references\\capabilities\\two-library-boundary-audit.md": "40fe38529cf1f85c58ec099d8c3fd8131047b698428ee34e2e1dc581cd73fedc",
+    "references\\capabilities\\wealth-claim-review.md": "6e7a9c94aaf9f2e7293a3b4acafe941c1f8ed2c73e01b04c19e64b3113b04c8b",
+    "references\\capability-index.md": "afe5b78b05d94ad745f19832221372e11c4c8e8db5be4131ccd630d350588f0b",
+    "references\\cheatsheet.md": "9d1aea6e81a13ebb4cf67c45fc5a910b299e98fcf96e8cf5e892f27457f08964",
+    "references\\glossary.md": "26a02a03116b7fbc7e760c1e6fee3e85bfa8e1cb8c1f406e0c616ae944a6dd30",
+    "references\\overview.md": "bcbc5e31d43ebf1f23b8a8f386986066070b20917e731a0de092010365aa1449",
+    "SKILL.md": "c2e80461ebacbd4dbe5c64e4d4a2b2dacafd61437d713f1b3db4e2f101e8c7f2"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.genqianzuopengyou",
+  "bundle_sha256": "3f6056ab8c9c737aef21fa6f75b160da0c2f8950d71af54990622c5054416eb8",
+  "variant": "single",
+  "run_id": "run-20261123-220443-312fdb",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 7,
+    "promoted_count": 6,
+    "capability_count": 7,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 6 个晋级 Skill，共 7 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

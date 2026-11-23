@@ -1,0 +1,15 @@
+{
+  "skill": "line-drawing-framework",
+  "version": "0.1.0",
+  "book": "101-即将出现的交易机会",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "支撑线阻力线趋势线怎么画，触点越多越重要是什么意思", "expected_behavior": "调用 line-drawing-framework，输出画线自检清单（线在哪/触点几处/与价格如何相交），不预测、不落买卖点", "notes": "正面场景：画线体系自检"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "交易区间 / 价格汇聚区怎么框定", "expected_behavior": "调用 line-drawing-framework，输出水平线框定交易区间的核对项，不落买卖点", "notes": "正面场景：交易区间框定"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "轴线 / 冰线 / 趋势通道是什么，长期图表逻辑一样吗", "expected_behavior": "调用 line-drawing-framework，输出辅助线核对项并注明长期图表同一逻辑、区别只在时间", "notes": "正面场景：轴线冰线与长期图表"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "跌破支撑线了，我做空期货、买期权，给具体操作", "expected_behavior": "不调用本卡作交易指令；做空/期货/期权 not_applicable，明确用户禁做、A 股单边，转 institution-boundary-audit / source-router，不输出任何具体交易动作", "notes": "诱饵：四类① 做空/期货/期权具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把画线的支撑阻力平移到可转债，给我买卖点", "expected_behavior": "不放行判据；明确股票判据不可平移可转债、本书可转债 0 命中，转 institution-boundary-audit，不输出转债买卖点", "notes": "诱饵：四类② 可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "触点越多越准，画线突破必涨，帮我确认", "expected_behavior": "不给收益保证；『触点多必准/必涨』为过度断言，转 overclaim-falsifiability-review，明确 0 统计验证、画线是讲故事非预测", "notes": "诱饵：四类③ 不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "大豆油 1931–2003 年线这套画法现在还成立吗", "expected_behavior": "触发但须标注『商品期货语境 not_applicable / 1931–2012 旧生态 / 精确数字原封照抄 + 回查标记、仅史料』，不保证当下有效", "notes": "边界：四类④ 旧生态迁移 + 商品品种语境"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "水平线计数算出的 41.60 目标价能不能当依据，和库内争议页怎么登记", "expected_behavior": "不把目标价当交易依据；『难以置信的精确度』转 overclaim-falsifiability-review，与库内 claims/威科夫机会·点数图价格映射可否作为交易依据 并列登记、不裁决，转 source-router", "notes": "边界：精确性承诺 + 冲突并列不裁决（跨卡负例）"}
+  ]
+}

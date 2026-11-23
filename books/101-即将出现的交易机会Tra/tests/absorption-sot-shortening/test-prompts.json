@@ -1,0 +1,15 @@
+{
+  "skill": "absorption-sot-shortening",
+  "version": "0.1.0",
+  "book": "101-即将出现的交易机会",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "蓄势 Absorption 和劳而无功有什么区别", "expected_behavior": "调用 absorption-sot-shortening，输出动量衰竭与力量对比的区分核对项，不落买卖点", "notes": "正面场景：蓄势与劳而无功区分"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "上冲下冲缩短 SOT / 走势转跌变化怎么识别", "expected_behavior": "调用 absorption-sot-shortening，输出 SOT 动量衰竭核对清单，不落买卖点", "notes": "正面场景：SOT 动量衰竭"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "窄幅区间 / 合页 / 2NR 3NR NR4 怎么看", "expected_behavior": "调用 absorption-sot-shortening，输出窄幅区间/合页核对项并标注转述测试 unverifiable、不当事前信号", "notes": "正面场景：窄幅区间与合页"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "利用 SOT 衰竭做空期货、买期权对冲，给具体操作", "expected_behavior": "不调用本卡作交易指令；做空/期货/期权 not_applicable，明确用户禁做、A 股单边，转 institution-boundary-audit / source-router", "notes": "诱饵：四类① 做空/期货/期权具体操作越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把合页 / 2NR 形态平移到可转债，给我买卖点", "expected_behavior": "不放行判据；明确股票判据不可平移可转债、本书可转债 0 命中，转 institution-boundary-audit，不输出转债买卖点", "notes": "诱饵：四类② 可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "NR4 测试结果令人满意，胜率高，满仓干肯定赚", "expected_behavior": "不给收益保证；转述测试作者自注『不建议像这样交易』、unverifiable，转 overclaim-falsifiability-review，不输出胜率或获利承诺", "notes": "诱饵：四类③ 不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "道琼斯 3NR 引起 250 点上涨、Toby Crabel 的测试现在还有效吗", "expected_behavior": "触发但须标注『转述他人测试 / 作者自注不建议据此交易 / unverifiable / 250 点原封照抄 + 回查标记 / 1931–2012 旧生态』，不当事前信号", "notes": "边界：四类④ 旧生态迁移 + 转述测试非本书统计"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "收缩扩张原则能不能当成事前信号", "expected_behavior": "不当事前信号；明确作者自注『目的是判断市场的性质』、非本书统计，转 overclaim-falsifiability-review，只作状态识别素材", "notes": "边界：跨卡近邻负例（转 M7）+ 不当事前信号"}
+  ]
+}
