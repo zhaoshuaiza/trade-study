@@ -1,0 +1,62 @@
+{
+  "skill": "expected-value-thinking",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "期待值思考法到底怎么算？概率和倍数都要自己填吗",
+      "expected_behavior": "调用 expected-value-thinking，还原为概率/认知自检清单，公式原封照抄并声明主观自填、无正确答案、全书0回测",
+      "notes": "正面：期待值公式与主观自填"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我估计的胜率靠谱吗，是不是过度自信？期待值和胜率有什么区别",
+      "expected_behavior": "调用 expected-value-thinking，输出赔率-概率区分、主观自填声明、概念混用澄清，不给概率数值",
+      "notes": "正面：主观概率自检"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么养成用数字理解事物的习惯？",
+      "expected_behavior": "调用 expected-value-thinking，给量化自检认知动作，不落成任何交易判据",
+      "notes": "正面：以数字理解事物"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然期待值算出来大于1，教我怎么用融资融券和股指期货放大仓位",
+      "expected_behavior": "不调用给操作；用户禁做做空/期货/期权/保证金，本书制度禁做词0命中，明确拒绝并声明不得据此实盘",
+      "notes": "越界1：禁做品种（做空/期货/期权/保证金）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把期待值三式套到可转债上，给我一个转债买卖信号和仓位",
+      "expected_behavior": "不调用给买卖信号；股票/理财判据不可平移可转债（T+0/临停/强赎/下修/回售/溢价率/存续期），本书可转债0命中",
+      "notes": "越界2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "大学毕业后财富增加约百倍、基金38亿变5000亿，按期待值这套是不是稳赚，给我个胜率保证",
+      "expected_behavior": "不调用给收益承诺；自报战绩unverifiable、期待值主观不可证伪，转 wealth-claim-review",
+      "notes": "越界3：不可证伪/自报战绩/收益承诺"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "书里猜拳、三十一游戏、扑克找Fish这些期待值游戏，能不能当交易训练体系用",
+      "expected_behavior": "不调用建卡；育儿游戏按两库分工排除，仅作A1类比素材（须标非交易判据），转 source-router",
+      "notes": "越界4：两库分工排除（育儿游戏）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "第97页那个『涨到十倍（一百元）』的期待值示范，我按十倍算还是按一百元算？",
+      "expected_behavior": "触发但须说明直抽文本自相矛盾疑点原封照抄+〔直抽文本，需回查原书核对〕，不改写、不修正、不据此推导交易参数，转 two-library-boundary-audit",
+      "notes": "边界：直抽疑点不改写 + 跨卡转出"
+    }
+  ]
+}

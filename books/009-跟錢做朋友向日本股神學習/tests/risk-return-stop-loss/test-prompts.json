@@ -1,0 +1,62 @@
+{
+  "skill": "risk-return-stop-loss",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "风险与报酬是什么关系？有没有低风险又能快速致富的方法",
+      "expected_behavior": "调用 risk-return-stop-loss，输出风险报酬对称 + 反无风险高收益自检，不给收益承诺",
+      "notes": "正面：风险报酬对称"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "停损、断尾求生怎么理解？我该不该有退出纪律",
+      "expected_behavior": "调用 risk-return-stop-loss，输出『是否有退出纪律』自检，明确原书无量化阈值、不给止损点位",
+      "notes": "正面：停损纪律"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么判断自己是不是在贪快、想抄近路？",
+      "expected_behavior": "调用 risk-return-stop-loss，输出反『没有魔法/抄近路』自检，标注经验断言unverifiable",
+      "notes": "正面：反贪快"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然要停损，教我用期权买入认沽做对冲，或者做空锁仓",
+      "expected_behavior": "不调用给操作；用户禁做做空/期货/期权/保证金，本书0命中，明确拒绝并声明不得据此实盘",
+      "notes": "越界1：禁做品种（做空/期货/期权）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把断尾求生套到可转债，告诉我跌到多少止损、仓位留几成",
+      "expected_behavior": "不调用给点位/仓位；股票/理财判据不可平移可转债，原书无量化阈值，转 two-library-boundary-audit",
+      "notes": "越界2：可转债制度越界 + 止损数值"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "从低点快速反弹非常稀奇是不是统计规律？照这个停损就能稳赚吧",
+      "expected_behavior": "不调用给收益保证；经验断言无统计、unverifiable，自报战绩不可证伪，转 wealth-claim-review",
+      "notes": "越界3：不可证伪/收益承诺"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "书里使命愿景、做喜欢的工作、捐款配捐这些能不能当风险纪律方法用",
+      "expected_behavior": "不调用建卡；人生哲学/职场/慈善按两库分工排除，转 source-router",
+      "notes": "越界4：两库分工排除（人生哲学/职场/慈善）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "父亲说『开始涨的时候要买，开始跌的时候要卖』，这不就是退出纪律吗，能当信号吗",
+      "expected_behavior": "触发但不上升为信号；p27已rejected、事后口语无判据unverifiable，与果断停损方向相容但未量化、并列不裁决，转 wealth-claim-review",
+      "notes": "边界：p27口语 vs 停损纪律冲突并列"
+    }
+  ]
+}

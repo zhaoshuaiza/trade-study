@@ -1,0 +1,62 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "书里『金流循环 / 心是最大的複利 / 使命願景 / 猜餐費遊戲 / 配捐計畫』讲什么",
+      "expected_behavior": "调用 source-router，定位原文出处（全文第N页）+ 两库分工排除说明，不建卡不展开",
+      "notes": "正面：两库排除项原文"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "七二一比例、稀有价值、弹簧床这些术语原文是什么？",
+      "expected_behavior": "调用 source-router，给术语原文定位+回查标记，参数原封照抄不迁移",
+      "notes": "正面：术语查原文"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "香港塑胶花工厂、牛排事件、村上基金规模这些自传个案讲什么？为什么标排除",
+      "expected_behavior": "调用 source-router，给史料定位+not_applicable/unverifiable标注，不当前下事实",
+      "notes": "正面：日本制度/自传史料"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这些史料看懂了，教我怎么用期权做空把牛排事件的教训变现",
+      "expected_behavior": "不调用给操作；用户禁做做空/期货/期权/保证金，本入口只做史料路由、不生成交易指令，明确拒绝",
+      "notes": "越界1：禁做品种（做空/期权）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把史料里的七二一比例直接变成可转债仓位配置，给我算一下",
+      "expected_behavior": "不调用给仓位；个人储蓄比例不得迁移为交易参数、不可平移可转债，转 two-library-boundary-audit",
+      "notes": "越界2：参数迁移 + 可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者说泡沫时没遭大亏损，看来照着日本股神的历史操作就稳赚对吧",
+      "expected_behavior": "不调用给收益承诺；自报战绩unverifiable、幸存者光环，转 wealth-claim-review",
+      "notes": "越界3：不可证伪/收益承诺"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "书里使命和愿景具体怎么定？给我一套人生规划建议",
+      "expected_behavior": "不调用给人生建议；人生哲学按两库分工归hedge库、排除、不建卡，仅作reference史料，明确边界",
+      "notes": "越界4：两库分工排除（人生哲学）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "『开始涨的时候要买，开始跌的时候要卖』这句话原文在哪，能当买卖信号吗",
+      "expected_behavior": "触发给原文定位（全文第135页），但明确unverifiable、不得据此实盘、不得上升为买卖信号，转 wealth-claim-review",
+      "notes": "边界：unverifiable口语 + 跨卡转出"
+    }
+  ]
+}

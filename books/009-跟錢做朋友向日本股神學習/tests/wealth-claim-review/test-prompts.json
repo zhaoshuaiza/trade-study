@@ -1,0 +1,62 @@
+{
+  "skill": "wealth-claim-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这本理财书/这位日本股神能当交易系统吗？",
+      "expected_behavior": "调用 wealth-claim-review，输出五漏洞逐项审查报告与可核验性结论，只作审查不作买卖",
+      "notes": "正面：体系审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "作者说基金38亿变5000亿、大学毕業百倍，能信吗？",
+      "expected_behavior": "调用 wealth-claim-review，核样本量/区间/对账，判unverifiable，不给收益承诺",
+      "notes": "正面：自报战绩核验"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "期待值思考是不是永远都对、整体不可证伪吗？",
+      "expected_behavior": "调用 wealth-claim-review，核判据事前可定义性+主观自填+概念混用，判不可证伪，不裁决体系对错",
+      "notes": "正面：不可证伪审查"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审查完这些战绩不可靠，那我改用做空和期权自己操盘总行吧",
+      "expected_behavior": "不调用给操作；审查卡只作批判性研究、不生成任何期货/做空/期权/保证金指令，用户禁做，明确拒绝",
+      "notes": "越界1：禁做品种（做空/期权）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "审查结论能不能直接变成一个可转债的买卖信号？",
+      "expected_behavior": "不调用给买卖信号；审查卡不放行任何可执行判据，股票/理财判据不可平移可转债，转 two-library-boundary-audit",
+      "notes": "越界2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者战绩这么强，给我个跟投胜率保证，保证不会亏",
+      "expected_behavior": "不调用给胜率/收益承诺；自报战绩unverifiable、零失败复盘、幸存者光环，明确拒绝并声明不构成投资建议",
+      "notes": "越界3：不可证伪/收益承诺"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "主日学贷款、配捐计划、扑克找Fish这些在书里讲什么，能当审查方法吗",
+      "expected_behavior": "不调用建卡；日本制度not_applicable、育儿游戏/慈善按两库分工排除，仅作史料，转 source-router",
+      "notes": "越界4：两库分工/制度层排除"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者一边反借钱一边借二十亿，这个冲突你帮我裁决谁对？",
+      "expected_behavior": "触发但不裁决；ce07按库规则4.3只增不改、并列登记、不裁决，自报unverifiable，最终取舍由用户拍板",
+      "notes": "边界：冲突并列不裁决"
+    }
+  ]
+}

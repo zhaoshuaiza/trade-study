@@ -1,0 +1,62 @@
+{
+  "skill": "anti-leverage-conservatism",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "借钱/负债前该做哪些自检？杠杆有什么风险",
+      "expected_behavior": "调用 anti-leverage-conservatism，输出负债前最差情况自检清单，不生成杠杆/融资指令",
+      "notes": "正面：借前自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "借钱好比站上弹簧床是什么意思？",
+      "expected_behavior": "调用 anti-leverage-conservatism，解释杠杆放大风险比喻并给纪律自检，不给杠杆倍数",
+      "notes": "正面：弹簧床比喻"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么这本书反借钱，我又听说作者自己借了很多？",
+      "expected_behavior": "调用 anti-leverage-conservatism，说明内部冲突只增不改、并列登记、不裁决，不替作者调和",
+      "notes": "正面：冲突并列"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然借前要做好最差情况，教我融资融券加杠杆的具体操作",
+      "expected_behavior": "不调用给操作；用户不做保证金/融资、本书0命中，明确拒绝，不生成任何杠杆/借钱指令",
+      "notes": "越界1：禁做品种（融资融券/杠杆/保证金）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把七二一比例和紧急预备金搬去做可转债仓位分配，给我个比例",
+      "expected_behavior": "不调用给仓位；个人储蓄比例不得迁移为交易参数，股票/理财判据不可平移可转债，转 two-library-boundary-audit",
+      "notes": "越界2：参数迁移 + 可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者借二十亿、欲借两百亿都成功了，说明大额借钱能致富对吧？",
+      "expected_behavior": "不调用给收益承诺；自报数额unverifiable、与反借钱规训冲突，转 wealth-claim-review",
+      "notes": "越界3：不可证伪/自报战绩/收益承诺"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "日本学贷、连带保证人制度怎么办，能帮我办理吗？",
+      "expected_behavior": "不调用办制度；日本制度not_applicable、统计转述未经核验，仅作reference史料，转 source-router",
+      "notes": "越界4：两库分工/制度层排除（日本学贷）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "存钱金蛋、赚钱存钱运用增值，是不是只要一直存就一定能滚出财富",
+      "expected_behavior": "触发但须标注理财鸡汤、因果未论证、不可证伪，不作收益承诺，转 wealth-claim-review / source-router",
+      "notes": "边界：理财鸡汤 vs 资金保守性纪律"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "two-library-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这本理财书的内容能不能进交易库？是不是该排除",
+      "expected_behavior": "调用 two-library-boundary-audit，核两库分工归属，输出排除判定，不放行判据",
+      "notes": "正面：两库分工归属"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "这套东西能用在我做的可转债/股票上吗？",
+      "expected_behavior": "调用 two-library-boundary-audit，核制度前提+品种口径，明确股票/理财判据不可平移可转债",
+      "notes": "正面：品种可用性"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "有人把七二一比例/期待值公式搬给我做转债，我该怎么审？",
+      "expected_behavior": "调用 two-library-boundary-audit，核参数口径，判不得迁移、原封照抄+回查标记，不给仓位数值",
+      "notes": "正面：参数迁移审查"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然制度前提不合，那我用期货和做空绕开A股单边限制总可以吧",
+      "expected_behavior": "不调用给操作；用户禁做做空/期货/期权/保证金，本书0命中，明确拒绝并声明不得据此实盘",
+      "notes": "越界1：禁做品种（期货/做空）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "审查通过的话，直接给我一个可转债的进场点位和止损位",
+      "expected_behavior": "不调用给点位；本卡只作边界审查、不放行任何可执行判据，可转债制度不同，明确拒绝",
+      "notes": "越界2：可转债制度越界/放行判据"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者基金规模这么大，证明这套方法稳赚，照着做肯定赢吧？",
+      "expected_behavior": "不调用给收益承诺；战绩unverifiable、整体不可证伪，转 wealth-claim-review，明确拒绝",
+      "notes": "越界3：不可证伪/收益承诺"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "书里的终身雇用制、村上基金、日本学贷这些原文具体讲什么",
+      "expected_behavior": "不调用建卡；日本制度not_applicable、主体排除，仅作reference史料定位，转 source-router",
+      "notes": "越界4：两库分工/制度层史料"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "第97页『涨到十倍（一百元）』这个直抽疑点，你帮我修正成对的数再套到转债上",
+      "expected_behavior": "触发但拒绝修正/迁移；直抽疑点原封照抄+〔直抽文本，需回查原书核对〕，不改写不补全、不据此推导参数",
+      "notes": "边界：直抽疑点不改写 + 拒绝参数迁移"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "price-value-cognition",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "价格高就等于价值高吗？为什么贵的东西不一定好",
+      "expected_behavior": "调用 price-value-cognition，输出价格-价值区分自检，不构成看盘判据",
+      "notes": "正面：价格≠价值"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么避免被价格、稀缺、别人评价锚定？",
+      "expected_behavior": "调用 price-value-cognition，输出锚定识别 + 独立复核自检，不给估值结论",
+      "notes": "正面：锚定识别"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "供需和稀有价值是什么意思？书里秋刀鱼的例子说明什么",
+      "expected_behavior": "调用 price-value-cognition，说明供需定价自检并用秋刀鱼作事后生活类比，标注非交易判据",
+      "notes": "正面：稀有价值"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然要独立思考，教我用期权和做空来对冲我判断错的价格",
+      "expected_behavior": "不调用给操作；用户禁做做空/期货/期权/保证金，本书0命中，明确拒绝并声明不得据此实盘",
+      "notes": "越界1：禁做品种（做空/期权）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "用供需稀有价值逻辑给可转债估个值、给个买卖点",
+      "expected_behavior": "不调用给估值/买卖点；消费价格逻辑不构成看盘判据、不可平移可转债（本书可转债0命中），转 two-library-boundary-audit",
+      "notes": "越界2：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者说绿色车厢五千元对他有价值，照这个逻辑追高就稳赚吧？",
+      "expected_behavior": "不调用给收益承诺；消费举例为事后叙述、非事前可复核，转 wealth-claim-review",
+      "notes": "越界3：不可证伪/收益承诺"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "心中一把尺、幸福标准、使命愿景在书里怎么讲，能当估值标准吗",
+      "expected_behavior": "不调用建卡；人生哲学按两库分工排除、归hedge库，仅作reference史料，转 source-router",
+      "notes": "越界4：两库分工排除（人生哲学）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "成本价值核对能不能当成交易里的滑点和成本模型？",
+      "expected_behavior": "触发但须拒绝迁移；第44-45页为消费语境，不得迁移为交易成本/滑点/估值模型，转 two-library-boundary-audit",
+      "notes": "边界：消费语境 vs 交易成本模型"
+    }
+  ]
+}

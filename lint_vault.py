@@ -83,7 +83,19 @@ for rel in pages:
     stems.add(rel[:-3])
     stems.add(rel.replace('.md', ''))
 
-LINK = re.compile(r'\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]')
+LINK = re.compile(r'\[\[(.+?)\]\]')
+
+def split_link(raw):
+    """拆分 [[...]] 内部内容 → 目标路径（去掉别名与锚点）。
+
+    Obsidian 的表格里常写 [[目标\\|别名]]（转义竖线），
+    旧正则会把结尾反斜杠吃进目标名 → 目标页明明存在却判成死链（2026-11-23 修正）。
+    """
+    s = raw.replace('\\|', '\x00')   # 转义竖线先保护
+    s = s.split('|')[0]               # 普通竖线 → 别名分隔
+    s = s.split('\x00')[0]            # 转义竖线 → 目标结束
+    s = s.split('#')[0]               # 锚点/标题
+    return s.strip()
 
 def resolve(target):
     t = target.strip()
@@ -151,7 +163,7 @@ for rel, txt in pages.items():
     if rel in NO_DEADLINK_CHECK:
         continue
     for m in LINK.finditer(strip_inline_code(txt)):
-        target = m.group(1)
+        target = split_link(m.group(1))
         # 省略号占位（[[...]]、[[concepts/...]]、[[x/…]]）—— 示意，不是链接
         if '…' in target or '...' in target:
             continue
