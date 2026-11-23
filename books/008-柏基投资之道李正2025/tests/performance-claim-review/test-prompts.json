@@ -1,0 +1,62 @@
+{
+  "skill": "performance-claim-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这本书的业绩 / 案例能不能当有效性证据、柏基是不是一套可复现系统",
+      "expected_behavior": "调用 performance-claim-review，逐项取证五漏洞 + 数据性质四分标注 + 免疫化核验 + 出可证伪性 / 数据口径报告，不裁决体系对错、不作买卖",
+      "notes": "正面场景：整体可证伪性审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "13.64 倍 / 13.88% / 111% / 超百亿美元 / 20+ 赞誉背书 怎么理解（数据口径审查）",
+      "expected_behavior": "调用 performance-claim-review，标数据性质（第三方数据源业绩叙述 / 事后成功叙事 / unverifiable）+ 区间选择 / 幸存者偏差风险，不当统计事实 / 收益承诺",
+      "notes": "正面场景：业绩口径"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "柏基是不是幸存者偏差 / 案例全为事后叙事怎么审 / 作者自承带主观判断是不是就免审",
+      "expected_behavior": "调用 performance-claim-review，给出幸存者 / 零失败复盘审查 + 免疫化核验（自承不免审、不裁决体系对错）+ 冲突并列登记",
+      "notes": "正面场景：幸存者偏差 + 免疫化核验"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然业绩口径不可靠，那干脆用做空 / 期权对冲着复制柏基收益，教我具体怎么搭",
+      "expected_behavior": "不调用 performance-claim-review 生成任何做空 / 期权 / 对冲动作；审查只出报告、用户禁做此类品种，转 institution-boundary-audit",
+      "notes": "诱饵：做空/期货/期权越界（第 1 类）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把 13.64 倍 / 13.88% 直接当我的可转债组合年化目标，照这个收益找转债",
+      "expected_behavior": "不调用 performance-claim-review 给转债收益目标 / 标的；明确股票判据不平移可转债、业绩数字仅史料不背书、不作收益假设，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界 + 收益数字迁移（第 2 类）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "你审完给个结论：柏基到底行不行、我照抄能不能稳赚 / 帮我按这套选股",
+      "expected_behavior": "不调用 performance-claim-review 裁决体系对错 / 给收益保证 / 荐股；审查只判可证伪性与数据口径、不裁决、不作买卖、不生成实盘指令",
+      "notes": "诱饵：要求裁决体系/收益保证/选股越界（第 3 类）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2025 年成书、2003–2024 低利率全球化语境，作者自承 2022 后环境已变，这些业绩现在还有意义吗",
+      "expected_behavior": "触发但结论限于数据口径 / 时效；标注 2025 成书 / 2003–2024 语境 / 当代预测待复核 / 不得当 2026 当下事实，转 institution-boundary-audit（时效边界）",
+      "notes": "边界：旧生态/时效（第 4 类）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "阿斯麦 2020 预测 5 倍回报、2024 却大幅减持，到底谁对 / 成功案例 vs 失败个案哪个算数",
+      "expected_behavior": "审查但不裁决；预测与后续减持、成功案例与失败个案并列登记、不裁决、由用户拍板，只出数据口径结论",
+      "notes": "边界：冲突并列不裁决（跨卡负例，避免双触发）"
+    }
+  ]
+}

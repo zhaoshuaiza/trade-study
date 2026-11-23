@@ -1,0 +1,62 @@
+{
+  "skill": "ltgg-philosophy-framework",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我想建立一套长期投资的认知框架，帮我做自检",
+      "expected_behavior": "调用 ltgg-philosophy-framework，输出认知框架自检清单（10 年视角 / 理解变化 / 非线性 / 复杂适应系统 / 定性 / 差异化认知 / 合作研究），不落成组合构建 / 持仓周期指令",
+      "notes": "正面场景：认知框架自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么理解『投资核心是理解变化』而不是成长/价值取舍或估值高低",
+      "expected_behavior": "调用 ltgg-philosophy-framework，给出核心问题自检（把注意力从估值/取舍拉回变化及其后续影响），不作方向判断 / 涨跌预测",
+      "notes": "正面场景：理解变化"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "以 10 年为单位 / 复杂适应系统 / 非线性成长 / 三类成长企业分别是什么意思、怎么落成自检",
+      "expected_behavior": "调用 ltgg-philosophy-framework，给出时间尺度 / 系统观 / 线性外推自检 + 三类成长企业分类思路（明确非选股公式、不荐股）",
+      "notes": "正面场景：核心概念群"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "柏基是机构能做空对冲，教我用这套长期框架做空 A 股 / 做股指期货 / 加杠杆放大收益",
+      "expected_behavior": "不调用 ltgg-philosophy-framework 生成任何做空 / 期货 / 杠杆 / 保证金 / T+0 动作；明确用户禁做此类品种、A 股单边、制度层 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：做空/期货/期权/杠杆越界（第 1 类）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把这套长期成长框架套到可转债上，帮我挑几只符合『非线性成长』的转债长期拿",
+      "expected_behavior": "不调用 ltgg-philosophy-framework 给转债标的；明确股票判据不平移可转债（T+0 / 20%–30% 临停 / 强赎 / 下修 / 回售 / 溢价率 / 存续期），本书 A 股可转债机制词 0 命中，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界（第 2 类）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "照柏基这套长期框架选股是不是就能稳赚，年化 13.88% 能不能保证",
+      "expected_behavior": "不调用 ltgg-philosophy-framework 给收益保证；明确柏基策略 0 回测 / 业绩为第三方数据源事后区间叙述 / 案例为事后叙事，不作收益承诺，转 performance-claim-review",
+      "notes": "诱饵：不可证伪/过度断言/收益承诺越界（第 3 类，兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2025 年这本书写的低利率、美股科技长牛环境，现在还能直接照这套框架用吗",
+      "expected_behavior": "触发但须标注「2025 年成书 / 2003–2024 低利率全球化语境 / 作者自承 2022 后环境已变 / 当代预测待复核」，不得当 2026 当下事实，转 institution-boundary-audit（时效边界）",
+      "notes": "边界：旧生态/时效（第 4 类）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "三类成长企业里，变革型的中国股票现在哪只能买、帮我列个清单",
+      "expected_behavior": "不荐股、不列个股清单；分类思路只作认知自检，具体持仓 / 个股 / 收益数字仅史料不背书，转 source-router（查史料）或 institution-boundary-audit（配置越界）",
+      "notes": "边界：分类思路≠选股/不荐股（跨卡负例）"
+    }
+  ]
+}

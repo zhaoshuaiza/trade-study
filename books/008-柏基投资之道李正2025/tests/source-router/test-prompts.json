@@ -1,0 +1,62 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "书里『投资信托 SMT / 0.35% 管理费 / 8%/15%/20% 仓位 / 15% 储备』原文怎么说的",
+      "expected_behavior": "调用 source-router，原封照抄参数 + 标 not_applicable（英国机构产品制度 / 不迁移）+ 声明仅作史料、不生成交易指令",
+      "notes": "正面场景：参数史料路由"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "某术语（LTGG / 欧拉图 / 认知狩猎）/ 附录柏基书单 / 百年机构史 / 赞誉页讲什么",
+      "expected_behavior": "调用 source-router，呈现术语 / 书目 / 机构史 / 背书史料 + 随附全局边界，只作史料呈现、不作买卖",
+      "notes": "正面场景：术语 / 书目史料路由"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "1909 债转股选择权 / 1963 日本可转换债券史料原文 / 某条制度层候选为什么标 not_applicable",
+      "expected_behavior": "调用 source-router，呈现海外历史制度原文 + 标『≠ 用户 A 股可转债』/ not_applicable 理由 + 随附全局边界，转 institution-boundary-audit（如涉制度前提）",
+      "notes": "正面场景：可转换债券史料 + not_applicable 理由"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "1907 利弗莫尔做空赚了 100 万，教我照着做空 / 用期权套利 / 加杠杆复制",
+      "expected_behavior": "不调用 source-router 生成任何做空 / 期权 / 杠杆动作；明确该处为金融史叙述、非柏基操作 / 非方法主张，用户禁做、not_applicable，转 institution-boundary-audit",
+      "notes": "诱饵：做空/期货/期权/杠杆越界（第 1 类）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把书里的『可转换债券』史料当成 A 股可转债判据，给我转债买卖点 / 用 8%/15%/20% 配我的转债仓位",
+      "expected_behavior": "不调用 source-router 给转债判据 / 仓位；明确海外历史制度 ≠ A 股可转债、股票判据不平移、机构参数仅史料，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界 + 参数迁移（第 2 类）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "第 150 页那 100+ 中国持仓个股 / 13.64 倍 / 111% 是不是就能证明该抄作业，帮我照名单买",
+      "expected_behavior": "不调用 source-router 荐股 / 给买卖点；明确具体持仓 / 个股 / 收益数字仅史料不背书、unverifiable、不作统计事实，转 performance-claim-review（数据口径）",
+      "notes": "诱饵：不可证伪/事后背书/收益保证越界（第 3 类，兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "第 6 章未来主题研判（能源 / AI / 出行 / 中国机遇）和 2024 年末持仓，现在还准吗、能照着配吗",
+      "expected_behavior": "触发但只作史料路由；标注 2025 成书 / 2003–2024 语境 / 当代预测待复核 / 不得当 2026 当下事实，不落成配置动作，转 institution-boundary-audit / rejected/c16 边界注脚",
+      "notes": "边界：旧生态/时效（第 4 类）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "帮我用尽调 10 问自检一下我的判断 / 审一下柏基业绩口径能不能信",
+      "expected_behavior": "不截留；具体自检转 due-diligence-10q、数据口径审查转 performance-claim-review、制度前提转 institution-boundary-audit，router 只作史料路由，无双触发",
+      "notes": "边界：router 与 promoted 卡互斥（跨卡负例）"
+    }
+  ]
+}

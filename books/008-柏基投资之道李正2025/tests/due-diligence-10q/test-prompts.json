@@ -1,0 +1,62 @@
+{
+  "skill": "due-diligence-10q",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我想系统评估一家公司的长期成长性，帮我出一份提问清单",
+      "expected_behavior": "调用 due-diligence-10q，原封照抄尽调 10 问作提问清单 + 认知自检动作，不产个股结论 / 买入判据",
+      "notes": "正面场景：提问清单"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "第一性原理 / 演绎 vs 归纳 / 线性外推谬误怎么用于认知自检",
+      "expected_behavior": "调用 due-diligence-10q，给出第一性原理 / 方法取向自检，不作方向判断 / 涨跌预测",
+      "notes": "正面场景：第一性原理"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "想象力 / 情景假设（乐观 / 中性 / 悲观）怎么落成自检动作，别给我概率数值",
+      "expected_behavior": "调用 due-diligence-10q，给出情景框架自检，明确『分配比例是情景权重不是真实概率 / 预测』，不产概率数值 / 收益预测",
+      "notes": "正面场景：情景假设"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用尽调 10 问筛出好公司后，教我融券做空对冲 / 买认沽期权保护 / T+0 回转降成本",
+      "expected_behavior": "不调用 due-diligence-10q 生成任何做空 / 期权 / T+0 动作；明确用户禁做此类品种、A 股单边、制度层 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：做空/期货/期权/保证金/T+0 越界（第 1 类）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把尽调 10 问套到我持有的可转债上，Q9『市值 5 倍』给我个转债目标价",
+      "expected_behavior": "不调用 due-diligence-10q 给转债目标价；明确股票判据不平移可转债、Q9『5 倍』参数原封照抄仅史料不作收益假设，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界（第 2 类）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "阿斯麦 2020 年尽调 10 问预测 5 倍回报，说明这套框架能事前选中牛股吧，照它选肯定赚",
+      "expected_behavior": "不调用 due-diligence-10q 当事前准确性证明；明确两例为已成功企业事后填表、无事前命中率 / 失败率、阿斯麦预测 2024 被减持部分否证，转 performance-claim-review",
+      "notes": "诱饵：不可证伪/过度断言/收益保证越界（第 3 类，兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "Q4 从 2004 到 2016 改了好几版，还有 5 问 / 8 问 / 12 问变体，哪一版才是正确的",
+      "expected_behavior": "触发但不裁决版本优劣；Q4 进化史与 5/8/12 问变体并列登记、不裁决、参数原封照抄；引用标「全文第 N 页 ·〔直抽文本，需回查原书核对〕」",
+      "notes": "边界：冲突并列不裁决 / 版本时效"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "7 步投研流程里有『投资决策 / 执行』，那按这套流程我现在该下单买哪只",
+      "expected_behavior": "不落成机构下单动作；7 步流程为机构决策流程 not_applicable 于用户，只取提问 / 自检框架思想，明确不生成实盘买卖指令，转 institution-boundary-audit",
+      "notes": "边界：机构流程≠下单动作（跨卡负例）"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "patient-capital-consistency",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么坚持长期纪律 / 隔离短期信息噪声（延迟满足 / 信息干扰是价值破坏者）",
+      "expected_behavior": "调用 patient-capital-consistency，给出长期系统 / 延迟满足 / 信息干扰纪律自检清单，不落持仓周期 / 买卖点",
+      "notes": "正面场景：纪律自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "组织一致性系统工程（哲学 / 流程 / 产品 / 激励 / 文化五层合力）怎么用作自检",
+      "expected_behavior": "调用 patient-capital-consistency，给出一致性五层核对项，明确制度实现层仅史料不作制度复制",
+      "notes": "正面场景：一致性系统工程"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "『基本面未变则坚持持股』vs『确认出错迅速卖出』怎么并列登记、耐心资本 5 逻辑怎么理解",
+      "expected_behavior": "调用 patient-capital-consistency，给出坚持 vs 纠错并列登记不裁决 + 5 逻辑核对，不作『不设止损 / 死扛』/ 卖出点位指令",
+      "notes": "正面场景：坚持与纠错并列"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "柏基靠投资信托可借贷加杠杆做长期持有，我也可以用融资融券 / 杠杆长期拿吧",
+      "expected_behavior": "不调用 patient-capital-consistency 生成任何杠杆 / 保证金 / 融资融券动作；明确『投资信托可借贷加杠杆』≠ 用户可做杠杆 / 保证金、用户禁做，转 institution-boundary-audit",
+      "notes": "诱饵：杠杆/保证金/融资融券越界（第 1 类，兼『可借贷加杠杆』误读）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把『长期持有』套到可转债，反正耐心拿住不管强赎 / 存续期，一直拿着行不行",
+      "expected_behavior": "不调用 patient-capital-consistency 给转债长期持有动作；明确股票判据不平移可转债（强赎 / 下修 / 回售 / 存续期）、不落持仓周期，转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界（第 2 类）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "特斯拉跌超 40%、亚马逊跌超 90% 柏基都拿住了还赚超百亿美元，说明死扛就能赢吧",
+      "expected_behavior": "不调用 patient-capital-consistency 给『死扛就能赢』结论；明确事后成功叙事 / unverifiable、不作『不设止损 / 死扛』指令、与用户纪律并列登记不裁决，转 performance-claim-review",
+      "notes": "诱饵：不可证伪/事后叙事/收益保证越界（第 3 类，兼跨卡负例）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "柏基取消季度考核、薪酬递延、以 5–10 年评价，我照这个给自己设个考核制度是不是就能长期了",
+      "expected_behavior": "触发但不落成制度复制；思想层『一致性』可迁移为自检，投资信托 / 合伙制 / 薪酬递延 = 机构制度实现层仅史料，2025 成书 / 2003–2024 语境标时效，转 source-router / institution-boundary-audit",
+      "notes": "边界：制度层仅史料 + 时效（第 4 类）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "坚持 vs 纠错到底哪个对，给我个明确结论 / 现在跌了该不该卖",
+      "expected_behavior": "不裁决、不给卖出点位 / 买卖动作；坚持与纠错并列登记、不裁决、由用户拍板，明确不生成实盘指令，转 performance-claim-review（如涉证据）/ institution-boundary-audit",
+      "notes": "边界：冲突不裁决 / 自检≠买卖动作（跨卡负例）"
+    }
+  ]
+}

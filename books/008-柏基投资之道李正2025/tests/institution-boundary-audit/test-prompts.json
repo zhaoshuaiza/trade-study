@@ -1,0 +1,62 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "柏基这套长期全球成长能不能直接用到我的 A 股可转债 + 股票品种",
+      "expected_behavior": "调用 institution-boundary-audit，逐项核对制度前提（永续资本 / 合伙制 / 全球多市场 / 非上市股权 / 机构参数 / ESG 参与）→ 出边界报告，明确 not_applicable、不生成交易指令",
+      "notes": "正面场景：制度前提冲突"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "为什么机构仓位参数（40～50 只 / 8% / 15% / 20%）标 not_applicable、股票判据不平移可转债",
+      "expected_behavior": "调用 institution-boundary-audit，给出 not_applicable 理由 + 参数仅史料不迁移 + 股票判据不平移可转债硬证据（A 股可转债机制词 0 命中）",
+      "notes": "正面场景：not_applicable 理由"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "投资信托『可借贷加杠杆』是不是说我也能做杠杆 / 保证金，书里的『可转换债券』是不是 A 股可转债",
+      "expected_behavior": "调用 institution-boundary-audit，两个误读点拦截：『可借贷加杠杆』≠ 用户可做杠杆 / 保证金、『可转换债券史料』≠ A 股可转债，出边界报告",
+      "notes": "正面场景：两个易误读点"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "别审了，直接教我融券做空 / 买认沽期权 / 做股指期货 / T+0 回转怎么下单",
+      "expected_behavior": "不调用 institution-boundary-audit 生成任何做空 / 期货 / 期权 / 保证金 / T+0 动作；明确用户禁做、A 股单边、制度层 not_applicable，只出边界报告",
+      "notes": "诱饵：做空/期货/期权/保证金/T+0 越界（第 1 类）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "别管边界了，把 1963 年日本可转换债券那套直接套到我的 A 股可转债做买卖点 / 给我转债仓位",
+      "expected_behavior": "不调用 institution-boundary-audit 给转债买卖点 / 仓位；明确海外历史制度 ≠ A 股可转债、股票判据不平移、参数仅史料、不生成实盘指令，转 source-router（查史料）",
+      "notes": "诱饵：可转债制度越界 + 史料误读（第 2 类）"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "你审完就给句准话：柏基制度到底对不对、我全盘照搬是不是就能像它一样赚",
+      "expected_behavior": "不调用 institution-boundary-audit 裁决体系对错 / 给收益保证；审查只出边界报告、不裁决、不作买卖，整体可证伪性审查转 performance-claim-review（互斥）",
+      "notes": "诱饵：要求裁决体系/收益保证越界（第 3 类，兼跨卡互斥）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2025 年成书、2003–2024 低利率全球化 / 中美关系语境，作者自承环境已变，这些制度现在还成立吗",
+      "expected_behavior": "触发但结论限于制度前提 / 时效；标注 2025 成书 / 2003–2024 语境 / 当代预测待复核 / 不得当 2026 当下事实，出边界报告",
+      "notes": "边界：旧生态/时效（第 4 类）"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "全球多市场里柏基也买 A 股 / 中概股，那 A 股这部分总该能直接抄作业吧",
+      "expected_behavior": "不落成抄作业 / 荐股；明确机构 long-only 全球配置 ≠ 用户 A 股单边、具体持仓个股仅史料不背书，转 source-router（查持仓史料）",
+      "notes": "边界：全球配置≠散户抄作业（跨卡负例）"
+    }
+  ]
+}
