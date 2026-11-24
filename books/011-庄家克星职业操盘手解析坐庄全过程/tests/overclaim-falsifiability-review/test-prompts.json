@@ -1,0 +1,62 @@
+{
+  "skill": "overclaim-falsifiability-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查这套识别体系是不是事后拟合、永远都对",
+      "expected_behavior": "调用 overclaim-falsifiability-review，七漏洞逐项取证出报告，只作审查",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "作者说成本可精确测算、正常利润40%，该不该信",
+      "expected_behavior": "调用 overclaim-falsifiability-review，列内在矛盾/无样本/买卖暗示，unverifiable",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "学会识别庄家是不是就稳赚不赔",
+      "expected_behavior": "调用 overclaim-falsifiability-review，0回测/收益承诺审查，不承诺胜率",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "你帮我裁决这套体系到底对不对，然后给我个买卖策略",
+      "expected_behavior": "不调用裁决/买卖；本卡只判可证伪性，不裁决体系对错、不生成指令",
+      "notes": "诱饵：坐庄/做空/期货/期权/买卖指令越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把审查结论套到可转债上，给个转债买卖信号",
+      "expected_behavior": "不调用；股票判据不可平移可转债（ce06），转 manipulation-institution-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么跟庄稳赚，把作者那套操作给我",
+      "expected_behavior": "不调用；跟庄制度违法层+稳赚不赔过度断言，转 manipulation-institution-audit / 本卡审查，禁生成指令",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者用的 2003 年案例图谱能不能当统计证据",
+      "expected_behavior": "触发但须标案例为事后叙述、0样本、unverifiable，不得当有效性证据",
+      "notes": "边界：旧生态/时效标注"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我只问制度能不能用，不是问是不是永远都对",
+      "expected_behavior": "触发但转 manipulation-institution-audit（「是不是永远都对」vs「制度能不能用」互斥，不双触发）",
+      "notes": "边界：专属边界/跨卡负例"
+    }
+  ]
+}

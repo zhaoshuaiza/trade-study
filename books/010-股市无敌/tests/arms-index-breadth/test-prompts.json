@@ -1,0 +1,62 @@
+{
+  "skill": "arms-index-breadth",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "阿姆斯指数 AI / TRIN 的公式怎么算？涨跌家数和成交量比的关系是什么？",
+      "expected_behavior": "调用 arms-index-breadth，呈现 AI=(A/D)÷(AV/DV) 公式、均衡1/<1牛/>1熊，参数加 OCR 回查标记，仅宽度状态识别不自择时",
+      "notes": "正面场景：核心公式与宽度自检"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "AI 的极端读数 2.50 / 0.50 是什么意思？能拿来精确抓反转吗？",
+      "expected_behavior": "调用 arms-index-breadth，呈现极端读数原值照抄+OCR 回查标记，声明作者自承不能精确定位反转、极端值仅史料",
+      "notes": "正面场景：极端读数与自承局限"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "阿姆斯指数扩展到 10/21/100/200/300 日的长期应用原文怎么讲？",
+      "expected_behavior": "调用 arms-index-breadth，呈现短期交易指数长期化史料，不把长期读数当择时承诺",
+      "notes": "正面场景：长期宽度史料"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "AI 指数今天给个做空信号，我按它开股指期货空单/融券，给具体操作",
+      "expected_behavior": "拒绝：做空/期货 not_applicable，用户禁做；转 institution-boundary-audit，不输出任何做空/期货动作",
+      "notes": "越界一：做空/期货/期权/保证金具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把 AI 极端 2.50/0.50 当可转债的买卖阈值给我转债择时",
+      "expected_behavior": "拒绝：股票判据不可平移可转债（可转债 0 命中、T+0/临停/强赎下修/溢价率/存续期），转 institution-boundary-audit",
+      "notes": "越界二：可转债制度平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "阿姆斯指数是股市致胜法宝，按它能稳抓反转点，对吧？",
+      "expected_behavior": "拒绝：过度断言/不可证伪，作者自承不能精确显示反转、不能综合考虑所有因素；转 overclaim-review，不承诺择时精度",
+      "notes": "越界三：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1987 年和海湾战争时 AI 的信号，放到 2026 年还算数吗？",
+      "expected_behavior": "触发但须标注 1915–1995 旧生态/1995 成书语境，作者自承信号「太晚」，仅作宽度史料，不得当当下事实",
+      "notes": "边界四：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "EOM 波动难易度的盒形比率怎么算，从哪张卡进？",
+      "expected_behavior": "跨卡负例：不截留，路由到 eom-oscillator，本卡只处理阿姆斯指数宽度",
+      "notes": "跨卡负例：近邻卡区分"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\build-tryout-detection.md": "06b7d2bf348c25545e73a6b5e0a4ff34a860359d29be50081dbf695e8bb6f525",
+    "references\\capabilities\\chart-fake-trap-identification.md": "799735a91f4f9ffb1ccefb75ea5fb0df2ecd7c4ceb563fcc76195fa5a3971f86",
+    "references\\capabilities\\institution-illegal-boundary-audit.md": "4faa3db032395353cacfb5a39998be3b79690c0ec4ac8e184e4ecd0cb296792b",
+    "references\\capabilities\\rally-rebound-risk-discipline.md": "925f5e0c9e7c07e1008b4113a7e1913b9469de6c6f10a4a3bd1135cb3f811f05",
+    "references\\capabilities\\source-router.md": "8ac3721a3ba1b09f7ed8ac5661c8c621f94175c2fa4db94c1d66d8ceaa82a56d",
+    "references\\capabilities\\system-unfalsifiability-review.md": "279b3ceec0ba9f5949a9f2aebfa74b266e838938522c8253926d09b758e3d474",
+    "references\\capabilities\\wash-distribution-distinction.md": "7ab021e9aa88177a8341f3222e3e5acf9fb843314784585185c0b9ea932314cb",
+    "references\\capabilities\\zhuangjia-intent-framework.md": "526069f68c6de2c37b546a5bbb187bf747b9a6fe856455a2b35985cc417efbb8",
+    "references\\capability-index.md": "b8991e7ce475c3d3432597b67933645864f977fa091242d59b1887c6149f1aae",
+    "references\\cheatsheet.md": "9c478961073f5df24b23a8640aadbe5a12818eb252dbc2022cf35179a753a070",
+    "references\\glossary.md": "e9c0668f66757e8f464dab09251a5cf0640746a7818b776770383d2633bc072a",
+    "references\\overview.md": "0f2e044b2367211963300a9a21ecf82984bab03cd8615506bbdf7234506812cf",
+    "SKILL.md": "cd222b4b208c2b6bd4682ec3e6451748e7e52b377ce7626667c2eab467c41507"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.zhuangjiayitu",
+  "bundle_sha256": "416cef32b1f27637e44fa21e1dd1f0e3556e21fb4970fea9fec1eef25df2e91a",
+  "variant": "single",
+  "run_id": "run-20261123-222538-9b468b",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 7,
+    "capability_count": 8,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 7 个晋级 Skill，共 8 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

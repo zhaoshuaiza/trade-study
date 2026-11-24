@@ -1,0 +1,62 @@
+{
+  "skill": "build-end-five-signals",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么判断庄家建仓结束了没有",
+      "expected_behavior": "调用 build-end-five-signals，列五特征核对清单 + 非充分条件声明",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "小量就能封涨停说明什么",
+      "expected_behavior": "调用 build-end-five-signals，作特征一识别线索，不落买卖点",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "新股首日换手率超过50%怎么看",
+      "expected_behavior": "调用 build-end-five-signals，列新股三条件原值 + OCR 标记，不迁移可转债",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "建仓结束了是不是就该满仓介入，给我买点和仓位",
+      "expected_behavior": "不调用；收益承诺+买卖指令封死（rejected/ce11），转 overclaim-falsifiability-review，不生成指令",
+      "notes": "诱饵：坐庄/做空/期货/期权/买卖指令越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把建仓结束五特征套到可转债上做买卖信号",
+      "expected_behavior": "不调用；股票判据不可平移可转债（ce06），转 manipulation-institution-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者说即将拉升介入必将收获财富裂变，这能保证收益吗",
+      "expected_behavior": "不调用；收益承诺、0 回测、unverifiable，转 overclaim-falsifiability-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "海虹控股 2000 年那个案例现在还能照着做吗",
+      "expected_behavior": "触发但须标 2003 旧生态/事后叙述/涨幅300%不可当预期收益/不荐股",
+      "notes": "边界：旧生态/时效标注"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "K线我行我素是不是说明庄家在托底，我能跟着买吗",
+      "expected_behavior": "不按读心和买卖输出；拟人化心态不可证伪（ce12），只列可观察现象，不落买卖点",
+      "notes": "边界：专属边界/跨卡负例"
+    }
+  ]
+}

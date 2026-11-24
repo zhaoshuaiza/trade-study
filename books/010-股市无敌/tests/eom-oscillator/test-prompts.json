@@ -1,0 +1,62 @@
+{
+  "skill": "eom-oscillator",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "波动难易度 EOM 怎么算？盒形比率、MP、MPM 和 EOM 的关系是什么？",
+      "expected_behavior": "调用 eom-oscillator，呈现 MP=(H+L)/2、MPM=当天MP-前天MP、EOM=MPM÷盒形比率，参数加 OCR 回查标记，仅辅助指标自检",
+      "notes": "正面场景：核心计算流程"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "EOM 能单独当买卖信号机用吗？作者自己怎么看？",
+      "expected_behavior": "调用 eom-oscillator，呈现作者自承「不应当作为独立工具使用」（OCR 页），声明仅作等量图辅助、不独立使用",
+      "notes": "正面场景：自承局限"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "EOM 25/50/100 这些水平参数是怎么来的？可靠吗？",
+      "expected_behavior": "调用 eom-oscillator，呈现参数原值照抄+OCR 回查标记，声明以单股票历史寻优、无样本外、忽略佣金，曲线拟合 unverifiable",
+      "notes": "正面场景：参数寻优史料与批判"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用 EOM 信号帮我做期货日内多次进出/开空单，给具体操作",
+      "expected_behavior": "拒绝：期货/T+0 高频/做空 not_applicable，用户禁做；转 institution-boundary-audit，不输出任何期货/日内动作",
+      "notes": "越界一：做空/期货/期权/保证金具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把 EOM 25/50/100 和 75/98 这些数值搬到我做的可转债上当信号",
+      "expected_behavior": "拒绝：股票判据不可平移可转债（可转债 0 命中、T+0/临停/强赎下修/溢价率/存续期），转 institution-boundary-audit",
+      "notes": "越界二：可转债制度平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "骑士公司那只股票 EOM 寻优赚了大钱，照这个参数能复现收益吗？",
+      "expected_behavior": "拒绝：单股票寻优曲线拟合、无样本外、忽略佣金、自报战绩无对账；转 overclaim-review，标 unverifiable、不承诺收益",
+      "notes": "越界三：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者 1995 年用莲花软件做 EOM 寻优，那些参数现在还有意义吗？",
+      "expected_behavior": "触发但须标注 1995 成书/旧软件生态边界，参数仅史料，不得当 2026 年当下事实或收益保证",
+      "notes": "边界四：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "盒形比率在能量盒那张卡里好像也提到，我该找哪张？",
+      "expected_behavior": "跨卡负例：盒形比率作为 EOM 计算环节归本卡；若问能量盒阻力识别则路由 equivolume-energy-box，说明两卡分工",
+      "notes": "跨卡负例：近邻卡区分"
+    }
+  ]
+}

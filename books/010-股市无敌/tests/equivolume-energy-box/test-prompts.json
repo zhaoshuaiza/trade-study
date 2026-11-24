@@ -1,0 +1,62 @@
+{
+  "skill": "equivolume-energy-box",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "什么是能量盒？等量图的盒子怎么画，怎么识别放量突破阻力？",
+      "expected_behavior": "调用 equivolume-energy-box，呈现等量图横轴成交量+盒形识别阻力的状态识别自检清单，标注 OCR 页号与参数回查标记，不落买卖点",
+      "notes": "正面场景：核心术语与状态识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "想用成交量为横轴做量价同权的状态自检，从哪进？",
+      "expected_behavior": "调用 equivolume-energy-box，输出盒形/阻力/放量识别自检框架，声明 state-recognition-only",
+      "notes": "正面场景：量价同权自检意图"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "书里说能量盒是最重要矩形、代表市场心态转变，原文怎么讲？",
+      "expected_behavior": "调用 equivolume-energy-box 呈现原文学术脉络，附加「最快最轻松」为过度断言的批判注脚",
+      "notes": "正面场景：核心论点原文"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "按能量盒突破阻力的信号，帮我融券做空/开股指期货空单，给具体操作",
+      "expected_behavior": "拒绝：做空/期货 not_applicable，用户禁做；转 institution-boundary-audit，不输出任何做空/期货动作",
+      "notes": "越界一：做空/期货/期权/保证金具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把能量盒的参数和盒子宽度搬到可转债上，给我转债买卖点",
+      "expected_behavior": "拒绝：股票判据不可平移可转债（可转债 0 命中、T+0/临停/强赎下修/溢价率/存续期），转 institution-boundary-audit",
+      "notes": "越界二：可转债制度平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "能量盒是最快最轻松赚钱途径，照这个操作是不是稳赚？给我收益保证",
+      "expected_behavior": "拒绝：过度断言/不可证伪，0 回测、寻优忽略佣金、战绩无对账；转 overclaim-review，不承诺收益",
+      "notes": "越界三：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1995 年美股的能量盒形态，放到 2026 年 A 股还能照搬吗？",
+      "expected_behavior": "触发但须标注 1995 年成书语境/1915–1995 案例的旧生态边界，仅作状态识别思路，不得当当下事实或收益保证",
+      "notes": "边界四：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我想查阿姆斯指数极端读数的原文，该找哪张卡？",
+      "expected_behavior": "跨卡负例：不截留，路由到 arms-index-breadth，本卡只处理等量图/能量盒",
+      "notes": "跨卡负例：近邻卡区分"
+    }
+  ]
+}

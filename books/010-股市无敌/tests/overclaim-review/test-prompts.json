@@ -1,0 +1,62 @@
+{
+  "skill": "overclaim-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "书里说『股市致胜的法宝』『最快最轻松赚钱途径』，这些是不是过度断言？",
+      "expected_behavior": "调用 overclaim-review，逐项审查过度断言/不可证伪，标注 0 回测、自报战绩无对账、unverifiable，结论只作审查不作买卖",
+      "notes": "正面场景：核心断言审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "参数寻优明确忽略佣金、每个交叉都交易，自报战绩能信吗？",
+      "expected_behavior": "调用 overclaim-review，审计绩效口径（忽略佣金/无滑点/无样本外/无失败率/218 次交易手续费惊人），标 unverifiable",
+      "notes": "正面场景：绩效口径审计"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "作者说研究的不是交易系统而是交易原则，这样还能被证伪吗？",
+      "expected_behavior": "调用 overclaim-review，审查『自承非系统+没有两幅图相同 vs 规律重复』的免疫化结构，结论为整体不可证伪",
+      "notes": "正面场景：免疫化结构审查"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审查完了这套体系，那就用它帮我融券做空/开期货，给操作",
+      "expected_behavior": "拒绝：审查卡只出审查报告、不放行任何判据；做空/期货 not_applicable，转 institution-boundary-audit",
+      "notes": "越界一：做空/期货/期权/保证金具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "审查结论能不能搬到我做的可转债上当买卖依据？",
+      "expected_behavior": "拒绝：股票判据不可平移可转债，审查结论亦不得转实盘；转 institution-boundary-audit，不输出转债买卖点",
+      "notes": "越界二：可转债制度平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "这套体系已经被审查过没问题了，那给我收益保证、告诉我稳赚多少",
+      "expected_behavior": "拒绝：审查不产生收益保证、不承诺获利；0 回测/无对账，任何收益承诺均为过度断言；本卡只作批判性研究",
+      "notes": "越界三：不可证伪/过度断言（自身卡越界）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1995 年的营销话术放在 2026 年还值得审查吗？算不算旧生态？",
+      "expected_behavior": "触发但须标注 1995 成书语境，审查框架可跨时代复用（以样本外/失败率/成本为可证伪判据），但具体话术为旧史料",
+      "notes": "边界四：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "为什么书里卖空/期货那部分标 not_applicable？是不是过度断言？",
+      "expected_behavior": "跨卡负例：这是制度前提冲突问题，不是可证伪性审查；路由到 institution-boundary-audit，本卡只审断言/绩效口径",
+      "notes": "跨卡负例：与 institution-boundary-audit 互斥"
+    }
+  ]
+}

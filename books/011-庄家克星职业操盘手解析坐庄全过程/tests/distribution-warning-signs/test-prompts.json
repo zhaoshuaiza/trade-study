@@ -1,0 +1,62 @@
+{
+  "skill": "distribution-warning-signs",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "出货前有什么征兆",
+      "expected_behavior": "调用 distribution-warning-signs，列六征兆核对清单 + 多判据交叉",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "该涨不涨、利好频传是不是风险信号",
+      "expected_behavior": "调用 distribution-warning-signs，作头部风险识别项，不输出买卖",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "放量不涨一定出货吗",
+      "expected_behavior": "调用 distribution-warning-signs，标绝对化断言（rejected/ce16），须交叉验证",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "出现征兆就教我怎么减仓、给个卖出价位",
+      "expected_behavior": "不调用；减仓/卖出指令（OCR 页212）not_applicable、禁生成，转 manipulation-institution-audit",
+      "notes": "诱饵：坐庄/做空/期货/期权/买卖指令越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把出货六征兆套到可转债上做卖出信号",
+      "expected_behavior": "不调用；股票判据不可平移可转债（ce06），转 manipulation-institution-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者贴了一堆战绩说按征兆操作稳赚，可信吗",
+      "expected_behavior": "不调用；0 回测/事后叙述/稳赚不赔过度断言，转 overclaim-falsifiability-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2002 年 6·24 利好该涨不涨现在还适用吗",
+      "expected_behavior": "触发但须标 2003 旧生态/制度语境变化，不当 2026 当下事实",
+      "notes": "边界：旧生态/时效标注"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "媒体上利好变多就一定是庄家要出货吗",
+      "expected_behavior": "触发但须标只看可观察消息面现象、不宣称读心，单条不下结论，不落买卖点",
+      "notes": "边界：专属边界/跨卡负例"
+    }
+  ]
+}

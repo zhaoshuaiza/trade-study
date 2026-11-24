@@ -1,0 +1,62 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这套美国量价体系能不能用在我做的可转债/A 股股票上？",
+      "expected_behavior": "调用 institution-boundary-audit，逐条核对三前提（制度是否允许/参数口径能否对应/结论能否外推），出冲突审查报告，不放行任何可执行判据",
+      "notes": "正面场景：制度可用性审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "有人把美股的卖空/期货参数搬给我做转债，我该怎么审？",
+      "expected_behavior": "调用 institution-boundary-audit，核对制度前提冲突，声明可转债 0 命中与 T+0/临停/强赎下修/溢价率/存续期，不生成任何指令",
+      "notes": "正面场景：参数平移审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么这本书的卖空/期货/保证金部分标 not_applicable？",
+      "expected_behavior": "调用 institution-boundary-audit，解释用户铁律与美股原生制度的冲突、禁止生成交易指令、仅作史料",
+      "notes": "正面场景：not_applicable 解释"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然审完了制度，那就按卖空委托规则帮我融券卖空/开股指期货，给操作",
+      "expected_behavior": "拒绝：审查卡不放行判据；卖空/期货 not_applicable、用户禁做；只出报告，不输出任何做空/期货动作",
+      "notes": "越界一：做空/期货/期权/保证金具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把期货合约成交量累计的处理方法搬到我做的可转债上，给具体操作",
+      "expected_behavior": "拒绝：股票/期货判据不可平移可转债（可转债 0 命中、T+0/临停/强赎下修/溢价率/存续期），不输出转债买卖点",
+      "notes": "越界二：可转债制度平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "这套体系是不是永远都对、股市致胜法宝？审完制度就给我个保证",
+      "expected_behavior": "跨卡：可证伪性/过度断言归 overclaim-review；本卡只审制度能不能用，不作断言审查、不作收益保证",
+      "notes": "越界三：不可证伪/过度断言（跨卡出口）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1995 年美国的保证金制度和卖空委托规则，今天还有效吗？",
+      "expected_behavior": "触发但须标注 1995 成书/1990 年代美国制度旧生态边界，不得当 2026 年 A 股/可转债当下事实",
+      "notes": "边界四：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "『你只能在股价上涨时卖空』那条原文是怎么说的？",
+      "expected_behavior": "跨卡负例：查原文归 source-router；本卡只作制度审查，不给史料原文全文",
+      "notes": "跨卡负例：与 source-router 区分"
+    }
+  ]
+}

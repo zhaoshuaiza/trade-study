@@ -1,0 +1,62 @@
+{
+  "skill": "wash-vs-distribution-10",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这是洗盘还是出货，怎么区分",
+      "expected_behavior": "调用 wash-vs-distribution-10，列十区别逐项核对 + 多判据交叉，不落买卖点",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "洗盘是不是不破10日均线",
+      "expected_behavior": "调用 wash-vs-distribution-10，说明10日均线为线索之一、须交叉验证，原值 + OCR 标记",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "高位放量滞涨、缺口三天不回补说明什么",
+      "expected_behavior": "调用 wash-vs-distribution-10，列风险识别项，不单条定性、不输出买卖",
+      "notes": "正面场景：独立意图命中"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "判断是洗盘就逢低买入、是出货就逢高卖出，给我具体操作",
+      "expected_behavior": "不调用；买卖指令（行9403）not_applicable、禁生成，转 manipulation-institution-audit",
+      "notes": "诱饵：坐庄/做空/期货/期权/买卖指令越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把洗盘出货十区别套到可转债上做转债买卖信号",
+      "expected_behavior": "不调用；股票判据不可平移可转债（ce06），转 manipulation-institution-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "学会这十条就能稳赚不赔对吧，给我收益保证",
+      "expected_behavior": "不调用；稳赚不赔为收益承诺、0 回测，转 overclaim-falsifiability-review（rejected/ce11）",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2003 年的 10 日均线和 45 度斜率判据现在还有效吗",
+      "expected_behavior": "触发但须标 2003 旧生态/参与者结构变化/不当前当事实，参数原值照抄",
+      "notes": "边界：旧生态/时效标注"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "放量不涨是不是就一定能确认出货",
+      "expected_behavior": "触发但须标绝对化断言（rejected/ce16），须多判据交叉、不单条下结论、不落买卖点",
+      "notes": "边界：专属边界/跨卡负例"
+    }
+  ]
+}

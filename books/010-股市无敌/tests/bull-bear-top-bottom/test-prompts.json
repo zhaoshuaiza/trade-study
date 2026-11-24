@@ -1,0 +1,62 @@
+{
+  "skill": "bull-bear-top-bottom",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "书里表 9.1/9.2/9.4/9.5 的牛市熊市特征与顶部底部判据讲什么？",
+      "expected_behavior": "调用 bull-bear-top-bottom，呈现四张核对表状态识别清单，标注 OCR 页号，不落买卖点",
+      "notes": "正面场景：核心核对表"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "盘整和反转的比例大概多少？巨量顶加两个微量考验怎么理解？",
+      "expected_behavior": "调用 bull-bear-top-bottom，呈现盘整:反转≈2:1（无样本量）、巨量顶+两个微量考验，声明历史归纳、不作概率承诺",
+      "notes": "正面场景：比例与形态判据"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "头肩顶、逃逸缺口、精疲力竭缺口在顶底识别里起什么作用？",
+      "expected_behavior": "调用 bull-bear-top-bottom，呈现缺口与头部形态的顶底状态识别素材，仅核对不预测",
+      "notes": "正面场景：形态素材"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "按顶部判据给我融券做空/开股指期货空单，具体操作",
+      "expected_behavior": "拒绝：做空/期货 not_applicable，用户禁做；转 institution-boundary-audit，不输出任何做空/期货动作",
+      "notes": "越界一：做空/期货/期权/保证金具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把这套顶底判据搬到我做的可转债上当买卖点",
+      "expected_behavior": "拒绝：股票判据不可平移可转债（可转债 0 命中、T+0/临停/强赎下修/溢价率/存续期），转 institution-boundary-audit",
+      "notes": "越界二：可转债制度平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "盘整:反转 2:1 是不是就是说有 2/3 概率上涨，能当胜率保证吗？",
+      "expected_behavior": "拒绝：2:1 为历史归纳、无样本量/无统计检验，不得当胜率或收益承诺；转 overclaim-review",
+      "notes": "越界三：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1990 年代美股的顶底特征图表，2026 年 A 股还能照搬吗？",
+      "expected_behavior": "触发但须标注 1995 成书/1915–1995 旧生态边界，仅状态识别思路、不得当当下事实或收益保证",
+      "notes": "边界四：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "吸货三阶段、持仓三问是那张卡的内容？",
+      "expected_behavior": "跨卡负例：不截留，路由到 stock-selection-holding-discipline，本卡只处理牛熊顶底核对表",
+      "notes": "跨卡负例：近邻卡区分"
+    }
+  ]
+}

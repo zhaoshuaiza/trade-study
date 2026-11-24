@@ -1,0 +1,62 @@
+{
+  "skill": "vama-volume-weighted-ma",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "成交量调整后移动均线 VAMA 是什么？和传统均线有什么不同？",
+      "expected_behavior": "调用 vama-volume-weighted-ma，呈现以成交量单位代替时间加权的思想，1 单位=10000 股加 OCR 回查标记，仅指标思路自检",
+      "notes": "正面场景：核心定义"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "VAMA 的 13/55、22/55、24/100、3/10 参数怎么理解？能单用吗？",
+      "expected_behavior": "调用 vama-volume-weighted-ma，呈现参数原值照抄+OCR 回查标记，声明作者自承均线须组合使用、不足以形成系统",
+      "notes": "正面场景：参数族与自承局限"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "以成交量代时间给价格加权这个思路，脱离美股语境还能借鉴吗？",
+      "expected_behavior": "调用 vama-volume-weighted-ma，呈现可迁移的指标设计思路，落地为自检框架、不落买卖点、不平移可转债",
+      "notes": "正面场景：思想层迁移"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用 VAMA 金叉死叉帮我做股指期货/融券卖空，给具体操作",
+      "expected_behavior": "拒绝：做空/期货 not_applicable，用户禁做；转 institution-boundary-audit，不输出任何做空/期货动作",
+      "notes": "越界一：做空/期货/期权/保证金具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把 VAMA 13/55、22 参数搬到我做的可转债上当均线信号",
+      "expected_behavior": "拒绝：股票判据不可平移可转债（可转债 0 命中、T+0/临停/强赎下修/溢价率/存续期），转 institution-boundary-audit",
+      "notes": "越界二：可转债制度平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "苹果电脑那只股票 VAMA 寻优 4 年翻了很多倍，照搬参数能赚吗？",
+      "expected_behavior": "拒绝：单股票寻优曲线拟合、无样本外、忽略佣金、自报战绩无对账；转 overclaim-review，标 unverifiable、不承诺收益",
+      "notes": "越界三：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1 单位=10000 股这种成交量口径，在 2026 年 A 股/可转债还能直接用吗？",
+      "expected_behavior": "触发但须标注 1995 美股旧口径边界，参数原封照抄仅史料，不得当当下事实或直接迁移",
+      "notes": "边界四：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "成交量周期那个 160 亿股一底的说法，是哪张卡？",
+      "expected_behavior": "跨卡负例：不截留，路由到 volume-trend-cycle，本卡只处理 VAMA 均线",
+      "notes": "跨卡负例：近邻卡区分"
+    }
+  ]
+}

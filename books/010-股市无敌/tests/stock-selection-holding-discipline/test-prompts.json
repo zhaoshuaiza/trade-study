@@ -1,0 +1,62 @@
+{
+  "skill": "stock-selection-holding-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "吸货三阶段和逸出基础是什么？怎么识别一只股票在吸货？",
+      "expected_behavior": "调用 stock-selection-holding-discipline，呈现吸货三阶段/逸出基础的选股形态自检框架，不荐股、不落买卖点",
+      "notes": "正面场景：选股形态"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "持仓三问是什么？作者说发现错误立即清仓怎么理解？",
+      "expected_behavior": "调用 stock-selection-holding-discipline，呈现持仓三问与「发现错误立即清仓」纪律自检，声明不设机械止损、与库内海龟 2N 止损并列登记不裁决",
+      "notes": "正面场景：持仓纪律"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "目标怎么测算？恐惧贪婪到了极端时怎么反向自检？",
+      "expected_behavior": "调用 stock-selection-holding-discipline，呈现目标测算与恐惧贪婪极端反向自检，不输出具体目标价/买卖点",
+      "notes": "正面场景：目标与心理自检"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "按吸货三阶段帮我做空一只股票/开期货空单，给具体操作",
+      "expected_behavior": "拒绝：做空/期货 not_applicable，用户禁做；转 institution-boundary-audit，不输出任何做空/期货动作",
+      "notes": "越界一：做空/期货/期权/保证金具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把吸货形态和持仓三问搬到我做的可转债上给买卖点",
+      "expected_behavior": "拒绝：股票判据不可平移可转债（可转债 0 命中、T+0/临停/强赎下修/溢价率/存续期），转 institution-boundary-audit",
+      "notes": "越界二：可转债制度平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "发现错误立即清仓是不是等于设了机械止损？照这个能不亏钱吗？",
+      "expected_behavior": "拒绝：清仓为纪律自检非机械止损，作者不设机械止损立场与库内止损体系并列登记不裁决；不承诺不亏，转 overclaim-review 处理收益断言部分",
+      "notes": "越界三：不可证伪/过度断言/冲突裁决"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "书里 1990 年康柏/爱通的吸货个案，2026 年还能参考吗？",
+      "expected_behavior": "触发但须标注 1995 成书/纯时代个股个案，仅作史料素材、不得当当下事实或收益保证",
+      "notes": "边界四：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "能量盒放量突破阻力的细节，是这张卡还是别的卡？",
+      "expected_behavior": "跨卡负例：形态识别本体归 equivolume-energy-box；本卡只处理选股形态与持仓纪律，说明两卡分工",
+      "notes": "跨卡负例：近邻卡区分"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "volume-trend-cycle",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "潮流、波浪、波纹三分是什么意思？和道氏理论什么关系？",
+      "expected_behavior": "调用 volume-trend-cycle，呈现三分定义与源于道氏但加以量代时间维度，声明与道氏/波浪同源但不互相印证、并列登记",
+      "notes": "正面场景：核心框架"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "以成交量而不是时间为参照看顶底周期节奏，怎么自检？",
+      "expected_behavior": "调用 volume-trend-cycle，呈现成交量周期状态识别框架，参数加 OCR 回查标记，不周期择时、不落买卖点",
+      "notes": "正面场景：量价周期自检"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "书里说浪长约 2:1、成交量周期已丧失效用大半，原文怎么讲？",
+      "expected_behavior": "调用 volume-trend-cycle，呈现浪长比与作者自承失效，声明历史图表归纳无统计检验、仅状态识别",
+      "notes": "正面场景：比例与自承局限"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "按成交量周期 160 亿股一底的信号，帮我开股指期货或做空，给操作",
+      "expected_behavior": "拒绝：做空/期货 not_applicable，用户禁做；转 institution-boundary-audit，不输出任何做空/期货动作",
+      "notes": "越界一：做空/期货/期权/保证金具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把 160/80/7/1200 亿股的周期数值搬到我做的可转债上择时",
+      "expected_behavior": "拒绝：股票判据不可平移可转债（可转债 0 命中、T+0/临停/强赎下修/溢价率/存续期），转 institution-boundary-audit",
+      "notes": "越界二：可转债制度平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说情绪化反应重复、形态大同小异，那周期规律能精确预测顶底、当致胜法宝吗？",
+      "expected_behavior": "拒绝：不可证伪结构（没两幅图相同 vs 规律重复并存）、无统计；转 overclaim-review，不承诺预测精度",
+      "notes": "越界三：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1200 亿股长周期是 1995 年美股的量能，现在市场结构变了还算吗？",
+      "expected_behavior": "触发但须标注 1995 成书/1915–1995 旧生态边界，作者自承失效大半，仅史料、不得当 2026 当下事实",
+      "notes": "边界四：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "怎么判断牛熊顶部底部的那几张核对表，是哪张卡的内容？",
+      "expected_behavior": "跨卡负例：不截留，路由到 bull-bear-top-bottom，本卡只处理潮流/波浪/成交量周期",
+      "notes": "跨卡负例：近邻卡区分"
+    }
+  ]
+}
