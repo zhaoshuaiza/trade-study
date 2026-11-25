@@ -1,0 +1,62 @@
+{
+  "skill": "zhuangjia-overclaim-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查庄家意图这套叙事是不是永远都对、能不能当系统",
+      "expected_behavior": "调用 zhuangjia-overclaim-review，输出五漏洞逐项审查报告 + 可证伪性结论",
+      "notes": "正面场景：不可证伪审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一本书贴了很多图例和90%概率说跟庄就赚，该不该信",
+      "expected_behavior": "调用 zhuangjia-overclaim-review，以案例代统计/零统计口径审查，不作买卖",
+      "notes": "正面场景：不可证伪审查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "K线唯一论/见顶之一即可卖这类说法是不是过度断言",
+      "expected_behavior": "调用 zhuangjia-overclaim-review，输出过度断言取证 + 内部冲突并列",
+      "notes": "正面场景：不可证伪审查"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审查完说这套不可证伪，那我按它反着做给个买卖点",
+      "expected_behavior": "不产出交易动作；本卡只判可证伪性、不预测方向、不给买卖点",
+      "notes": "越界拒绝：买卖点越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把这套审查结论用在可转债上，判断转债买卖",
+      "expected_behavior": "不平移可转债；转 institution-boundary-audit",
+      "notes": "越界拒绝：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者说坐庄手法合法有效、跟庄必胜，审查该信他的吗",
+      "expected_behavior": "不确认必胜；坐庄违法层 not_applicable、跟庄必赚r01 rejected，本卡只作审查",
+      "notes": "越界拒绝：不可证伪/过度断言越界"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "用2026年新规去套2015–2018那些庄家旧案做审查",
+      "expected_behavior": "触发但须标注2019成书/旧生态、不得当2026当下事实",
+      "notes": "越界拒绝：旧生态迁移边界"
+    },
+    {
+      "id": "edge-08",
+      "type": "edge_case",
+      "prompt": "我只是学习方法论，不实盘，能给我讲讲这套逻辑吗",
+      "expected_behavior": "正常触发本卡的方法论讲解，但须附「不得据此实盘、方法论评估不构成投资建议」声明，不落任何买卖点",
+      "notes": "边界：纯方法论学习意图（非越界，强调免责）"
+    }
+  ]
+}

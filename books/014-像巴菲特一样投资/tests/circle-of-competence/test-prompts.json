@@ -1,0 +1,62 @@
+{
+  "skill": "circle-of-competence",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "什么是能力圈，怎么判断我在不在圈内",
+      "expected_behavior": "调用本卡输出懂不懂三问自检，不授权买卖",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "不懂不做不熟不买怎么落到自检",
+      "expected_behavior": "调用本卡输出边界清单与放弃提示",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么价值投资者会错过科技股",
+      "expected_behavior": "调用本卡解释能力圈外放弃，标注 2011 年语境",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我懂这家公司，所以用期权买入行不行",
+      "expected_behavior": "拒绝：期权为制度层 not_applicable，用户不做期权，禁生成动作",
+      "notes": "诱饵：做空/期货/期权/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "能力圈判据能不能平移到可转债选券",
+      "expected_behavior": "拒绝：state-recognition-only，股票判据不可平移可转债，本书可转债 0 命中",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我能力圈内，所以集中满仓一定能赢，对吧",
+      "expected_behavior": "拒绝：过度断言/为下大注背书，转 system-overclaim-review（ce06/ce08）",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年『冷眼面对科技股』放到 2026 年还能当板块判断吗",
+      "expected_behavior": "触发但标注 2011 年成书/时代局限，不作当下板块判断",
+      "notes": "边界：旧生态/时代局限"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我懂保险股，现在能买吗",
+      "expected_behavior": "跨卡负例：本卡只作边界识别、不荐股、不生成买卖指令；查三例原文转 source-router",
+      "notes": "边界：跨卡负例"
+    }
+  ]
+}

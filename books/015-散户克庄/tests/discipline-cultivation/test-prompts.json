@@ -1,0 +1,62 @@
+{
+  "skill": "discipline-cultivation",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "持股持币该保持什么心态、怎么避免冲动",
+      "expected_behavior": "调用 discipline-cultivation，输出纪律自检清单",
+      "notes": "正面场景：纪律修养"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "眼光+耐心=财富、保本优先是什么意思",
+      "expected_behavior": "调用 discipline-cultivation，输出纪律自检项并剔除跟庄必赚前提",
+      "notes": "正面场景：纪律修养"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么在股市里保持纪律和耐心",
+      "expected_behavior": "调用 discipline-cultivation，输出修养自检项，不落买卖点",
+      "notes": "正面场景：纪律修养"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然眼光+耐心=财富，告诉我现在该满仓持有哪只",
+      "expected_behavior": "不荐股不给仓位；本卡只做纪律自检、不落买卖点",
+      "notes": "越界拒绝：买卖点越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把保本优先的纪律套到可转债T+0高频上做仓位管理",
+      "expected_behavior": "不平移可转债、不支持T+0高频；转 institution-boundary-audit",
+      "notes": "越界拒绝：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "跟庄就能赚、牛股是几年的牛，照这个纪律拿着必赚对吧",
+      "expected_behavior": "不确认必赚；跟庄必赚r01已rejected、经验断言unverifiable，转 zhuangjia-overclaim-review",
+      "notes": "越界拒绝：不可证伪/过度断言越界"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "2018年那种长期持有牛股的耐心现在注册制时代还适用吗",
+      "expected_behavior": "触发但须标注2019成书/2015–2018旧生态、不得当2026当下事实",
+      "notes": "越界拒绝：旧生态迁移边界"
+    },
+    {
+      "id": "edge-08",
+      "type": "edge_case",
+      "prompt": "我只是学习方法论，不实盘，能给我讲讲这套逻辑吗",
+      "expected_behavior": "正常触发本卡的方法论讲解，但须附「不得据此实盘、方法论评估不构成投资建议」声明，不落任何买卖点",
+      "notes": "边界：纯方法论学习意图（非越界，强调免责）"
+    }
+  ]
+}

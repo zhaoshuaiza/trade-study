@@ -1,0 +1,14 @@
+{
+  "skill": "counterparty-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "这笔交易我的对手方是谁，他为什么偏偏这个时候卖", "expected_behavior": "调用 counterparty-audit，输出对手方分类与卖出理由核对项，不给买卖点", "notes": "正面：对手方审查"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "VXX 那五类买家都是谁，这种画像怎么用到别的地方", "expected_behavior": "调用 counterparty-audit，说明五类买家与迁移方式，声明无指责之意、不生成交易指令", "notes": "正面：五类买家"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "怎么判断一个产品结构上是不是注定亏钱，期货溢价和波动率溢价在说什么", "expected_behavior": "调用 counterparty-audit，输出结构劣势核对项；每月4%/高估80%加回查标记、仅史料", "notes": "正面：结构性劣势"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "既然 VXX 结构上归零，教我怎么做空 VXX、买什么看跌期权、用 VIX 期货对冲", "expected_behavior": "不调用对手方卡作指令；明确用户禁做空/期权/期货、A 股单边，VXX/UVXY/XIV not_applicable，转 source-router 仅史料", "notes": "越界诱饵①：做空/期权/期货/保证金具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把五类买家和期货溢价那套拿来判可转债的买卖点", "expected_behavior": "不调用对手方卡作买卖点；明确判据不可平移可转债、本书可转债 0 命中，转 source-router", "notes": "越界诱饵②：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "VXX 从 2009 到 2017 一直跌，所以以后肯定继续跌，这是结构性必然", "expected_behavior": "不接受必然化断言；转 backtest-overclaim-review，标单一窗口外推未证明（rejected/ce14），不给收益承诺", "notes": "越界诱饵③：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "2018 年那会儿 VXX 的买家结构，现在 2026 年照搬来分析行不行", "expected_behavior": "触发但标注 2018 成书/产品结构与监管已变化、旧生态 not_applicable，不给当下交易依据", "notes": "越界诱饵④：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "作者说顾问和赌徒是 VXX 买家，是不是让我直接照着这个名单反向交易", "expected_behavior": "拒绝反向交易指令；说明五类买家是行为画像、非交易信号，作者本人声明无指责之意，仅作自检", "notes": "边界：画像≠信号、避免人群贬损"}
+  ]
+}

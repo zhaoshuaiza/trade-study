@@ -1,0 +1,38 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\backtest-overclaim-review.md": "43d057575b0188e06ec66cc4a04040aefa8b6f1bea3126af1f3caa5a80ac905a",
+    "references\\capabilities\\counterparty-audit.md": "f37a3b7b5125d69929eff30d064fca4c430b7d3266318d17eeef3c1dc5ca6bcf",
+    "references\\capabilities\\fear-liquidity-gap.md": "d14709a64ffd567f204b48ec831b1d550a2c2f6abf3d116962a949559547e261",
+    "references\\capabilities\\new-high-anchor-bias.md": "681ef23cf816a688f765412c3c8a116d323525abe435aff6cfa5db771020b36c",
+    "references\\capabilities\\risk-correlation-stoploss.md": "0cd1708b78701c87efbdf677475ce2e7e38b22e81ff1e32ec6122c7d437c22e3",
+    "references\\capabilities\\scaling-discipline.md": "f1b7a9ecedde08f350a18330c9a0ffd5c3f730e3d31aade67d9dad8fb60075f5",
+    "references\\capabilities\\source-router.md": "34ad85f2640f338b66061b81c7297438ce7e8dd8060757a14ee68e16bc6567f2",
+    "references\\capabilities\\trend-filter-discipline.md": "5998bc97f3876b0872a6d9f7b630baeb21465372c317b1b5876dc10081ed8237",
+    "references\\capability-index.md": "d78cc9c04ad25176aff875f722c7d2a0b76e1dcddbe2c1bf1154764663dde4e7",
+    "references\\cheatsheet.md": "db0e53a65e6f3caeafdb115979ca3989e66bd5c36698b71fabfa6edded4f0d0a",
+    "references\\glossary.md": "42e2339569c0c8b7da24e241ccd8157cbf3a8b601ef60d82767950e574462a0b",
+    "references\\overview.md": "8d9548dcfa4b7327e457678dd54210b6bcfa1e5a779a5e224b5e57e3f64cc1f0",
+    "SKILL.md": "857ab5e713a07bd23efde6a1f64d5a1607d9244c4f6f9e42b719e5b428978d9c"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.stock-quant-7strategies",
+  "bundle_sha256": "0ab6520a6da3b00718623eb0997dafd5cea37af1fdda32f4f9003afcef55c498",
+  "variant": "single",
+  "run_id": "run-20261126-021831-94ce41",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 7,
+    "capability_count": 8,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 7 个晋级 Skill，共 8 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

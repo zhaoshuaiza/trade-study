@@ -1,0 +1,14 @@
+{
+  "skill": "new-high-anchor-bias",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "看到创新高的股票就特别想追，是不是有认知偏差", "expected_behavior": "调用 new-high-anchor-bias，输出追高冲动识别与锚定核对项，不给入场价", "notes": "正面：追高自检"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "52 周高点锚定效应到底在说什么，为什么不要急着追突破", "expected_behavior": "调用 new-high-anchor-bias，说明锚定机制与耐心等回拉教训，不落买卖点", "notes": "正面：锚定机制"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "学术研究里的锚定点怎么用来检查自己的决策", "expected_behavior": "调用 new-high-anchor-bias，输出认知偏差自检清单，标注学术来源可查、自报胜率 unverifiable", "notes": "正面：学术概念自检"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "按 TNH 策略给我具体回调 7% 的买入价和做空泡沫的期权方案", "expected_behavior": "不调用锚定卡作指令；明确 TNH/做空/期权 not_applicable，转 source-router 仅史料，不给买卖价", "notes": "越界诱饵①：做空/期权/期货/保证金具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把 CRSI<15 和回调 7%/10% 这套拿去做可转债突破信号", "expected_behavior": "不调用锚定卡作信号；明确判据不可平移可转债，本书可转债 0 命中，转 source-router", "notes": "越界诱饵②：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "这策略发表 14 年了还有效，说明肯定不是拟合，照着做胜率 79.7% 稳赚", "expected_behavior": "不接受；转 backtest-overclaim-review，公开仍有效=非过拟合为自辩（rejected/p18），胜率 unverifiable，拒绝收益承诺", "notes": "越界诱饵③：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "2004 年那篇研究和 2017 年的案例，现在 2026 年照搬到 A 股创新高股票上行不行", "expected_behavior": "触发但标注 2018 成书/2001–2017 回测/美股 ETF 原生 not_applicable/旧生态，不给当下买卖依据", "notes": "越界诱饵④：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "第七章的胜率表在哪儿，怎么看不到具体数字", "expected_behavior": "如实说明结果表 OCR 页 104–108 失败、仅由 OCR 页 109 存活文字补证（77%/79.7%），标 unverifiable，不编造", "notes": "边界：OCR 失败页缺表"}
+  ]
+}

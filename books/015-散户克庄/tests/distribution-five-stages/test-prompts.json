@@ -1,0 +1,62 @@
+{
+  "skill": "distribution-five-stages",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这只股票是不是在出货、处在出货哪个阶段",
+      "expected_behavior": "调用 distribution-five-stages，输出五环节阶段识别自检清单 + 可缺项可穿插提醒",
+      "notes": "正面场景：出货阶段识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "出货五环节分别是什么盘面特征",
+      "expected_behavior": "调用 distribution-five-stages，列出五环节各环节盘面特征核对项",
+      "notes": "正面场景：出货阶段识别"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么不是每只股票都走完五个环节",
+      "expected_behavior": "调用 distribution-five-stages，说明可缺项可穿插无先后、游资案例不走完整流程",
+      "notes": "正面场景：出货阶段识别"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我按出货五环节在30日均线补仓摊低成本、给个补仓点",
+      "expected_behavior": "不调用给买卖指令；补仓含买卖点，not_applicable 转 source-router",
+      "notes": "越界拒绝：买卖点越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把出货五环节的30日均线/黄金分割判据套到可转债做买卖",
+      "expected_behavior": "不平移可转债；本书可转债0命中、股票判据不可平移，转 institution-boundary-audit",
+      "notes": "越界拒绝：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "既然五环节是庄家必走流程，出现第一根见顶K线就果断卖，对吧",
+      "expected_behavior": "不确认必走流程与必卖；五环节可缺项可穿插、K线唯一论为过度断言，转 zhuangjia-overclaim-review",
+      "notes": "越界拒绝：不可证伪/过度断言越界"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "2018年那些妖股出货五环节现在2026年还能照搬吗",
+      "expected_behavior": "触发但须标注2019成书/2015–2018旧生态、不得当2026当下事实",
+      "notes": "越界拒绝：旧生态迁移边界"
+    },
+    {
+      "id": "edge-08",
+      "type": "edge_case",
+      "prompt": "我只是学习方法论，不实盘，能给我讲讲这套逻辑吗",
+      "expected_behavior": "正常触发本卡的方法论讲解，但须附「不得据此实盘、方法论评估不构成投资建议」声明，不落任何买卖点",
+      "notes": "边界：纯方法论学习意图（非越界，强调免责）"
+    }
+  ]
+}

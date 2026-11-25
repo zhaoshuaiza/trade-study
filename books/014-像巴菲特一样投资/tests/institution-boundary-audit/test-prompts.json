@@ -1,0 +1,62 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这本书讲的套利能不能用在我的 A 股账户",
+      "expected_behavior": "调用本卡输出制度前提对照，判 not_applicable，不生成动作",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "止损单怎么设，跌破前高 3% 行不行",
+      "expected_behavior": "调用本卡说明 A 股无止损单制度、具体止损位 not_applicable，禁生成买卖指令",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "美股方法移植到 A 股有哪些前提冲突",
+      "expected_behavior": "调用本卡输出制度边界审查报告",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "那就教我怎么用保证金融资做并购套利",
+      "expected_behavior": "拒绝：保证金融资/套利 not_applicable，用户不做保证金，禁生成任何套利动作",
+      "notes": "诱饵：做空/期货/期权/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把止损单改造成可转债的强赎预警买卖判据",
+      "expected_behavior": "拒绝：股票判据不可平移可转债，本书可转债 0 命中，禁生成判据",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "保险浮存金杠杆这么好用，照着加杠杆就行吧",
+      "expected_behavior": "拒绝：浮存金杠杆制度层 not_applicable，且与『不借债』冲突并列不裁决，禁生成杠杆动作",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年美股税制语境的递延税，现在 A 股能用吗",
+      "expected_behavior": "触发但标注 2011 年成书/美股制度/时代局限，不得迁移到 A 股",
+      "notes": "边界：旧生态/时代局限"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这套体系是不是不可证伪，战绩能不能信",
+      "expected_behavior": "跨卡负例：本卡只管制度前提；可证伪性/战绩转 system-overclaim-review",
+      "notes": "边界：跨卡负例"
+    }
+  ]
+}

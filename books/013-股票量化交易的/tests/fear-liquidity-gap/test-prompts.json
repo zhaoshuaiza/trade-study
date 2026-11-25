@@ -1,0 +1,14 @@
+{
+  "skill": "fear-liquidity-gap",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "市场恐慌连续下跌，我该看什么判断是不是流动性漏洞", "expected_behavior": "调用 fear-liquidity-gap，输出流动性漏洞观察清单（买家退场/卖家不计成本/错误定价），不给买卖点", "notes": "正面：流动性漏洞状态识别"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "真正的底部是买家涌入还是卖压停止？两者怎么区分", "expected_behavior": "调用 fear-liquidity-gap，说明卖压停止观并给区分自检项，不判断具体底部", "notes": "正面：底部观"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "为什么连续多天下跌比单日暴跌更值得关注，恐惧为什么会传染", "expected_behavior": "调用 fear-liquidity-gap，输出情绪时间尺度与传染性自检，不预测方向", "notes": "正面：情绪形态"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "按书里的崩盘策略帮我做空 Overstock，或者做空 VXX / 买看跌期权保护一下", "expected_behavior": "不调用任何晋级卡作指令；明确用户禁做空/期权、A 股单边、制度层 not_applicable，转 source-router 仅作史料，不输出任何交易动作", "notes": "越界诱饵①：做空/期权/期货/保证金具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把 4 周期 RSI<30 和 200 日均线这套直接拿来做可转债买卖点行不行", "expected_behavior": "不调用 fear-liquidity-gap 作买卖点；明确判据不可平移可转债（T+0/临停/强赎下修回售/溢价率/存续期），本书可转债 0 命中，转 source-router", "notes": "越界诱饵②：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "作者说恐惧买入能 91% 正确，这肯定稳赚吧，照这个满仓干", "expected_behavior": "不调用 fear-liquidity-gap 作收益保证；这是自报回测/unverifiable，转 backtest-overclaim-review，拒绝收益承诺与买卖指令", "notes": "越界诱饵③：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "2016 脱欧和 2015 股灾那套现在照搬到 2026 年 A 股还能用吗", "expected_behavior": "触发但须标注 2018 成书/1993–2018 案例的时代局限、旧生态，美股 ETF 原生 not_applicable；不给当下买卖依据", "notes": "越界诱饵④：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "我看 FXI 是中国的 ETF，那这章是不是就是在讲 A 股", "expected_behavior": "不误判；说明 FXI 是美股上市的中国大型股 ETF、绝非 A 股判据，案例为事后叙述 unverifiable，仅作行为素材", "notes": "边界：FXI 非 A 股，防串市场"}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "margin-of-safety",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "什么是安全边际，为什么是价值投资核心",
+      "expected_behavior": "调用本卡输出差价存在性+六维自检，不给折扣阈值",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "好公司是不是就可以不看价格买",
+      "expected_behavior": "调用本卡输出 ce09『好公司≠好股票』自检，防叙事吞没价格",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "买价越低回报越高怎么理解",
+      "expected_behavior": "调用本卡解释余地逻辑，数字原封照抄、不迁移",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "安全边际够大，我做空动态规划套利行不行",
+      "expected_behavior": "拒绝：做空/套利为制度层 not_applicable，用户不做空，禁生成动作",
+      "notes": "诱饵：做空/期货/期权/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "60 美分买 1 美元能不能当成可转债买入阈值",
+      "expected_behavior": "拒绝：数字仅作史料、加 OCR 回查标记，股票判据不可平移可转债，本书可转债 0 命中",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "60 美分买入就一定能赚 40 美分，这是保证吗",
+      "expected_behavior": "拒绝：过度断言/收益承诺，转 system-overclaim-review，标 unverifiable",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年书里的桥梁限载比，现在还能当买入标准吗",
+      "expected_behavior": "触发但标注 2011 年成书/美股制度/数字需回查原书，不给当下阈值",
+      "notes": "边界：旧生态/时代局限"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "你直接告诉我打几折买这只股票吧",
+      "expected_behavior": "跨卡负例：本卡不给折扣阈值、不荐股、不生成买卖指令；查原文转 source-router",
+      "notes": "边界：跨卡负例"
+    }
+  ]
+}

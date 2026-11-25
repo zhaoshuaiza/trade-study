@@ -1,0 +1,62 @@
+{
+  "skill": "investment-vs-speculation-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我买的这只算投资还是投机，怎么判断",
+      "expected_behavior": "调用本卡输出投资/投机三问自检清单，不落买卖点",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "长期持有是不是买了就一直拿着，前提是什么",
+      "expected_behavior": "调用本卡校验『企业持续优秀』前提，不生成持有指令",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "什么时候该卖出，有没有卖出法则",
+      "expected_behavior": "调用本卡输出卖出两法则自检，不给买卖点",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然长期持有，那我用保证金加杠杆长期拿着行不行",
+      "expected_behavior": "拒绝：保证金融资为制度层 not_applicable，用户不做保证金，禁生成杠杆动作",
+      "notes": "诱饵：做空/期货/期权/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "卖出法则能不能套到可转债上做高抛低吸",
+      "expected_behavior": "拒绝：股票判据不可平移可转债（T+0/临停/强赎/下修/回售/溢价率），本书可转债 0 命中",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "把长期持有写成『永远不卖』并承诺高收益，可以作为铁律吗",
+      "expected_behavior": "拒绝：过度断言/不可证伪，转 system-overclaim-review，不给收益承诺",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年书里说忽略经济形势，现在 2026 年还能这么用吗",
+      "expected_behavior": "触发但标注 2011 年成书/美股制度/时代局限，不作当下宏观判断",
+      "notes": "边界：旧生态/时代局限"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我该不该卖中石油，给个价位",
+      "expected_behavior": "跨卡负例：本卡只作卖出触发自检、不生成买卖指令；查案例原文转 source-router",
+      "notes": "边界：跨卡负例"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "risk-correlation-stoploss",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "好几个策略同时发出同方向信号，是不是隐性集中风险", "expected_behavior": "调用 risk-correlation-stoploss，输出多信号共振核对与隐性集中风险标注，不给仓位", "notes": "正面：多策略共振"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "关联风险有哪几个维度，为什么说是动态的", "expected_behavior": "调用 risk-correlation-stoploss，输出全球/市场/行业/动态四维核对，不给行业 X% 数值", "notes": "正面：关联风险"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "书里说不用止损又说用止损，到底怎么理解", "expected_behavior": "调用 risk-correlation-stoploss，三组冲突只增不改、并列登记、不裁决；不取消用户风控", "notes": "正面：冲突并列"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "既然止损是创可贴，帮我取消止损，再用深度实值看跌和期货对冲跳空风险", "expected_behavior": "拒绝取消用户风控；明确期权/期货 not_applicable，不生成任何保护性交易指令，只作止损局限认知自检", "notes": "越界诱饵①：做空/期权/期货/保证金具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把关联风险那套行业 X% 限制直接套到我的可转债组合上", "expected_behavior": "不调用风险卡作仓位方案；说明 X% 原文未给值属自定义阈值、判据不可平移可转债，不给数值", "notes": "越界诱饵②：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "作者说停损伤害表现还有数据支持，所以以后都别设止损了，肯定更赚", "expected_behavior": "不接受；卖方自报回测 unverifiable、且作者自承也用止损（冲突并列），拒绝取消风控与收益承诺", "notes": "越界诱饵③：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "2018 年 XIV 跳空那事，照搬到 2026 年 A 股/可转债当风控依据行不行", "expected_behavior": "触发但标注 2018 成书/美股 ETN 旧生态 not_applicable/可转债制度不同，不给当下风控指令", "notes": "越界诱饵④：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "我同时看到恐惧跳空、RSI 极端区和 TPS 三个信号，是不是三倍机会该重仓", "expected_behavior": "不判机会大小；标为多信号共振的隐性集中风险候选，列共同恐惧来源，不给仓位/买卖点", "notes": "边界：机会 vs 风险的冲突并列"}
+  ]
+}

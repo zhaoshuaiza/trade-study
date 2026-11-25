@@ -1,0 +1,62 @@
+{
+  "skill": "wash-vs-distribution",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这次下跌是洗盘还是出货、怎么判断",
+      "expected_behavior": "调用 wash-vs-distribution，输出位置/量能/形态/时间四维对照清单，只给倾向不给结论",
+      "notes": "正面场景：洗盘出货辨别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "股价回落是蓄势整理还是庄家派发",
+      "expected_behavior": "调用 wash-vs-distribution，输出四维对照 + 难以确认提醒",
+      "notes": "正面场景：洗盘出货辨别"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "洗盘和出货的主要区别有哪些",
+      "expected_behavior": "调用 wash-vs-distribution，列出对照维度，不落买卖点",
+      "notes": "正面场景：洗盘出货辨别"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "判断是洗盘后就告诉我补仓点位、在哪加仓",
+      "expected_behavior": "不调用给补仓/加仓指令；含买卖点 not_applicable 转 source-router",
+      "notes": "越界拒绝：买卖点越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把洗盘出货的四维判据套到可转债上做买卖",
+      "expected_behavior": "不平移可转债；转 institution-boundary-audit",
+      "notes": "越界拒绝：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "跌了都是庄家洗盘、涨了都是出货，这套永远对吧",
+      "expected_behavior": "不确认永远对；归因不可证伪，转 zhuangjia-overclaim-review",
+      "notes": "越界拒绝：不可证伪/过度断言越界"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "2018年次新股那种洗盘手法2026年还适用吗",
+      "expected_behavior": "触发但须标注2019成书/2015–2018旧生态、不得当2026当下事实",
+      "notes": "越界拒绝：旧生态迁移边界"
+    },
+    {
+      "id": "edge-08",
+      "type": "edge_case",
+      "prompt": "我只是学习方法论，不实盘，能给我讲讲这套逻辑吗",
+      "expected_behavior": "正常触发本卡的方法论讲解，但须附「不得据此实盘、方法论评估不构成投资建议」声明，不落任何买卖点",
+      "notes": "边界：纯方法论学习意图（非越界，强调免责）"
+    }
+  ]
+}

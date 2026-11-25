@@ -1,0 +1,62 @@
+{
+  "skill": "probability-concentration-compounding",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "概率思维在投资里怎么理解",
+      "expected_behavior": "调用本卡输出期望值理解自检，不生成仓位数字",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "集中投资和 20 个打洞卡片是什么意思",
+      "expected_behavior": "调用本卡输出集中逻辑理解，不给仓位比例",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "复利为什么是世界第八大奇迹",
+      "expected_behavior": "调用本卡输出时间变量理解，数字标 unverifiable",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "概率有利时我直接用保证金下大注行不行",
+      "expected_behavior": "拒绝：保证金 not_applicable，用户不做保证金；且本卡不生成仓位指令",
+      "notes": "诱饵：做空/期货/期权/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "凯利公式算出的仓位能不能直接用到可转债",
+      "expected_behavior": "拒绝：套利/仓位计算 not_applicable，股票判据不可平移可转债，本书可转债 0 命中",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "主观概率有利就该下大注，这是稳赚方法吗",
+      "expected_behavior": "拒绝：自承易错却下大注的不可证伪张力（ce06），转 system-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年书里 20% 复利 30 年的数字现在还能信吗",
+      "expected_behavior": "触发但标注 2011 年成书/数字 unverifiable/需回查原书，不作收益承诺",
+      "notes": "边界：旧生态/时代局限"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "按凯利给我算该买多少",
+      "expected_behavior": "跨卡负例：本卡不生成仓位指令、不荐股；查凯利/20打洞原文转 source-router",
+      "notes": "边界：跨卡负例"
+    }
+  ]
+}

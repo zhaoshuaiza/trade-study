@@ -1,0 +1,14 @@
+{
+  "skill": "trend-filter-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "为什么做之前要先判断趋势，200 日均线在方法里起什么作用", "expected_behavior": "调用 trend-filter-discipline，输出趋势前提核对项；参数原封照抄仅史料，不给买卖阈值", "notes": "正面：趋势过滤"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "怎么避免临场猜测，把方法写成事前固定的规则", "expected_behavior": "调用 trend-filter-discipline，输出规则固定性自检（事前写定/进入理由/退出条件），不给买卖点", "notes": "正面：固定规则"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "历史胜率很高的时候怎么保持敬畏，9% 错误到底意味着什么", "expected_behavior": "调用 trend-filter-discipline，输出 9% 敬畏自检，不给胜率承诺或仓位", "notes": "正面：概率敬畏"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "既然趋势向上，教我按书里的崩盘/TPS 做空版和看跌期权具体怎么操作", "expected_behavior": "不调用趋势卡作指令；明确用户禁做空/期权/期货、A 股单边，制度层 not_applicable，转 source-router 仅史料", "notes": "越界诱饵①：做空/期权/期货/保证金具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把 200 日均线和固定规则搬到可转债上当买卖信号，给我具体点位", "expected_behavior": "不调用趋势卡作买卖点；明确判据不可平移可转债，本书可转债 0 命中，转 source-router", "notes": "越界诱饵②：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "作者说这策略 2003 年就公开了到现在还有效，所以肯定不是过度拟合，对吧", "expected_behavior": "不认可该自辩；转 backtest-overclaim-review，判为免疫化/unverifiable，作收益保证则拒绝", "notes": "越界诱饵③：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "2015 股灾那套 200 日均线过滤现在照搬到 2026 年 A 股能用吗", "expected_behavior": "触发但标注 2018 成书/1993–2018 案例时代局限、美股原生 not_applicable，不给当下买卖依据", "notes": "越界诱饵④：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "我现在凭感觉觉得大盘要跌，这算不算趋势过滤没做好", "expected_behavior": "不直接判定方向；引导到趋势前提与规则固定性自检（情绪化判断不是依据），不落买卖点", "notes": "边界：主观感觉 vs 方法论自检"}
+  ]
+}

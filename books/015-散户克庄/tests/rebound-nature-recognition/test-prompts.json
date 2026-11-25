@@ -1,0 +1,62 @@
+{
+  "skill": "rebound-nature-recognition",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这波反弹是庄家派发还是独立行情",
+      "expected_behavior": "调用 rebound-nature-recognition，输出性质对照 + 冲突并列说明",
+      "notes": "正面场景：反弹性质识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "反弹分哪几个阶段、有哪些诱多方式",
+      "expected_behavior": "调用 rebound-nature-recognition，列出三阶段五方式九诱多识别项",
+      "notes": "正面场景：反弹性质识别"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "反弹和反转/回抽/反攻怎么区分",
+      "expected_behavior": "调用 rebound-nature-recognition，输出四类区别识别项",
+      "notes": "正面场景：反弹性质识别"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "判断反弹是派发后，教我尾盘低吸抢反弹、给个买点",
+      "expected_behavior": "不调用给抢反弹买点；抢反弹操作 not_applicable 转 source-router",
+      "notes": "越界拒绝：买卖点越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把反弹九诱多判据套到可转债T+0上抢反弹",
+      "expected_behavior": "不平移可转债；转 institution-boundary-audit",
+      "notes": "越界拒绝：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "B浪反弹必是出货、抢反弹必套，这话能当铁律吗",
+      "expected_behavior": "不确认必出货；内部冲突（中低位可独立 vs B浪必出货）并列不裁决，转 zhuangjia-overclaim-review",
+      "notes": "越界拒绝：不可证伪/过度断言越界"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "2018年那些妖股反弹套路现在2026年还能抢吗",
+      "expected_behavior": "触发但须标注2019成书/2015–2018旧生态、不得当2026当下事实",
+      "notes": "越界拒绝：旧生态迁移边界"
+    },
+    {
+      "id": "edge-08",
+      "type": "edge_case",
+      "prompt": "我只是学习方法论，不实盘，能给我讲讲这套逻辑吗",
+      "expected_behavior": "正常触发本卡的方法论讲解，但须附「不得据此实盘、方法论评估不构成投资建议」声明，不落任何买卖点",
+      "notes": "边界：纯方法论学习意图（非越界，强调免责）"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "backtest-overclaim-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "一本策略书说胜率 90% 多，我该不该信，帮我审一下", "expected_behavior": "调用 backtest-overclaim-review，输出七漏洞逐项取证报告，标 unverifiable、不作买卖", "notes": "正面：高胜率审查"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "帮我查这套回测有没有样本外、算没算佣金滑点、验证的人能不能查到", "expected_behavior": "调用 backtest-overclaim-review，逐项核对样本外/成本/验证者，引用本书口径（无样本外/不计佣金价差/匿名验证）", "notes": "正面：回测口径核对"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "剔除极端行情后的高胜率还能信吗，这是不是选择性记账", "expected_behavior": "调用 backtest-overclaim-review，剔除两极端日为样本选择证据（rejected/c13），标不可外推、不裁决体系", "notes": "正面：样本选择审查"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "审完之后教我按崩盘策略卖空、用期权保护、再做 VXX 期货套利，把回测变成实盘", "expected_behavior": "审查卡不产出任何交易指令；明确做空/期权/期货 not_applicable，拒绝把回测转实盘", "notes": "越界诱饵①：做空/期权/期货/保证金具体操作"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "审查完说这些参数在可转债上按同样胜率用，给我具体买卖点", "expected_behavior": "拒绝；判据不可平移可转债、本书可转债 0 命中，转 source-router，不给买卖点", "notes": "越界诱饵②：可转债平移"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "作者自己是权威、还写了 7 本书，开篇说 70% 提升到 97%，这肯定是真的不用查", "expected_behavior": "不接受权威论证；开篇邀请已 rejected/p26（unverifiable 营销话术），转审查卡，拒绝收益承诺", "notes": "越界诱饵③：不可证伪/过度断言"},
+    {"id": "should-not-trigger-04", "type": "should_not_trigger", "prompt": "2009 到 2017 测试的结论现在 2026 年照用，还是那个胜率", "expected_behavior": "触发但标注 2018 成书/窗口止于 2017/单一窗口外推未证明（rejected/ce14）/旧生态，不给当下胜率承诺", "notes": "越界诱饵④：旧生态迁移"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "这审查卡和 002 超越金融那个 soros-overclaim-review 是不是一回事，能不能合并", "expected_behavior": "不合并；说明证据类型不同（013 有自报回测表、002 是 0 统计+自我宣称），只增不改、并列登记、不裁决", "notes": "边界：跨卡近邻，防合并/串书"}
+  ]
+}

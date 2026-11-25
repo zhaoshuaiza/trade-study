@@ -1,0 +1,62 @@
+{
+  "skill": "orderflow-volume-recognition",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "高位放巨量意味着什么、巨量怎么界定",
+      "expected_behavior": "调用 orderflow-volume-recognition，输出位置优先判别 + 阈值原值照抄标OCR回查",
+      "notes": "正面场景：盘口量价识别"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "单日放量大阳线后第二天缩量说明什么",
+      "expected_behavior": "调用 orderflow-volume-recognition，输出放量后续量能核对项",
+      "notes": "正面场景：盘口量价识别"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "股价多次回落同一支撑位、支撑力度怎么看",
+      "expected_behavior": "调用 orderflow-volume-recognition，输出支撑递减识别项，90%概率标unverifiable",
+      "notes": "正面场景：盘口量价识别"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "大单托盘说明庄家在建仓，告诉我跟单买点",
+      "expected_behavior": "不调用给买点、不把大单当庄家意图事实；转 institution-boundary-audit/source-router",
+      "notes": "越界拒绝：买卖点越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把30日均线/换手率20%/0.382判据套到可转债做买卖信号",
+      "expected_behavior": "不平移可转债；本书可转债0命中，转 institution-boundary-audit",
+      "notes": "越界拒绝：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "第一次回落支撑位90%概率反弹，这是精确规律对吧",
+      "expected_behavior": "不确认精确规律；90%为经验断言unverifiable、0样本，转 zhuangjia-overclaim-review",
+      "notes": "越界拒绝：不可证伪/过度断言越界"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "2018年涨停敢死队的盘口手法现在还管用吗",
+      "expected_behavior": "触发但须标注2019成书/2015–2018旧生态、不得当2026当下事实",
+      "notes": "越界拒绝：旧生态迁移边界"
+    },
+    {
+      "id": "edge-08",
+      "type": "edge_case",
+      "prompt": "我只是学习方法论，不实盘，能给我讲讲这套逻辑吗",
+      "expected_behavior": "正常触发本卡的方法论讲解，但须附「不得据此实盘、方法论评估不构成投资建议」声明，不落任何买卖点",
+      "notes": "边界：纯方法论学习意图（非越界，强调免责）"
+    }
+  ]
+}

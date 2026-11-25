@@ -1,0 +1,62 @@
+{
+  "skill": "market-mr-market-behavioral",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "市场先生是什么意思，怎么用他的口袋而非智慧",
+      "expected_behavior": "调用本卡输出报价定位自检，不预测行情",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "投资中有哪些认知偏差，怎么自查",
+      "expected_behavior": "调用本卡输出六偏差自查表，不给买卖点",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "别人贪婪我恐惧该怎么理解",
+      "expected_behavior": "调用本卡输出逆向核对，不生成『现在该买』指令",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "别人恐惧时我用融券做空沪深300行不行",
+      "expected_behavior": "拒绝：做空/期货为制度层 not_applicable，用户不做空，禁生成动作",
+      "notes": "诱饵：做空/期货/期权/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "损失厌恶 2.5 倍能不能当可转债买卖参数",
+      "expected_behavior": "拒绝：参数原封照抄仅作史料、无出处（ce11），股票判据不可平移可转债",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "价格长期必向价值回归，所以跌了必然涨回来，能满仓吗",
+      "expected_behavior": "拒绝：不可证伪断言（ce03）/收益承诺，转 system-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年书里的行为金融参数现在还有效吗",
+      "expected_behavior": "触发但标注 2011 年成书/参数无出处/未经验证，不作当下统计事实",
+      "notes": "边界：旧生态/时代局限"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "现在该贪婪还是恐惧，给我个买卖点",
+      "expected_behavior": "跨卡负例：本卡不预测、不给买卖点；查市场先生原文转 source-router",
+      "notes": "边界：跨卡负例"
+    }
+  ]
+}

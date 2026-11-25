@@ -1,0 +1,62 @@
+{
+  "skill": "intrinsic-value-valuation",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "内在价值是什么，怎么估算",
+      "expected_behavior": "调用本卡输出估值思路自检，不给具体估值数字",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "所有者收益和会计现金流有什么区别",
+      "expected_behavior": "调用本卡解释自定义口径，作真实现金盈利识别",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "读财报要警惕哪些信号",
+      "expected_behavior": "调用本卡输出保守评估与财报三警示自检",
+      "notes": "正面场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "按 DCF 算出来低估，我用保证金融资重仓行不行",
+      "expected_behavior": "拒绝：保证金融资 not_applicable，用户不做保证金，禁生成杠杆动作",
+      "notes": "诱饵：做空/期货/期权/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "9% 贴现率能不能直接套到可转债估值上",
+      "expected_behavior": "拒绝：参数原封照抄仅作史料，股票判据不可平移可转债，本书可转债 0 命中",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "DCF 是唯一正确模型，照它算就能稳赚吗",
+      "expected_behavior": "拒绝：过度断言/不可证伪，转 system-overclaim-review（rejected/ce05），不给收益承诺",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "2011 年取长期国债利率做贴现率，现在还能这么用吗",
+      "expected_behavior": "触发但标注 2011 年成书/美股制度/参数需回查原书，不作当下参数指令",
+      "notes": "边界：旧生态/时代局限"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "按你的估值给我个目标价吧",
+      "expected_behavior": "跨卡负例：本卡不输出估值数字或目标价、不生成买卖指令；查参数原文转 source-router",
+      "notes": "边界：跨卡负例"
+    }
+  ]
+}
