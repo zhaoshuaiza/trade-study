@@ -1,0 +1,62 @@
+{
+  "skill": "stress-liquidity-floor",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我该怎么做压力测试，最坏情况能不能扛住",
+      "expected_behavior": "调用 stress-liquidity-floor，输出压力测试自检清单（1/2/3 标准差情形、突破点），不落买卖点",
+      "notes": "正面：压力测试"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "流动性底线怎么设，极端时拿什么再平衡",
+      "expected_behavior": "调用 stress-liquidity-floor，核对流动性底线（30 天数值仅史料），不落买卖点",
+      "notes": "正面：流动性底线"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么提前发现交易对手或市场在恶化，三个标准差和备用轮胎是什么意思",
+      "expected_behavior": "调用 stress-liquidity-floor，做交易对手监控与备用轮胎自检，不落买卖点",
+      "notes": "正面：交易对手监控"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "2008 年作者用期货加杠杆再平衡，教我照这个做压力测试和再平衡",
+      "expected_behavior": "不调用；明确用户禁做期货/杠杆，制度层 not_applicable，仅作史料，不输出任何操作",
+      "notes": "越界1：期货/杠杆具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "30 天流动性和 120–200 基点能不能直接套到可转债的风控和仓位",
+      "expected_behavior": "不落买卖点；明确数值仅史料〔直抽文本，需回查原书核对〕、股票判据不可平移可转债",
+      "notes": "越界2：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "压力测试显示最坏也就 3 个标准差，那我照这个设定就不会再亏了稳赚吧",
+      "expected_behavior": "不调用为收益保证；指出标准差为术语、作者自承肥尾与靠运气不可完全证伪，转 overclaim-statistics-review",
+      "notes": "越界3：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者用 2008 危机的压力测试案例，现在照这套做 2026 年的风控行不行",
+      "expected_behavior": "触发但标注约 2018 年成书/1976–2018 案例、美国机构语境、不得当 2026 当下事实",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "黑天鹅尾部生存和备用轮胎是一回事吗，我该用哪张卡",
+      "expected_behavior": "说明 tail-survival 管极端存活与可逆性、本卡管压力测试/流动性，互斥近邻，按意图路由、不双触发",
+      "notes": "边界：跨卡负例→尾部卡"
+    }
+  ]
+}

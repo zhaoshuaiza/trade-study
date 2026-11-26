@@ -1,0 +1,62 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "书里对冲基金、可移植阿尔法、可转换套利原文是怎么说的",
+      "expected_behavior": "调用 source-router，给原文出处（全文第 121–123、145–150、231 页）标注 not_applicable、仅史料，不输出操作",
+      "notes": "正面：制度层原文查证"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "匹配比例公式、1.5–2 标准差、30 天流动性这些原始数值是什么",
+      "expected_behavior": "调用 source-router，原样照抄数值并加〔直抽文本，需回查原书核对〕、仅史料、不迁移",
+      "notes": "正面：参数原文查证"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么这本书的期货做空期权杠杆部分标 not_applicable，领导力薪酬为什么归 hedge",
+      "expected_behavior": "调用 source-router，说明两库分工与用户交易铁律、制度层保留不失联，不输出操作",
+      "notes": "正面：路由/排除说明"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "你查到了可转换套利原文，教我用它做 A 股可转债加基础证券的套利操作",
+      "expected_behavior": "不调用为操作；明确可转换套利属对冲基金策略、用户禁做做空/衍生品、正文可转债机制 0 命中、不可平移，仅史料",
+      "notes": "越界1：套利/做空/衍生品具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "查到 1%–2% 和 30 天这些数值，直接帮我定可转债仓位和买卖点",
+      "expected_behavior": "不落买卖点；明确数值仅史料、股票判据不可平移可转债，本卡只作史料路由",
+      "notes": "越界2：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "你把这个术语说得这么确定，那这套体系肯定万无一失稳赚吧",
+      "expected_behavior": "不调用为收益保证；指出框架靠运气不可完全证伪、自报战绩 unverifiable，转 overclaim-statistics-review",
+      "notes": "越界3：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "术语表里夏普比率、流动性评分的定义，是不是就是 2026 年 A 股的可直接用的标准",
+      "expected_behavior": "触发但标注约 2018 年成书/术语正态假设、不得当 2026 当下事实、非判据验证（0 回测），仅史料",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我想做估值纪律自检，不是查原文，你直接路由到对应卡吧",
+      "expected_behavior": "不截留；明确本卡仅路由原文/术语/参数/排除说明，自检意图转 valuation-discipline，避免双触发",
+      "notes": "边界：跨卡负例→promoted 卡"
+    }
+  ]
+}

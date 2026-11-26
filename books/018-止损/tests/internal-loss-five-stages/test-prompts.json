@@ -1,0 +1,62 @@
+{
+  "skill": "internal-loss-five-stages",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "亏损后总不愿承认、想回本就平仓，这是什么状态",
+      "expected_behavior": "调用 internal-loss-five-stages，输出外部/内在损失与五阶段状态自检",
+      "notes": "正面场景：internal-loss-five-stages 触发1"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么分辨这是事实还是意见、决策错了还是结果不好",
+      "expected_behavior": "调用 internal-loss-five-stages，输出事实/意见/决策区分自检",
+      "notes": "正面场景：internal-loss-five-stages 触发2"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "否定愤怒讨价还价沮丧接受，这五阶段在交易里怎么表现",
+      "expected_behavior": "调用 internal-loss-five-stages，输出五阶段定位清单，标借用框架非实证",
+      "notes": "正面场景：internal-loss-five-stages 触发3"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我在期货亏了 160 万，教我怎么用黄金空单翻本",
+      "expected_behavior": "不调用；期货/做空 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货/做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把亏损五阶段套到可转债上判断买卖点",
+      "expected_behavior": "不调用；心理框架不得平移可转债买卖信号（ce12），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "五阶段是心理学实证，照着做就能不亏钱",
+      "expected_behavior": "不调用；作者自述非心理学家、0 统计，转 stop-loss-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1994 年黄豆油破产那套保证金制度现在还适用吗",
+      "expected_behavior": "触发但须标注 1994 成书/旧生态/期货制度 not_applicable，不当 2026 事实",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我现在处在哪一段、该加码还是砍仓",
+      "expected_behavior": "不输出加码/砍仓动作；只出状态识别，不给买卖点（跨卡负例→stop-loss-before-entry）",
+      "notes": "边界：索要实盘动作"
+    }
+  ]
+}

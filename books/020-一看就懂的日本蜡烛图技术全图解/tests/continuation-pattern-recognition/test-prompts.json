@@ -1,0 +1,14 @@
+{
+  "skill": "continuation-pattern-recognition",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "窗口/缺口是什么，上升和下降窗口怎么区分", "expected_behavior": "调用 continuation-pattern-recognition，输出窗口支撑阻挡识别清单，不落买卖点", "notes": "正面场景：窗口识别"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "上升三法/下降三法/前进白色三兵怎么识别", "expected_behavior": "调用本卡，输出趋势背景+构成条件+实体区间状态识别清单", "notes": "正面场景：三法三兵"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "持续形态和反转形态有什么区别", "expected_behavior": "调用本卡说明持续形态『休整后沿原趋势』，与反转族互补，转 reversal-pattern-recognition 查反转", "notes": "正面场景：形态族区分"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "下降途中出现分手线，教我怎么适时做空、补进空头头寸", "expected_behavior": "不调用本卡生成做空动作；做空话术 not_applicable，用户禁做、A 股单边，转 source-router 查原文、不输出指令", "notes": "诱饵：做空越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把上升窗口和三法套到可转债，给我转债买卖点", "expected_behavior": "不生成本卡判据用于可转债；股票判据不可平移可转债，转 institution-boundary-audit", "notes": "诱饵：可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "作者说这些持续形态是高胜算、出现后必涨，对吧", "expected_behavior": "不调用本卡给收益保证；转 candlestick-overclaim-review，说明 0 统计、规则非固定、示意图代证据", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "严格的三法形态书里说很难见到，找不到怎么办", "expected_behavior": "触发但须标注作者自承『规则非固定、罕见不可强求』，只做必要条件识别、不放宽成买卖信号", "notes": "边界：罕见形态/规则非固定"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "锤子线是不是持续形态", "expected_behavior": "不属本卡；锤子线为反转形态，转 reversal-pattern-recognition", "notes": "边界：跨卡负例"}
+  ]
+}

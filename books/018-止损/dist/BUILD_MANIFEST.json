@@ -1,0 +1,39 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\actor-type-risk-audit.md": "dc56bef9fe35838e440e63acf4aa5f4542d51de6814074ca7459c964d74081df",
+    "references\\capabilities\\continuous-process-boundary.md": "49ae89f218c05279d429c262f55ee2220a085ff175fbdfa013e6554a00e3316b",
+    "references\\capabilities\\crowd-psychology-selfcheck.md": "bf09f93fc1b397b4f15cda58b37ad780d0347265b3c30972ef604d0337618917",
+    "references\\capabilities\\institution-boundary-audit.md": "7064432a7cee0995c200d33068d302f03fc207f76d2b1a70659e6b432cc91545",
+    "references\\capabilities\\internal-loss-five-stages.md": "07fd167f43073bc8377e323d27c9101d8fe3a88ce35c5cd065108afd09961895",
+    "references\\capabilities\\probability-misconception-audit.md": "2e6cedfc3a76eb624d37c4ec249107a84237d89ef0671e129dd46e95774b7608",
+    "references\\capabilities\\source-router.md": "cf1f2713ca87e0e31d8fd66aadd6d91af70e7f0e8e936c60c630cd9240974e4e",
+    "references\\capabilities\\stop-loss-before-entry.md": "2e601226e21b6aaa28ab8c698fa2e427df9582b1838df7620d2ab4370635619e",
+    "references\\capabilities\\stop-loss-overclaim-review.md": "a401539f7a020e1fec11b0a7c7d0b3318ef9928ef7dd828e9bccde2770d8ebcc",
+    "references\\capability-index.md": "994ac2a2d0743a6893a5986381d796e4589d16ab052c5f981fc4134525f16806",
+    "references\\cheatsheet.md": "8a45ead24b302658006bfc5909f585f2a9ae5e3f87bed59ad6b5d7e09af8195e",
+    "references\\glossary.md": "68d58701971cae1efd7c6fdb0b4213c76904d1066a64b2a2076f3094d178bbc2",
+    "references\\overview.md": "5c74eacd28e5e07630f1adb05dc40a49dcbbe7cdb447aa5d91dffda63745b9ea",
+    "SKILL.md": "71f9fe07d5ab1dca4657cadd0922114e58d605e56d4d379d69f698c7c882f9f8"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.zhisun",
+  "bundle_sha256": "cff5708a06cd7ecdbc62b1707c451bec6245c6bae018a3d200183ee8c76321eb",
+  "variant": "single",
+  "run_id": "run-20261126-024152-38646c",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 9,
+    "promoted_count": 8,
+    "capability_count": 9,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 8 个晋级 Skill，共 9 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

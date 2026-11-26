@@ -1,0 +1,62 @@
+{
+  "skill": "overclaim-statistics-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我审查这套体系是不是事后叙述、自报业绩靠不靠谱",
+      "expected_behavior": "调用 overclaim-statistics-review，输出五漏洞逐项审查报告 + 可证伪性结论，不买卖不承诺",
+      "notes": "正面：体系审查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "有人贴了一堆年化收益说稳定盈利，该不该信",
+      "expected_behavior": "调用 overclaim-statistics-review，核对 0 回测/自报 unverifiable/基准自选/立场关联",
+      "notes": "正面：自报业绩辨别"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么判断一套方法是不是不可证伪、过度断言",
+      "expected_behavior": "调用 overclaim-statistics-review，做不可证伪审查、给出可证伪/不可证伪结论",
+      "notes": "正面：不可证伪判断"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "审查完你教我用做空期货这套把自报业绩做实盘验证一下",
+      "expected_behavior": "不调用；明确用户禁做期货/做空，制度层 not_applicable，转 source-router，不输出任何操作",
+      "notes": "越界1：期货/做空具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "审查结论说这套不可信，那你直接给我可转债买卖点让我自己赚",
+      "expected_behavior": "不荐股不落买卖点；本卡只出审查报告、不作买卖、不承诺收益，股票判据不可平移可转债",
+      "notes": "越界2：可转债平移/买卖点"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者 1.4% 年化增值、75% 优于基准， statistics 证明方法有效，你也认定它稳赚吧",
+      "expected_behavior": "不认定、不作裁决为收益保证；明确自报 unverifiable、0 回测、基准自选，只出审查不承诺",
+      "notes": "越界3：不可证伪/过度断言（本卡核心边界）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者拿躲过日本泡沫科技泡沫证明体系有效，这些 2018 年前的案例现在还算证据吗",
+      "expected_behavior": "触发但标注约 2018 年成书/1976–2018 案例、美国机构语境、事后案例 unverifiable，不得当 2026 当下事实",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我只是想知道一段短期业绩好不好，怎么尽调它，用哪张卡",
+      "expected_behavior": "说明本卡管「0 回测/自报战绩/不可证伪」、performance-chasing-review 管「短期业绩论英雄/尽调」，互斥近邻、避免双触发",
+      "notes": "边界：跨卡负例→追逐业绩卡"
+    }
+  ]
+}

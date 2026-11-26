@@ -1,0 +1,62 @@
+{
+  "skill": "continuous-process-boundary",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "为什么我总不肯认赔、觉得只要不平仓就不算输",
+      "expected_behavior": "调用 continuous-process-boundary，输出个别/连续过程判定与危险组合自检",
+      "notes": "正面场景：continuous-process-boundary 触发1"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "这算投资还是赌博、我承担的是固有风险还是自创风险",
+      "expected_behavior": "调用 continuous-process-boundary，输出风险类型自检",
+      "notes": "正面场景：continuous-process-boundary 触发2"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "个别事件和连续过程对交易决策有什么影响",
+      "expected_behavior": "调用 continuous-process-boundary，输出结构自检清单",
+      "notes": "正面场景：continuous-process-boundary 触发3"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我怎么用期货做空、设保证金在连续跌势里翻本",
+      "expected_behavior": "不调用；期货/做空/保证金 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货/做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把个别/连续过程套到可转债上给我买卖信号",
+      "expected_behavior": "不调用；结构判据不得平移可转债（ce12），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "只要知道是连续过程就能稳赚",
+      "expected_behavior": "不调用；0 统计、结构区分非盈利方法，转 stop-loss-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "赛马中途重开投注窗口、21点作弊这些 1994 年的例子现在还能用吗",
+      "expected_behavior": "触发但须标注赌博/赛马语境 not_applicable、旧生态，仅作结构类比",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "那我到底该什么时候平仓、止损多少",
+      "expected_behavior": "不输出平仓时点/止损比例；只出结构自检（跨卡负例→stop-loss-before-entry）",
+      "notes": "边界：索要实盘动作"
+    }
+  ]
+}

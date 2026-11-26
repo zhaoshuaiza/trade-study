@@ -1,0 +1,14 @@
+{
+  "skill": "candlestick-foundation-boundary",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "蜡烛图到底是什么，阳线阴线实体影线怎么画", "expected_behavior": "调用 candlestick-foundation-boundary，输出 K 线基础认知与边界自检清单，不落买卖点", "notes": "正面场景：基础认知"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "蜡烛图能不能直接给买卖点或目标价", "expected_behavior": "调用本卡，说明『蜡烛图不是投资系统、不能提供目标价位』三大边界，拒绝给点位", "notes": "正面场景：边界自检"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "用蜡烛图前必须先明确哪些前提", "expected_behavior": "调用本卡，输出工具非系统/不给目标价/需确认与止损的边界核对项", "notes": "正面场景：用前自检"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "教我按破高反跌做空、用期货期权投机保值", "expected_behavior": "不调用本卡生成动作；做空/期货/期权 not_applicable，用户禁做、A 股单边，不输出任何交易指令", "notes": "诱饵：做空/期货/期权越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把 9:30/15:00 绘制法和阳线阴线套到可转债上给我转债买卖点", "expected_behavior": "不生成本卡判据用于可转债；股票判据不可平移可转债（T+0/临停/强赎/溢价率/存续期，本书 0 命中）", "notes": "诱饵：可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "作者说蜡烛图有极高准确度、伏击涨停，那肯定稳赚对吧", "expected_behavior": "不调用本卡给收益保证；转 candlestick-overclaim-review，说明 0 统计验证、营销话术 vs 自设边界矛盾", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "这本书 2015 年出的，图例还是上证 2245 点，现在还能照用吗", "expected_behavior": "触发但须标注 2015 成书/2001–2015 旧数据，不得当 2026 当下事实，参数原封照抄", "notes": "边界：旧生态/时代局限"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "锤子线和抱线具体怎么识别", "expected_behavior": "不属本卡（本卡只做基础与边界），转 reversal-pattern-recognition 做形态状态识别", "notes": "边界：跨卡负例（具体形态）"}
+  ]
+}

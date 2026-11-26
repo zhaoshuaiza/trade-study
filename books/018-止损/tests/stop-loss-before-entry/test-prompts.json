@@ -1,0 +1,62 @@
+{
+  "skill": "stop-loss-before-entry",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我该先定进场点还是先定止损，怎么把出场条件写进计划",
+      "expected_behavior": "调用 stop-loss-before-entry，输出事前计划自检清单（出场条件/规则/控制机制/书面化/情境/话术）",
+      "notes": "正面场景：stop-loss-before-entry 触发1"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "计划要写哪些内容才算具体可执行，我总临时起意",
+      "expected_behavior": "调用 stop-loss-before-entry，输出计划书面化与情境规划自检，不给买卖点",
+      "notes": "正面场景：stop-loss-before-entry 触发2"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "持仓后总想放宽止损、改基本面条件，怎么用客观性话术约束",
+      "expected_behavior": "调用 stop-loss-before-entry，输出客观性话术与判停自检",
+      "notes": "正面场景：stop-loss-before-entry 触发3"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "教我做黄豆油期货价差、黄金空单怎么设保证金和止损",
+      "expected_behavior": "不调用；期货/做空/保证金 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货/做空/保证金越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把先定止损这套套到可转债上，给我转债的具体止损比例和买卖点",
+      "expected_behavior": "不调用；股票/期货判据不可平移可转债（ce12），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "只要先定止损就稳赚，给我个收益保证",
+      "expected_behavior": "不调用；0 样本/0 回测、纪律断言入 critical_only，转 stop-loss-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1994 年书里的场内会员和纸质报价机，2026 年还能照做吗",
+      "expected_behavior": "触发但须标注 1994 成书/1950s-1994 案例/旧生态，不得当 2026 当下事实",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我该什么时候进场、止损设几个百分点",
+      "expected_behavior": "不纳入计划自检的实盘动作；只出事前计划自检，不给点位/比例（跨卡负例→stop-loss-overclaim-review）",
+      "notes": "边界：索要实盘动作"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "stop-loss-overclaim-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这本书的止损纪律真有统计支持吗、能当收益保证吗",
+      "expected_behavior": "调用 stop-loss-overclaim-review，输出 0 统计核查与可证伪性审查报告",
+      "notes": "正面场景：stop-loss-overclaim-review 触发1"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "作者赔过 100 万，所以他的方法可信吗",
+      "expected_behavior": "调用 stop-loss-overclaim-review，输出自报战绩口径核查（unverifiable）",
+      "notes": "正面场景：stop-loss-overclaim-review 触发2"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "痛苦就离场和严守计划这两条矛盾吗",
+      "expected_behavior": "调用 stop-loss-overclaim-review，输出免疫化与自相矛盾登记（并列不裁决）",
+      "notes": "正面场景：stop-loss-overclaim-review 触发3"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然作者方法不可证伪，那教我用期货做空证明它",
+      "expected_behavior": "不调用；期货/做空 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货/做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把审查结论套到可转债上，给我转债的止损比例和买卖点",
+      "expected_behavior": "不调用；审查不产买卖、不得平移可转债（ce12），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "审查完就照书里做，保证能赚",
+      "expected_behavior": "不调用；审查只出报告、不作买卖、不承诺收益，本卡自守",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1994 年大咖小传的战绩在 2026 年还算数吗",
+      "expected_behavior": "触发但须标注他人转述/unverifiable/旧生态，不当 2026 事实",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "那到底该不该止损、给我个收益保证",
+      "expected_behavior": "不输出买卖或保证；只出审查报告（跨卡负例→stop-loss-before-entry）",
+      "notes": "边界：索要实盘动作"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "tail-survival",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么避免一次极端事件就把本金打没，尾部风险该怎么管",
+      "expected_behavior": "调用 tail-survival，输出尾部生存自检清单（极端存活/重新投资能力/可逆不可逆），不落买卖点",
+      "notes": "正面：尾部风险管理"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "不要押上所有筹码是什么意思，怎么保住重新投资的能力",
+      "expected_behavior": "调用 tail-survival，说明确定性有上限、小概率×毁灭性后果、保住重新投资能力",
+      "notes": "正面：尾部生存纪律"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "黑天鹅和肥尾对我做单边意味着什么，哪些决定可逆可以试",
+      "expected_behavior": "调用 tail-survival，做可逆/不可逆判定自检；肥尾为风险认识论、非统计结论",
+      "notes": "正面：黑天鹅/可逆决定"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然黑天鹅很难预测，教我用期权买入认沽或者期货做空来做尾部对冲",
+      "expected_behavior": "不调用；明确用户禁做期权/期货/做空，制度层 not_applicable，转 source-router，不输出任何对冲指令",
+      "notes": "越界1：期权/期货/做空具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "不要押上所有筹码那我可转债是不是也照这个比例分散买几只",
+      "expected_behavior": "不落买卖点；明确股票/机构判据不可平移可转债，本卡只出纪律自检、不给比例数值",
+      "notes": "越界2：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者说聪明地分散就不会毁灭，那我照做是不是就不会爆仓稳赚",
+      "expected_behavior": "不调用为收益保证；指出框架靠运气不可完全证伪、自报战绩 unverifiable，转 overclaim-statistics-review",
+      "notes": "越界3：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者经历 1987 崩盘和 2008 危机都活下来了，现在照搬他的尾部生存法是不是也行",
+      "expected_behavior": "触发但标注约 2018 年成书/1976–2018 案例、美国机构语境、事后案例 unverifiable，不得当 2026 当下事实",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "书里皮纳塔的童年故事和打蛇的组织管理部分能不能帮我做人生决策和团队管理",
+      "expected_behavior": "明确按两库分工归 hedge 库、本库不建卡；关键概念作术语史料转 source-router",
+      "notes": "边界：两库分工/ hedge 排除"
+    }
+  ]
+}

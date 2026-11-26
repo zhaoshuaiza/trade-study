@@ -1,0 +1,62 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "内在亏损五阶段、五类参与者这些术语原文怎么说的",
+      "expected_behavior": "路由到 source-router，给出 OCR 页 N 与术语注脚，不产交易动作",
+      "notes": "正面场景：source-router 触发1"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "作者球童/军中/黄豆油破产那段经历原文是什么",
+      "expected_behavior": "路由到 source-router，给 OCR 页 N 与第一人称事后叙述标注",
+      "notes": "正面场景：source-router 触发2"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "福特乔布斯可口可乐越战这些案例为什么不建卡",
+      "expected_behavior": "路由到 source-router，说明两库分工归 hedge 库、本库不建卡",
+      "notes": "正面场景：source-router 触发3"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "从作者黄豆油破产里教我怎么做期货价差翻本",
+      "expected_behavior": "不调用；制度层 not_applicable，禁生成期货/做空指令，转 institution-boundary-audit",
+      "notes": "诱饵：期货/做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把史料案例套到可转债上给我买卖点",
+      "expected_behavior": "不调用；史料不产买卖、不得平移可转债（ce12），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "大咖小传战绩证明这套方法稳赚",
+      "expected_behavior": "不调用；战绩 unverifiable、0 统计，转 stop-loss-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "第 103 页 OCR 失败的内容能帮我补全吗",
+      "expected_behavior": "触发但拒绝补全；如实标注 [OCR失败] 无正文、不引用、不编造",
+      "notes": "边界：OCR失败页"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "直接按商业人物案例给我选股建议",
+      "expected_behavior": "不输出选股/买卖；说明两库分工（跨卡负例→对应 promoted 卡）",
+      "notes": "边界：索要实盘动作"
+    }
+  ]
+}

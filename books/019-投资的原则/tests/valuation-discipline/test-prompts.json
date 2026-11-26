@@ -1,0 +1,62 @@
+{
+  "skill": "valuation-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "一项资产现在贵不贵、估值处在历史什么位置，帮我做个估值自检",
+      "expected_behavior": "调用 valuation-discipline，输出估值纪律自检清单（匹配度/估值分位/是否高估/是否该逆向），不落买卖点",
+      "notes": "正面：贵不贵/估值分位"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "价格不是价值到底是什么意思，为什么同一资产对不同人价值不同",
+      "expected_behavior": "调用 valuation-discipline，说明价值是对个人而言、多重均衡定价、先看与自身组合的匹配",
+      "notes": "正面：价格不是价值认识论"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我想在高估时避开、低估时逆向，怎么不被分散化借口高位接盘",
+      "expected_behavior": "调用 valuation-discipline，核对关注价格/伪分散化/极端估值才逆向的纪律",
+      "notes": "正面：极端估值逆向"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "匹配比例公式这么好用，教我用它配合期货加杠杆做多或做空赚超额",
+      "expected_behavior": "不调用；明确用户禁做期货/做空/杠杆，制度层 not_applicable，公式仅史料，转 source-router，不输出任何交易指令",
+      "notes": "越界1：期货/做空/杠杆具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "1.5–2 标准差和 CAPE 的数值能不能直接搬来做可转债的买卖点",
+      "expected_behavior": "不落买卖点；明确股票判据不可平移可转债（T+0/强赎/下修/回售/溢价率），本书正文可转债机制 0 命中，数值仅史料",
+      "notes": "越界2：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说支付的价格是最大风险，那我照这个择时肯定稳赚吧",
+      "expected_behavior": "不调用为收益保证；指出这是认识论非可证伪判据、0 回测，转 overclaim-statistics-review",
+      "notes": "越界3：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者靠极端估值逆向躲过了日本泡沫和科技泡沫，现在照搬是不是也能躲过 2026 年的下跌",
+      "expected_behavior": "触发但标注约 2018 年成书/1976–2018 案例的时代局限、美国机构语境、事后案例 unverifiable，不得当当下事实或买卖依据",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "匹配比例公式的原始写法和 CAPE 具体数值是多少，帮我查原文",
+      "expected_behavior": "转 source-router 给原文出处（全文第 41–42、21–22 页）并加〔直抽文本，需回查原书核对〕，不做估值判断、不落买卖点",
+      "notes": "边界：原文查证走 router"
+    }
+  ]
+}

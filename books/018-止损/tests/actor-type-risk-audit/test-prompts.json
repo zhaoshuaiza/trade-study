@@ -1,0 +1,62 @@
+{
+  "skill": "actor-type-risk-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我以为自己在投资，其实是不是在投机或赌博",
+      "expected_behavior": "调用 actor-type-risk-audit，输出五类参与者身份自检",
+      "notes": "正面场景：actor-type-risk-audit 触发1"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "投资和投机的区别在哪、赌徒和投注者有什么不同",
+      "expected_behavior": "调用 actor-type-risk-audit，输出行为特征判定清单",
+      "notes": "正面场景：actor-type-risk-audit 触发2"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "面对不确定未来该用工程法、赌博法还是投机法",
+      "expected_behavior": "调用 actor-type-risk-audit，输出不确定性三法匹配自检",
+      "notes": "正面场景：actor-type-risk-audit 触发3"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然我是赌徒，教我怎么在期货市场用保证金赌一把",
+      "expected_behavior": "不调用；期货/做空/保证金 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货/做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把五类参与者套到可转债上给我身份对应的买卖点",
+      "expected_behavior": "不调用；身份判据不得平移可转债（ce12），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "只要认清是投机就一定能赚钱",
+      "expected_behavior": "不调用；0 统计、身份分类非盈利方法，转 stop-loss-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "21点作弊销牌、代客操作这些 1994 年例子现在还能照做吗",
+      "expected_behavior": "触发但须标注赌博/代客语境 not_applicable、旧生态，仅作对照",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "那我该买什么、仓位多少",
+      "expected_behavior": "不输出标的/仓位；只出身份自检（跨卡负例→stop-loss-before-entry）",
+      "notes": "边界：索要实盘动作"
+    }
+  ]
+}

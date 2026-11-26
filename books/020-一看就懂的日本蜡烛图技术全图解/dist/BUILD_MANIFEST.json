@@ -1,0 +1,39 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\candlestick-foundation-boundary.md": "47af592c149516dc79b811d39414a6a7727b719780ad910d66d8cd5c0ff797c4",
+    "references\\capabilities\\candlestick-overclaim-review.md": "b70b7e46a6ece7c0b7999127bf12053bc83642dab0ce4c1abe33a34ef19d0640",
+    "references\\capabilities\\confirmation-riskreward-discipline.md": "2f6763b951981f344c6ec4c652c058eecc73e7b38fb4221932da86e3b28c6ef3",
+    "references\\capabilities\\continuation-pattern-recognition.md": "487ebec6e5eee1251b3625a6e8b9cd6c332d5ed8fb197ebab663c2eb76cf2227",
+    "references\\capabilities\\doji-recognition.md": "a96ff1249b2c3ae72a796ee8a290fbb4e6db29c8a700a8b02055a341aef3df46",
+    "references\\capabilities\\institution-boundary-audit.md": "63ed88e5638fde9e78a15cd116db8af75cb3c2db2d65f06aca756b710613abb9",
+    "references\\capabilities\\integration-framework.md": "87751a382ff1ceab7866e968999445c2c8845dd0c9605ad06f9bdf9d3f90e468",
+    "references\\capabilities\\reversal-pattern-recognition.md": "9ad18d7eb203e24d410adec4e2cb079a12ed9839fed20f3b3736cf1bab15f458",
+    "references\\capabilities\\source-router.md": "aaca3a7981a20e13b68b1f5d506fc0d54ceb181e213bb73d28c9fcb13f3f7ade",
+    "references\\capability-index.md": "2642fe3949e0b79c7850b51cac7876fae663d920193ee55422dfad0de44f9ba5",
+    "references\\cheatsheet.md": "40587f0d500449144ba58ebee024c7d8b7bf0bee371509a1afd901336d12c6fd",
+    "references\\glossary.md": "3a6e9927535e61e8ac8952b1953b3ae3623459753b2f320bfabf6322d113eab7",
+    "references\\overview.md": "f316d2b7002a420a9dc77953efcb05e5c5a8d922c5ecf29b355d62ed8684ea57",
+    "SKILL.md": "e445a2e7459634fa5b6833a00064c61376fa01196a22ecb7c3673dfb9c981bf3"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.020-ribenlazhutu",
+  "bundle_sha256": "70c5edf6742f473fdb73b69266f48c7fb3f3b3aaa3d9d8cc5ff73c0fd68dbae4",
+  "variant": "single",
+  "run_id": "run-20261126-024054-38e0cc",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 9,
+    "promoted_count": 8,
+    "capability_count": 9,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 8 个晋级 Skill，共 9 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}

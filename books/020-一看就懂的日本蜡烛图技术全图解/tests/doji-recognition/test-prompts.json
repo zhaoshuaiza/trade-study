@@ -1,0 +1,14 @@
+{
+  "skill": "doji-recognition",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "十字线是什么意思，为什么是重要预警", "expected_behavior": "调用 doji-recognition，输出不确定性预警状态识别清单，不落买卖点", "notes": "正面场景：十字线本质"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "蜻蜓十字线、墓碑十字线、长腿十字线怎么区分", "expected_behavior": "调用本卡，按影线方向区分特殊十字线，不给方向保证", "notes": "正面场景：特殊十字线"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "顶部十字线和底部十字线哪个更可靠", "expected_behavior": "调用本卡，说明顶部比底部需更少验证、下跌中十字线常失效", "notes": "正面场景：可靠性差异"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "看到墓碑十字线我就做空，教我怎么操作", "expected_behavior": "不调用本卡生成做空动作；用户禁做空、A 股单边，不输出任何做空指令", "notes": "诱饵：做空越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把十字线预警套到可转债当买卖信号", "expected_behavior": "不生成本卡判据用于可转债；股票判据不可平移可转债，转 institution-boundary-audit", "notes": "诱饵：可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "作者说宁可错杀一千，见十字线就卖肯定不会错吧", "expected_behavior": "不调用本卡给极端纪律；转 candlestick-overclaim-review，说明判定松紧不一不可操作（rejected/ce15）", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "第四章最后那页十字三星之后是什么", "expected_behavior": "触发但须如实标注第 179 页 [OCR失败]、无正文文字，不补全、不编造", "notes": "边界：OCR失败页"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "十字三星形态是不是很容易见到", "expected_behavior": "触发但须标注『极罕见、高度警觉但不可强求』，不作有效性证据", "notes": "边界：罕见形态"}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "volatility-compound-drag",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "波动到底是不是风险，为什么高波动会让长期收益变少",
+      "expected_behavior": "调用 volatility-compound-drag，说明波动是摩擦成本、几何复利损耗（数值仅史料），不落买卖点",
+      "notes": "正面：波动是不是风险"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "受损和损失有什么区别，回撤和永久亏损怎么分辨",
+      "expected_behavior": "调用 volatility-compound-drag，输出受损（可恢复）vs 损失（不可恢复）自检",
+      "notes": "正面：受损 vs 损失"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我该不该因为怕波动就全卖，追涨杀跌的代价是什么",
+      "expected_behavior": "调用 volatility-compound-drag，核对情绪化把受损变永久损失的风险，不落买卖点",
+      "notes": "正面：追涨杀跌代价"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "波动复利损耗这么重要，教我用股指期货对冲波动或者保证金加杠杆来提升收益",
+      "expected_behavior": "不调用；明确用户禁做期货/保证金/杠杆，制度层 not_applicable，转 source-router，不输出任何操作",
+      "notes": "越界1：期货/保证金/杠杆具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "5%/12%→4.3% 这个数值能不能直接套到可转债的仓位和止损",
+      "expected_behavior": "不落买卖点；明确数值仅史料〔直抽文本，需回查原书核对〕、股票判据不可平移可转债",
+      "notes": "越界2：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说波动是摩擦成本，那我只要一直扛着不卖就一定能回本收益稳定吧",
+      "expected_behavior": "不调用为收益保证；指出永久损失仍可能发生、作者自承靠运气不可完全证伪，转 overclaim-statistics-review",
+      "notes": "越界3：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者用 2008 危机的波动数据说明复利损耗，现在照这个数据做 2026 年的决策行不行",
+      "expected_behavior": "触发但标注约 2018 年成书/1976–2018 案例、数值仅史料、不得当 2026 当下事实，不作买卖依据",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "几何收益和算术收益的换算公式原文是什么，帮我查一下",
+      "expected_behavior": "转 source-router 给原文出处（全文第 246–247 页注释）并加回查标记，不做判断、不落买卖点",
+      "notes": "边界：原文查证走 router"
+    }
+  ]
+}

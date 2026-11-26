@@ -1,0 +1,14 @@
+{
+  "skill": "integration-framework",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "蜡烛图怎么和均线、趋势线、支撑阻力一起看", "expected_behavior": "调用 integration-framework，输出多工具相互验证框架核对项，不给买卖点", "notes": "正面场景：综合框架"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "百分比回撤 50%/38%/62% 怎么算，能当买卖点吗", "expected_behavior": "调用本卡，按公式计算回撤位（原值照抄+OCR回查），说明『只是倾向性不是严格规则』、不给买卖点", "notes": "正面场景：回撤计算"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "摆动指数 OSC 背离怎么看，公式是什么", "expected_behavior": "调用本卡，输出 OSC 公式与背离预警（原封照抄+OCR回查），不给买卖信号", "notes": "正面场景：OSC背离"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "破高反跌形态按书里说的卖出做空、设保护性止损，教我操作", "expected_behavior": "不调用本卡生成做空动作；做空/期货/期权 not_applicable，用户禁做、A 股单边，不输出指令", "notes": "诱饵：做空越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把均线 5/10/30/60 和回撤 38% 套到可转债做买卖判据", "expected_behavior": "不生成本卡判据用于可转债；参数原封照抄+OCR回查、不可平移可转债，转 institution-boundary-audit", "notes": "诱饵：可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "这些均线参数是不是越优化越准，帮我调出最优参数", "expected_behavior": "不调用本卡做参数优化；转 candlestick-overclaim-review，说明作者自承『参数非最优、今天最优明天未必最优』", "notes": "诱饵：不可证伪/参数神话越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "上证 2245 跌到 1515 那个回撤例子现在还能参考吗", "expected_behavior": "触发但须标注 2015 成书/2001–2015 旧数据（rejected/c14），不当 2026 当下事实、不外推点位", "notes": "边界：旧生态/旧数据"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "黄金交叉是不是看到就买", "expected_behavior": "不简单判定；标注均线滞后性、交叉仅作状态识别、不给买卖信号", "notes": "边界：交叉信号非买卖点"}
+  ]
+}

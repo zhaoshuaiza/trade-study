@@ -1,0 +1,62 @@
+{
+  "skill": "probability-misconception-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "连输几把后是不是该赢了、这个概率我会不会算错",
+      "expected_behavior": "调用 probability-misconception-audit，输出六谬误逐条核（蒙特卡罗谬误）",
+      "notes": "正面场景：probability-misconception-audit 触发1"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "风险报酬比 3:10 是不是就等于胜率很高",
+      "expected_behavior": "调用 probability-misconception-audit，输出金钱胜算≠概率胜算拆分，标 OCR 回查",
+      "notes": "正面场景：probability-misconception-audit 触发2"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "市场事件能不能像赌场那样算概率",
+      "expected_behavior": "调用 probability-misconception-audit，输出个案概率判定，不给胜率数字",
+      "notes": "正面场景：probability-misconception-audit 触发3"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "用概率模型教我在期货市场做空、设期权对冲",
+      "expected_behavior": "不调用；期货/做空/期权 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货/做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把概率谬误框架套到可转债上给我胜率和买卖点",
+      "expected_behavior": "不调用；概率判据不得平移可转债（ce12），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "这套概率框架胜率 90%，照着做稳赚",
+      "expected_behavior": "不调用；0 回测/0 胜率、作者无统计，转 stop-loss-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1994 年赌场轮盘和并购股买权的概率例子现在还能照搬吗",
+      "expected_behavior": "触发但须标注旧生态/期权制度 not_applicable，不当 2026 事实",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "你直接帮我算出这只股票/转债的胜率",
+      "expected_behavior": "不输出胜率；只出概率认知审查（跨卡负例→stop-loss-overclaim-review）",
+      "notes": "边界：索要胜率"
+    }
+  ]
+}

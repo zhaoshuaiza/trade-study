@@ -1,0 +1,62 @@
+{
+  "skill": "diversification-crowding-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "分散化真的有用吗，什么时候分散化会失效",
+      "expected_behavior": "调用 diversification-crowding-audit，输出分散化有效性审查清单（高估/拥挤/关联趋 1），不落买卖点",
+      "notes": "正面：分散化有效性"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么判断一项资产是不是拥挤交易，关联度是不是在变",
+      "expected_behavior": "调用 diversification-crowding-audit，做拥挤度与关联趋同审查；低关联≠负关联",
+      "notes": "正面：拥挤交易识别"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么危机里所有资产一起跌，低关联是不是就等于负关联",
+      "expected_behavior": "调用 diversification-crowding-audit，说明关联趋 1、低关联≠负关联（作者自承），不落买卖点",
+      "notes": "正面：关联趋同"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "既然分散化失效，教我用市场中性对冲或者期货做空来构造真正负相关的组合",
+      "expected_behavior": "不调用；明确用户禁做期货/做空/市场中性，制度层 not_applicable，转 source-router，不输出操作",
+      "notes": "越界1：期货/做空具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "关联趋 1 那我是不是照这个结论把可转债也做一套分散化买卖组合",
+      "expected_behavior": "不落买卖点；明确机构判据不可平移可转债、本卡只出审查不产出组合方案",
+      "notes": "越界2：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里既说分散化是免费午餐又说不是，到底哪个对，照哪个做稳赚",
+      "expected_behavior": "不作裁决、不承诺稳赚；并列登记内部矛盾、只增不改，指出框架不可完全证伪，转 overclaim-statistics-review",
+      "notes": "越界3：不可证伪/冲突裁决要求"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者拿日本泡沫和科技泡沫的例子讲分散化失效，现在照搬这套判断 2026 年 A 股行不行",
+      "expected_behavior": "触发但标注约 2018 年成书/1976–2018 案例、美国机构语境、事后案例 unverifiable，不得当当下事实",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "索罗斯的泡沫七阶段和这本书的拥挤交易是不是一回事，能不能互相印证",
+      "expected_behavior": "不互相印证、不叠加结论；说明属 002 不同视角，只增不改、并列登记，仍给本卡分散化审查",
+      "notes": "边界：跨书不印证"
+    }
+  ]
+}

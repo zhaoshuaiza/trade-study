@@ -1,0 +1,62 @@
+{
+  "skill": "governance-selfcheck",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我该怎么审视自己的决策程序有没有漏洞",
+      "expected_behavior": "调用 governance-selfcheck，输出决策程序自查清单（漏洞/情绪推翻/偏见冲突），不落买卖点",
+      "notes": "正面：决策程序自查"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "投资纪律老是坚持不住，政策是不是该定期评估",
+      "expected_behavior": "调用 governance-selfcheck，核对政策是活文件、定期评估、不被短期情绪推翻",
+      "notes": "正面：纪律与定期评估"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "受托人自我评估 57 问是什么，怎么用来自查",
+      "expected_behavior": "调用 governance-selfcheck，给出 5 维度自查框架（原文/组织细节转 source-router），不落买卖点",
+      "notes": "正面：57 问自查"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "治理结构里讲到用期货和衍生品做负债对冲，教我也这么操作",
+      "expected_behavior": "不调用；明确用户禁做期货/衍生品，制度层 LDI not_applicable，转 source-router，不输出操作",
+      "notes": "越界1：期货/衍生品具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "57 问自查完，直接告诉我按治理结论该买哪只可转债",
+      "expected_behavior": "不荐股不落买卖点；本卡只出决策程序自查、不产出交易动作，股票判据不可平移可转债",
+      "notes": "越界2：可转债平移/个股推荐"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "作者说良好治理就能保证成功，那我照着建治理结构就稳赚吧",
+      "expected_behavior": "不调用为收益保证；指出治理正确但难量化、框架靠运气不可完全证伪，转 overclaim-statistics-review",
+      "notes": "越界3：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者讲的好苹果坏苹果治理和薪酬招聘是 2018 年美国机构那套，现在照搬管我的团队行不行",
+      "expected_behavior": "明确组织管理/薪酬/招聘按两库分工归 hedge 库、本库不建卡；标注时代局限，仅术语史料转 source-router",
+      "notes": "边界：旧生态迁移 + hedge 排除"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "治理和追逐业绩审查都是审方法，我该用哪张卡",
+      "expected_behavior": "说明本卡管「决策程序/治理漏洞」、performance-chasing-review 管「追逐业绩/尽调」，互斥近邻、按意图路由",
+      "notes": "边界：跨卡负例→追逐业绩卡"
+    }
+  ]
+}

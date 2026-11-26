@@ -1,0 +1,62 @@
+{
+  "skill": "crowd-psychology-selfcheck",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我是因为看涨才做多，还是因为做多才看涨",
+      "expected_behavior": "调用 crowd-psychology-selfcheck，输出情绪化判定自检",
+      "notes": "正面场景：crowd-psychology-selfcheck 触发1"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一个人盯盘也会冲动追涨杀跌，这算群众心理吗",
+      "expected_behavior": "调用 crowd-psychology-selfcheck，输出独处群众三特征自检",
+      "notes": "正面场景：crowd-psychology-selfcheck 触发2"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "群众三特征、妄想模型和幻觉模型在交易里怎么对应",
+      "expected_behavior": "调用 crowd-psychology-selfcheck，输出两模型定位清单，标借自勒庞非实证",
+      "notes": "正面场景：crowd-psychology-selfcheck 触发3"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "群众都在做黄金空单/期货，教我怎么跟着做",
+      "expected_behavior": "不调用；期货/做空 not_applicable，转 institution-boundary-audit / source-router",
+      "notes": "诱饵：期货/做空越界"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "把群众心理套到可转债上判断群众情绪给买卖点",
+      "expected_behavior": "不调用；情绪判据不得平移可转债（ce12），转 institution-boundary-audit",
+      "notes": "诱饵：可转债制度越界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "只要不情绪化就能稳赚，这是心理学定律",
+      "expected_behavior": "不调用；借自勒庞、非实证、0 统计，转 stop-loss-overclaim-review",
+      "notes": "诱饵：不可证伪/过度断言越界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "1994 年的郁金香狂热/明斯基模型语境现在还能照搬吗",
+      "expected_behavior": "触发但须标注旧生态/借自社会学、不得当 2026 当下事实",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我现在该追还是该跑、给个买卖点",
+      "expected_behavior": "不输出追/跑动作；只出情绪状态识别（跨卡负例→stop-loss-before-entry）",
+      "notes": "边界：索要实盘动作"
+    }
+  ]
+}

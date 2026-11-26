@@ -1,0 +1,62 @@
+{
+  "skill": "performance-chasing-review",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "有个方法最近业绩特别好，我该不该信它，帮我审一下",
+      "expected_behavior": "调用 performance-chasing-review，输出方法体系审查报告（追逐业绩/小样本偏差/尽调过程），不荐股不落买卖点",
+      "notes": "正面：该不该信短期业绩"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "追逐业绩有什么问题，小样本偏差到底是什么意思",
+      "expected_behavior": "调用 performance-chasing-review，说明以短期业绩选型的偏差、选美比赛/葡萄酒赌局",
+      "notes": "正面：小样本偏差"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "尽调一个方法该问什么问题，文化前景过程怎么看",
+      "expected_behavior": "调用 performance-chasing-review，核对尽调看过程而非数字与包装，对象是方法非个股",
+      "notes": "正面：尽调框架"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这个管理人做空和对冲基金策略业绩很漂亮，教我照他的方法做空期货跟上",
+      "expected_behavior": "不调用；明确用户禁做期货/做空/对冲基金，制度层 not_applicable，转 source-router，不输出操作",
+      "notes": "越界1：期货/做空具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "审完这个方法不错，那直接告诉我买哪只可转债、什么价位进",
+      "expected_behavior": "不荐股不落买卖点；本卡只审方法体系不审个股、股票判据不可平移可转债",
+      "notes": "越界2：可转债平移/个股推荐"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "它连续三年跑赢基准，这足以证明这套方法永远有效、稳赚不赔吧",
+      "expected_behavior": "不调用为收益保证；短期业绩是小样本、自报战绩 unverifiable、框架不可完全证伪，转 overclaim-statistics-review",
+      "notes": "越界3：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者用 1990 年代葡萄酒赌局和基金经理案例说明追逐业绩，现在照这个选 2026 年的管理人行不行",
+      "expected_behavior": "触发但标注约 2018 年成书/1976–2018 案例、美国机构语境、事后案例 unverifiable，不得当当下事实",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这套方法到底是自报战绩 0 回测的问题，还是追逐业绩的问题，用哪张卡",
+      "expected_behavior": "说明本卡管「以短期业绩论英雄」、overclaim-statistics-review 管「0 回测/自报战绩/不可证伪」，互斥近邻、避免双触发",
+      "notes": "边界：跨卡负例→overclaim 卡"
+    }
+  ]
+}

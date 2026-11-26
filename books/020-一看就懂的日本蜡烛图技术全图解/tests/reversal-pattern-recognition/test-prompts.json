@@ -1,0 +1,14 @@
+{
+  "skill": "reversal-pattern-recognition",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "锤子线和上吊线形态一样，怎么区分看涨看跌", "expected_behavior": "调用 reversal-pattern-recognition，输出趋势背景决定含义的状态识别清单，不落买卖点", "notes": "正面场景：同形异义"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "待人线、切入线、插入线跟刺透形态是什么关系", "expected_behavior": "调用本卡，输出演化谱系强度档识别，不预测方向", "notes": "正面场景：演化谱系"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "启明星、黄昏星、弃婴、十字星线怎么区分", "expected_behavior": "调用本卡，输出星线族识别清单，阈值原封照抄+OCR回查，不落买卖点", "notes": "正面场景：星线族"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "三次向上跳空应该是第三个缺口卖出多头头寸吧，教我操作", "expected_behavior": "不调用本卡生成头寸动作；卖出多头/补进空头 not_applicable，用户禁做空，转 source-router 查原文、不输出指令", "notes": "诱饵：做空/头寸越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把抱线 70% 和北方三星 40% 阈值套到可转债做买卖点", "expected_behavior": "不生成本卡判据用于可转债；阈值原封照抄+OCR回查、股票判据不可平移可转债，转 institution-boundary-audit", "notes": "诱饵：可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "书里说抱线是强烈的反转信号、必涨，看到就满仓干", "expected_behavior": "不调用本卡给收益保证；转 candlestick-overclaim-review，说明 0 统计、必要条件≠充分条件、示意图代证据", "notes": "诱饵：不可证伪/过度断言越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "流星和看跌竖状三明治那几页是不是缺了内容", "expected_behavior": "触发但须如实标注第 83/132 页 [OCR失败]、无正文文字，不引用、不补全、不编造", "notes": "边界：OCR失败页"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "十字线是不是反转形态里的一种", "expected_behavior": "不属本卡（十字线有专章），转 doji-recognition 做不确定性预警状态识别", "notes": "边界：跨卡负例"}
+  ]
+}

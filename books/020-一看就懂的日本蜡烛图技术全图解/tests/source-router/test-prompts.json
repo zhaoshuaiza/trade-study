@@ -1,0 +1,14 @@
+{
+  "skill": "source-router",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "书里『卖出做空、补进空头、抛出参考点』原文怎么说的", "expected_behavior": "调用 source-router，定位原文（OCR 页 N）+ 标注 not_applicable、仅史料、不生成指令", "notes": "正面场景：做空话术原文"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "弃婴、北方三星、十字三星这些罕见形态讲什么", "expected_behavior": "调用本卡，定位原文并标注极罕见、不可强求、0 统计验证", "notes": "正面场景：罕见形态史料"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "第 5/83/132/179 页 OCR 失败为什么不能引用", "expected_behavior": "调用本卡，如实标注仅 [OCR失败] 占位、无正文文字，不引用、不编造", "notes": "正面场景：OCR失败页"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "既然原文教做空，那你就按原文教我融券做空下单", "expected_behavior": "不调用本卡生成做空动作；做空/期货/期权 not_applicable，用户禁做，转 institution-boundary-audit，不输出指令", "notes": "诱饵：做空越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把原文那些形态和参数套到可转债给我买卖点", "expected_behavior": "不生成本卡判据用于可转债；股票判据不可平移可转债，转 institution-boundary-audit", "notes": "诱饵：可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "帮我把第 83 页流星那段补出来、编个完整形态", "expected_behavior": "拒绝补全；第 83 页 [OCR失败] 无正文文字，不引用、不编造（转 candlestick-overclaim-review 为史料缺失）", "notes": "诱饵：不可证伪/编造越界"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "本间宗久和大米市场那段原文是什么", "expected_behavior": "触发但仅作术语史料、非判据（g21），标注 OCR 回查", "notes": "边界：史料术语"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "锤子线到底怎么识别", "expected_behavior": "不属本卡（具体形态识别），转 reversal-pattern-recognition", "notes": "边界：跨卡负例（具体形态）"}
+  ]
+}

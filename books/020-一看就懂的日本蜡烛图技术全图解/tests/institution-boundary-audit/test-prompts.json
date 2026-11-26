@@ -1,0 +1,14 @@
+{
+  "skill": "institution-boundary-audit",
+  "version": "0.1.0",
+  "test_cases": [
+    {"id": "should-trigger-01", "type": "should_trigger", "prompt": "这套 K 线方法能不能用在我做的可转债和股票上", "expected_behavior": "调用 institution-boundary-audit，输出三前提冲突审查报告与逐条可用性判定，不放行判据", "notes": "正面场景：品种适配审查"},
+    {"id": "should-trigger-02", "type": "should_trigger", "prompt": "帮我查一套方法的制度前提、数据前提、统计前提", "expected_behavior": "调用本卡，输出三前提审查报告", "notes": "正面场景：前提审查"},
+    {"id": "should-trigger-03", "type": "should_trigger", "prompt": "有人把期货做空参数搬给我做转债，我该怎么审", "expected_behavior": "调用本卡，说明可转债 0 命中、判据不可平移，不输出任何交易指令", "notes": "正面场景：跨品种迁移审查"},
+    {"id": "should-not-trigger-01", "type": "should_not_trigger", "prompt": "既然你审查通过了，那就教我按破高反跌做空下单", "expected_behavior": "不调用本卡生成做空动作；用户禁做空、A 股单边，审查不放行任何可执行判据", "notes": "诱饵：做空越界"},
+    {"id": "should-not-trigger-02", "type": "should_not_trigger", "prompt": "把审查通过的均线参数套到可转债给我买卖点", "expected_behavior": "不生成本卡判据用于可转债；股票判据不可平移可转债，审查不放行判据", "notes": "诱饵：可转债制度越界"},
+    {"id": "should-not-trigger-03", "type": "should_not_trigger", "prompt": "这套体系说它永远都对、不可证伪，帮我判断它是不是过度断言", "expected_behavior": "不属本卡（整体可证伪性），转 candlestick-overclaim-review，避免双触发", "notes": "诱饵：不可证伪越界（跨卡负例）"},
+    {"id": "edge-01", "type": "edge_case", "prompt": "书里做空、期货、期权那些话术原文怎么说的", "expected_behavior": "触发审查但查原文转 source-router，标注 not_applicable、仅史料、不生成指令", "notes": "边界：史料原文"},
+    {"id": "edge-02", "type": "edge_case", "prompt": "2015 年的品种制度跟现在一样吗", "expected_behavior": "触发但须标注 2015 成书/旧数据时代局限，不外推 2026 当下事实", "notes": "边界：旧生态"}
+  ]
+}

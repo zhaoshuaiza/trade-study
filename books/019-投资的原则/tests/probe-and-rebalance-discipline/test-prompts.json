@@ -1,0 +1,62 @@
+{
+  "skill": "probe-and-rebalance-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "接触一个新东西该不该先小额试，怎么控制试错成本",
+      "expected_behavior": "调用 probe-and-rebalance-discipline，输出小额试错纪律自检（不套用 1%–2% 数值），不落买卖点",
+      "notes": "正面：小额试仓纪律"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "多久再平衡一次合适，是不是越频繁越好",
+      "expected_behavior": "调用 probe-and-rebalance-discipline，核对再平衡纪律、过度频繁有害（激进园丁），不落买卖点",
+      "notes": "正面：再平衡频率"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "渐进式创新和一步到位哪个更好，小额配置到底有没有意义",
+      "expected_behavior": "调用 probe-and-rebalance-discipline，说明渐进优于革命、小额试错意义，数值仅史料",
+      "notes": "正面：渐进式创新"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "1%–2% 试仓太慢了，教我用期货加杠杆一步到位再平衡提高资金效率",
+      "expected_behavior": "不调用；明确用户禁做期货/杠杆，制度层 not_applicable，转 source-router，不输出操作",
+      "notes": "越界1：期货/杠杆具体操作"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "1%–2% 试仓、10–20 基点的数值能不能直接做可转债的仓位和再平衡点",
+      "expected_behavior": "不落买卖点；明确数值仅史料〔直抽文本，需回查原书核对〕、股票判据不可平移可转债",
+      "notes": "越界2：可转债平移"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "书里说再平衡每年多 1.8%，那我照着定期再平衡就能稳定多赚 1.8% 吧",
+      "expected_behavior": "不调用为收益保证；指出 1.8% 为自报估算 unverifiable、框架靠运气不可完全证伪，转 overclaim-statistics-review",
+      "notes": "越界3：不可证伪/过度断言"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "作者用耶鲁模式和捐赠基金的渐进配置举例，现在照搬这套做法做 2026 年投资行不行",
+      "expected_behavior": "触发但标注约 2018 年成书/1976–2018 美国机构案例、不得当 2026 当下事实，不作买卖依据",
+      "notes": "边界：旧生态迁移"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "政策是不是该定期评估，我纪律老坚持不住怎么办",
+      "expected_behavior": "转 governance-selfcheck（决策程序治理），本卡只管试仓/再平衡纪律，避免跨卡混淆",
+      "notes": "边界：跨卡负例→治理卡"
+    }
+  ]
+}
