@@ -41,3 +41,33 @@ _rescan_yf*
 # ===== OCR 诊断图 / 续跑日志（运行时产物）：不入库 =====
 _diag_*.png
 _ocr_*_resume.log
+
+# ===== 🔐 登录凭据 / 二维码（绝不入库，2026-12-23 加固）=====
+_cookie.txt
+_cookie_jar.txt
+_cookies_live.json
+_login_qr.png
+_login_full.png
+raw/distilled/_cookie.txt
+
+# ===== 抓包/二进制临时产物（可再生成）：不入库 =====
+_rawcap/
+_rawcap2/
+_rawcap3/
+_tar_*.bin
+
+# ===== 运行时日志（根目录，可再生成）：不入库 =====
+/_*.log
+
+# ===== 抓取的静态资源与临时片段：不入库 =====
+_js_*.js
+_app_bundle.js
+_shelf.html
+_shot_reader.png
+_resp_samples.json
+_hot_append.txt
+_idx_append.txt
+_log_append.txt
+
+# ===== Python 字节码缓存 =====
+__pycache__/
