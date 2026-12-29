@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>风控流水 · TSP</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0a0f; color: #e5e7eb;
+    font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif; }
+  #rl-bar { height: 36px; display: flex; align-items: center; gap: 14px;
+    padding: 0 14px; border-bottom: 1px solid #1e2230; background: #0e1016; font-size: 12px; }
+  #rl-bar a { color: #a78bfa; text-decoration: none; }
+  #rl-bar a:hover { text-decoration: underline; }
+  #rl-bar .hint { color: #6b7280; }
+  #rl-root { height: calc(100% - 37px); overflow: auto; }
+  #rl-err { padding: 24px; color: #f87171; font-size: 13px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="rl-bar">
+  <a href="/">← 返回看板</a>
+  <span class="hint">风控流水 · 模拟盘保护性风控成交流水（止损 / 移动止损 / 止盈 / 离场信号）</span>
+</div>
+<div id="rl-root"></div>
+<script type="module">
+  const root = document.getElementById("rl-root");
+  const openStockPreview = (payload) => {
+    const sym = payload && (payload.symbol || "");
+    if (!sym) return;
+    location.href = "/stock-analysis?symbol=" + encodeURIComponent(sym);
+  };
+  try {
+    const pack = await import("/api/ext-pages/risk_log/bundle.js?v=20261229b");
+    const def = pack && pack.default;
+    const route = def && def.routes && def.routes[0];
+    if (!route || typeof route.mount !== "function") throw new Error("扩展包未导出可挂载的路由");
+    route.mount(root, { ui: { openStockPreview }, host: "standalone" });
+  } catch (e) {
+    root.innerHTML = '<div id="rl-err">页面加载失败：' + String(e && e.message || e) + "</div>";
+  }
+</script>
+</body>
+</html>
