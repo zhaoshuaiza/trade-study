@@ -1,0 +1,15 @@
+{
+  "schema": "stock-bond-ratio-light/v1",
+  "as_of": "2026-12-30",
+  "updated_at": "2027-01-01T23:56:58",
+  "ratio": 1.7932,
+  "pct_main": 0.4667,
+  "pct_full": 0.5962,
+  "pct_10y": 0.4667,
+  "pct_5y": 0.5281,
+  "bull_score": 53.3,
+  "light": "yellow",
+  "zone": "中性区",
+  "source_ok": true,
+  "note": "股债性价比背景灯：便宜→偏多分高；仅作大盘估值背景参考，不触发下单。"
+}

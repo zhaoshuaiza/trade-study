@@ -74,3 +74,7 @@ __pycache__/
 # ===== 模拟盘风控页面 QA 截图 / 补丁改前副本（运行时·重复备份，2026-12-29）：不入库 =====
 _qa_*.png
 备份_*.bak
+
+# ===== 股债比看板：运行时更新日志 / 接入前备份副本（可再生成·重复备份，2027-01-02）：不入库 =====
+stock_bond_ratio/raw/update.log
+stock_bond_ratio/_backup_custom_*/
